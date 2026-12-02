@@ -1326,23 +1326,13 @@ pub async fn project_action(
     }
     #[cfg(target_os = "macos")]
     {
-        let label = crate::modal_windows::owner(&window)?;
-        let (tx, rx) = std::sync::mpsc::sync_channel(1);
-        window
-            .run_on_main_thread(move || {
-                let _session = match platform::SessionGuard::enter(&label) {
-                    Ok(session) => session,
-                    Err(error) => {
-                        let _ = tx.send(Err(error));
-                        return;
-                    }
-                };
-                let _ = tx.send(platform::file_action(action));
-            })
-            .map_err(|e| e.to_string())?;
-        crate::diagnostic_jobs::spawn_blocking(move || rx.recv().map_err(|e| e.to_string()))
-            .await
-            .map_err(|e| e.to_string())??
+        let path = if matches!(action, FileAction::Open) {
+            let dialog = on_main(window.clone(), platform::pick_project_file).await?;
+            dialog.await.map(|file| file.path().to_owned())
+        } else {
+            None
+        };
+        on_main(window, move || platform::file_action(action, path)).await
     }
     #[cfg(not(target_os = "macos"))]
     {

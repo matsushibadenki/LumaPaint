@@ -20,12 +20,12 @@ Sources:
 - https://github.com/rust-skia/rust-skia/tree/0.153.3
 - https://github.com/rust-skia/skia-binaries/releases/tag/0.153.3
 
-## Dependency inventory (2026-11-23)
+## Dependency inventory (2026-11-30)
 
-`cargo-license-inventory.json` inventories 662 locked Cargo packages across
+`cargo-license-inventory.json` inventories 639 locked Cargo packages across
 platforms/features, including packages that may not be linked into this build.
 No package lacks both a license expression and a license file in Cargo metadata.
-`npm-license-inventory.json` records all 81 locked npm packages and their license
+`npm-license-inventory.json` records all 83 locked npm packages and their license
 expressions from package-lock.json; none lacks license metadata.
 Regenerate with:
 
@@ -96,3 +96,10 @@ resvg 0.49.0 is now vendored under `vendor/resvg` (Apache-2.0 OR MIT, unchanged 
 The rfd, svgtypes and flate2 upstream notice originals are included. The lopdf and ZIP notices were rechecked against 0.47.0 and 9.5.0. Vendored source patches and Skia native notices are unchanged. See `docs/dependency-update-2026-11-09.md`.
 
 OSAKit shim license originals and the upstream objc2 licensing statement (`objc2-LICENSE.md`, commit `7b1abfd750a2cacaea71d6a56ecfb83cb7de560b`) cover the newly resolved OSAKit wrappers.
+
+### Stable dependency audit (2026-11-30)
+
+The ZIP notice was rechecked against 9.9.0 and is byte-identical. Cargo and npm
+license inventories reflect the final stable graph (639 and 83 packages).
+Existing vendor/native source notices and patches are retained. See
+`docs/dependency-update-2026-11-30.md`.

@@ -2846,52 +2846,139 @@ fn gpu_svg_rect_upload_matches_full_image_after_move_clear_and_undo() {
     for next in [&first, &moved, &empty, &first, &first] {
         let rect = changed_svg_rect(&previous, next, stride);
         upload_svg_rect(&gpu.queue, &texture, next, stride, rect);
-        let pitch = 1280;
-        let buffer = gpu.device.create_buffer(&wgpu::BufferDescriptor {
-            label: Some("SVG readback"),
-            size: pitch * u64::from(height),
-            usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
-            mapped_at_creation: false,
-        });
-        let mut encoder = gpu.device.create_command_encoder(&Default::default());
-        encoder.copy_texture_to_buffer(
-            texture.as_image_copy(),
-            wgpu::TexelCopyBufferInfo {
-                buffer: &buffer,
-                layout: wgpu::TexelCopyBufferLayout {
-                    offset: 0,
-                    bytes_per_row: Some(pitch as u32),
-                    rows_per_image: Some(height),
-                },
-            },
-            wgpu::Extent3d {
-                width,
-                height,
-                depth_or_array_layers: 1,
-            },
-        );
-        gpu.queue.submit([encoder.finish()]);
-        let (tx, rx) = std::sync::mpsc::channel();
-        buffer
-            .slice(..)
-            .map_async(wgpu::MapMode::Read, move |result| tx.send(result).unwrap());
-        gpu.device
-            .poll(wgpu::PollType::wait_indefinitely())
-            .unwrap();
-        rx.recv().unwrap().unwrap();
-        let data = buffer
-            .slice(..)
-            .get_mapped_range()
-            .expect("GPU buffer mapped after successful map callback");
-        for y in 0..height as usize {
-            assert_eq!(
-                &data[y * pitch as usize..y * pitch as usize + stride],
-                &next[y * stride..(y + 1) * stride]
-            );
-        }
-        drop(data);
-        buffer.unmap();
+        assert_svg_readback(&gpu, &texture, width, height, next);
         previous.clone_from(next);
+    }
+}
+
+fn assert_svg_readback(gpu: &Gpu, texture: &wgpu::Texture, width: u32, height: u32, next: &[u8]) {
+    let stride = width as usize * 4;
+    let pitch = (width * 4).div_ceil(256) as u64 * 256;
+    let buffer = gpu.device.create_buffer(&wgpu::BufferDescriptor {
+        label: Some("SVG readback"),
+        size: pitch * u64::from(height),
+        usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
+        mapped_at_creation: false,
+    });
+    let mut encoder = gpu.device.create_command_encoder(&Default::default());
+    encoder.copy_texture_to_buffer(
+        texture.as_image_copy(),
+        wgpu::TexelCopyBufferInfo {
+            buffer: &buffer,
+            layout: wgpu::TexelCopyBufferLayout {
+                offset: 0,
+                bytes_per_row: Some(pitch as u32),
+                rows_per_image: Some(height),
+            },
+        },
+        wgpu::Extent3d {
+            width,
+            height,
+            depth_or_array_layers: 1,
+        },
+    );
+    gpu.queue.submit([encoder.finish()]);
+    let (tx, rx) = std::sync::mpsc::channel();
+    buffer
+        .slice(..)
+        .map_async(wgpu::MapMode::Read, move |result| tx.send(result).unwrap());
+    gpu.device
+        .poll(wgpu::PollType::wait_indefinitely())
+        .unwrap();
+    rx.recv().unwrap().unwrap();
+    let data = buffer
+        .slice(..)
+        .get_mapped_range()
+        .expect("GPU buffer mapped after successful map callback");
+    for y in 0..height as usize {
+        assert_eq!(
+            &data[y * pitch as usize..y * pitch as usize + stride],
+            &next[y * stride..(y + 1) * stride]
+        );
+    }
+    drop(data);
+    buffer.unmap();
+}
+
+#[test]
+#[ignore = "Requires an available GPU; run explicitly on the desktop host"]
+fn gpu_large_svg_row_transfer_preserves_every_byte() {
+    use frame_cache::PreparedDisplayLayer;
+    let gpu = Gpu::new();
+    let uploader = frame_cache::SvgWorkerUploader::new(&gpu.device, &gpu.queue);
+    let (w, h) = (2049, 4096);
+    let mut expected = vec![0; w * h * 4];
+    // Exercise the last row, odd row pitch and barely visible edge pixels.
+    for index in 0..4 {
+        if index == 3 {
+            expected[..4].copy_from_slice(&[0, 0, 0, 1]);
+            expected[(w - 1) * 4..w * 4].copy_from_slice(&[0, 0, 0, 1]);
+        } else if index > 0 {
+            let row = if index == 1 { h - 1 } else { 0 };
+            expected[(row * w + w / 2) * 4..(row * w + w / 2) * 4 + 4]
+                .copy_from_slice(&[1, 0, 1, 1]);
+        }
+        let image = PreparedSvgLayer {
+            id: "test".into(),
+            source: String::new(),
+            size: (w as u32, h as u32),
+            opacity: 1.,
+            fully_contained: true,
+            pixels: expected.clone(),
+        };
+        let result = PreparedDisplayLayer::Full(image).compact_for_transfer();
+        if index == 3 {
+            let result = uploader.upload_dense(result).unwrap();
+            assert_eq!(result.pixel_bytes(), 0);
+            let PreparedDisplayLayer::Texture(layer) = result else {
+                panic!("expected worker texture")
+            };
+            assert_svg_readback(&gpu, &layer.pixels.texture, w as u32, h as u32, &expected);
+            continue;
+        }
+        let PreparedDisplayLayer::Rows(rows) = uploader.upload_dense(result).unwrap() else {
+            panic!("expected compact payload")
+        };
+        assert_eq!(rows.pixels.bytes.len(), [0, 4, h * 4][index]);
+        let texture = upload_svg_rows(
+            &gpu.device,
+            &gpu.queue,
+            rows.size,
+            rows.pixels.origin,
+            rows.pixels.width,
+            &rows.pixels.bytes,
+        )
+        .unwrap();
+        assert_svg_readback(&gpu, &texture, rows.size.0, rows.size.1, &expected);
+    }
+
+    // An optional native QA document also exercises the actual source rasterizer.
+    if let Some(path) = std::env::var_os("LUMAPAINT_SVG_TRANSFER_DOCUMENT") {
+        let document = Document::decode(&std::fs::read(path).unwrap()).unwrap();
+        let (w, h) = document.dimensions();
+        let mut compared = 0;
+        for layer in document.artwork_svg_layers().filter(|layer| layer.visible) {
+            let full = prepare_svg_layer(layer, w, h).unwrap();
+            let expected = full.pixels.clone();
+            let prepared = PreparedDisplayLayer::Full(full).compact_for_transfer();
+            let texture = match uploader.upload_dense(prepared).unwrap() {
+                PreparedDisplayLayer::Texture(layer) => layer.pixels.texture,
+                PreparedDisplayLayer::Rows(rows) => upload_svg_rows(
+                    &gpu.device,
+                    &gpu.queue,
+                    rows.size,
+                    rows.pixels.origin,
+                    rows.pixels.width,
+                    &rows.pixels.bytes,
+                )
+                .unwrap(),
+                _ => continue,
+            };
+            assert_svg_readback(&gpu, &texture, w, h, &expected);
+            compared += 1;
+        }
+        assert!(compared > 0, "fixture must contain a large SVG layer");
+        eprintln!("verified {compared} SVG textures at {w} x {h}");
     }
 }
 

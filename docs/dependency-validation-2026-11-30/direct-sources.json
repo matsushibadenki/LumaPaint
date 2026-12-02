@@ -1,0 +1,17 @@
+{
+  "i_overlay": {
+    "url": "https://crates.io/api/v1/crates/i_overlay",
+    "repository": "https://github.com/iShape-Rust/iOverlay",
+    "max_stable_version": "9.2.1"
+  },
+  "crc32fast": {
+    "url": "https://crates.io/api/v1/crates/crc32fast",
+    "repository": "https://github.com/srijs/rust-crc32fast",
+    "max_stable_version": "1.5.6"
+  },
+  "sha2": {
+    "url": "https://crates.io/api/v1/crates/sha2",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "max_stable_version": "0.11.2"
+  }
+}

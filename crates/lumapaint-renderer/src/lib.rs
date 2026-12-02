@@ -10,6 +10,8 @@ use lumapaint_core::tiles::{
 use std::collections::{BTreeSet, HashMap};
 use std::sync::{Arc, Mutex};
 pub mod animation_cels;
+mod svg_transfer;
+use svg_transfer::{svg_texture_descriptor, upload_svg_rows, SVG_COMPARISON_BUDGET};
 pub mod frame_cache;
 mod frame_overlay;
 pub mod glyph_atlas;
@@ -2634,6 +2636,34 @@ impl Renderer {
                 .and_then(|input| input.stage(name)),
         );
     }
+    /// Existing textures can be updated in place on the render thread. Only an
+    /// uncached multi-layer batch can accumulate several first-upload rasters.
+    pub fn svg_worker_uploader(
+        &self,
+        layers: &[SvgLayer],
+        size: (u32, u32),
+    ) -> Option<frame_cache::SvgWorkerUploader> {
+        (layers.len() > 1
+            && u64::from(size.0) * u64::from(size.1) > SVG_COMPARISON_BUDGET as u64 / 4
+            && layers
+                .iter()
+                .all(|layer| !self.svg_cache.contains_key(&layer.id)))
+        .then(|| frame_cache::SvgWorkerUploader::new(&self.device, &self.queue))
+    }
+
+    fn install_worker_texture<P>(&mut self, texture: wgpu::Texture, layer: PreparedSvgLayer<P>) {
+        let id = layer.id.clone();
+        let cached = self.cached_svg_texture(texture, layer);
+        if self
+            .object_cache
+            .get(&id)
+            .is_some_and(|cache| cache.runs.iter().any(|run| run.object_id.is_some()))
+        {
+            self.object_cache.remove(&id);
+        }
+        self.svg_cache.insert(id, cached);
+    }
+
     /// Install a generation-checked worker result. Independent text textures are retained
     /// across edits; unmodified frames keep their GPU resource and rectangle buffer.
     pub fn install_prepared_display(
@@ -2641,20 +2671,41 @@ impl Renderer {
         document: &Document,
         prepared: frame_cache::PreparedDisplayLayer,
     ) -> Result<usize, String> {
-        let frame_cache::PreparedDisplayLayer::Text(prepared) = prepared else {
-            let frame_cache::PreparedDisplayLayer::Full(prepared) = prepared else {
-                unreachable!()
-            };
-            let bytes = prepared.pixels.len();
-            if self
-                .object_cache
-                .get(&prepared.id)
-                .is_some_and(|cache| cache.runs.iter().any(|run| run.object_id.is_some()))
-            {
-                self.object_cache.remove(&prepared.id);
+        use frame_cache::PreparedDisplayLayer;
+        let prepared = match prepared {
+            PreparedDisplayLayer::Text(text) => text,
+            PreparedDisplayLayer::Full(full) => {
+                let bytes = full.pixels.len();
+                if self
+                    .object_cache
+                    .get(&full.id)
+                    .is_some_and(|cache| cache.runs.iter().any(|run| run.object_id.is_some()))
+                {
+                    self.object_cache.remove(&full.id);
+                }
+                self.install_prepared_svg(full)?;
+                return Ok(bytes);
             }
-            self.install_prepared_svg(prepared)?;
-            return Ok(bytes);
+            PreparedDisplayLayer::Rows(layer) => {
+                let bytes = layer.pixels.bytes.len();
+                let texture = upload_svg_rows(
+                    &self.device,
+                    &self.queue,
+                    layer.size,
+                    layer.pixels.origin,
+                    layer.pixels.width,
+                    &layer.pixels.bytes,
+                )?;
+                self.install_worker_texture(texture, layer);
+                return Ok(bytes);
+            }
+            PreparedDisplayLayer::Texture(layer) => {
+                if layer.pixels.device != self.device {
+                    return Err("Prepared SVG belongs to a different device".into());
+                }
+                self.install_worker_texture(layer.pixels.texture.clone(), layer);
+                return Ok(0);
+            }
         };
         let limit = self.device.limits().max_texture_dimension_2d;
         if prepared.size.0 == 0
@@ -3367,7 +3418,7 @@ impl Renderer {
             .filter(|(key, _)| **key != id)
             .map(|(_, entry)| entry.comparison_pixels.len())
             .sum();
-        let keep = prepared.pixels.len() <= (32usize * 1024 * 1024).saturating_sub(retained);
+        let keep = prepared.pixels.len() <= SVG_COMPARISON_BUDGET.saturating_sub(retained);
         if let Some(cached) = self
             .svg_cache
             .get_mut(&id)
@@ -3526,23 +3577,7 @@ impl Renderer {
         let texture = crate::gpu_metrics::create_texture_with_data!(
             self.device,
             &self.queue,
-            &wgpu::TextureDescriptor {
-                label: Some("SVG layer texture"),
-                size: wgpu::Extent3d {
-                    width,
-                    height,
-                    depth_or_array_layers: 1,
-                },
-                mip_level_count: 1,
-                sample_count: 1,
-                dimension: wgpu::TextureDimension::D2,
-                format: wgpu::TextureFormat::Rgba8UnormSrgb,
-                usage: wgpu::TextureUsages::TEXTURE_BINDING
-                    | wgpu::TextureUsages::COPY_DST
-                    | wgpu::TextureUsages::COPY_SRC
-                    | wgpu::TextureUsages::RENDER_ATTACHMENT,
-                view_formats: &[],
-            },
+            &svg_texture_descriptor(width, height),
             wgpu::util::TextureDataOrder::LayerMajor,
             &prepared.pixels,
         );

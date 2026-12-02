@@ -1,0 +1,682 @@
+[
+  {
+    "crate": "allocator-api2",
+    "num": "0.2.22",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.63",
+    "repository": "https://github.com/zakarumych/allocator-api2"
+  },
+  {
+    "crate": "anyhow",
+    "num": "1.0.105",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.68",
+    "repository": "https://github.com/dtolnay/anyhow"
+  },
+  {
+    "crate": "arrayvec",
+    "num": "0.7.9",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.51",
+    "repository": "https://github.com/bluss/arrayvec"
+  },
+  {
+    "crate": "async-channel",
+    "num": "2.5.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.60",
+    "repository": "https://github.com/smol-rs/async-channel"
+  },
+  {
+    "crate": "atk",
+    "num": "0.19.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk3-rs"
+  },
+  {
+    "crate": "atk-sys",
+    "num": "0.19.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk3-rs"
+  },
+  {
+    "crate": "brotli-decompressor",
+    "num": "6.4.1",
+    "yanked": false,
+    "license": "BSD-3-Clause/MIT",
+    "rust_version": null,
+    "repository": "https://github.com/dropbox/rust-brotli-decompressor"
+  },
+  {
+    "crate": "cairo-rs",
+    "num": "0.22.11",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk-rs-core"
+  },
+  {
+    "crate": "cairo-sys-rs",
+    "num": "0.22.9",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk-rs-core"
+  },
+  {
+    "crate": "cargo-platform",
+    "num": "0.3.3",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.91",
+    "repository": "https://github.com/rust-lang/cargo"
+  },
+  {
+    "crate": "cargo_metadata",
+    "num": "0.23.1",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.86.0",
+    "repository": "https://github.com/oli-obk/cargo_metadata"
+  },
+  {
+    "crate": "cc",
+    "num": "1.12.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.65.0",
+    "repository": "https://github.com/rust-lang/cc-rs"
+  },
+  {
+    "crate": "cfg-expr",
+    "num": "0.20.11",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85.0",
+    "repository": "https://github.com/EmbarkStudios/cfg-expr"
+  },
+  {
+    "crate": "concurrent-queue",
+    "num": "2.5.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.60",
+    "repository": "https://github.com/smol-rs/concurrent-queue"
+  },
+  {
+    "crate": "constant_time_eq",
+    "num": "0.6.2",
+    "yanked": false,
+    "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+    "rust_version": "1.66.0",
+    "repository": "https://codeberg.org/cesarb/constant_time_eq"
+  },
+  {
+    "crate": "cookie",
+    "num": "0.18.3",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.56",
+    "repository": "https://github.com/SergioBenitez/cookie-rs"
+  },
+  {
+    "crate": "crc32fast",
+    "num": "1.5.6",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.63",
+    "repository": "https://github.com/srijs/rust-crc32fast"
+  },
+  {
+    "crate": "dom_query",
+    "num": "0.30.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.85",
+    "repository": "https://github.com/niklak/dom_query"
+  },
+  {
+    "crate": "event-listener",
+    "num": "5.4.2",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.60",
+    "repository": "https://github.com/smol-rs/event-listener"
+  },
+  {
+    "crate": "event-listener-strategy",
+    "num": "0.5.4",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.60",
+    "repository": "https://github.com/smol-rs/event-listener-strategy"
+  },
+  {
+    "crate": "find-msvc-tools",
+    "num": "0.1.16",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.65.0",
+    "repository": "https://github.com/rust-lang/cc-rs"
+  },
+  {
+    "crate": "gdk",
+    "num": "0.19.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk3-rs"
+  },
+  {
+    "crate": "gdk-pixbuf",
+    "num": "0.22.11",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk-rs-core"
+  },
+  {
+    "crate": "gdk-pixbuf-sys",
+    "num": "0.22.9",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk-rs-core"
+  },
+  {
+    "crate": "gdk-sys",
+    "num": "0.19.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk3-rs"
+  },
+  {
+    "crate": "gdkwayland-sys",
+    "num": "0.19.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk3-rs"
+  },
+  {
+    "crate": "gdkx11",
+    "num": "0.19.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk3-rs"
+  },
+  {
+    "crate": "gdkx11-sys",
+    "num": "0.19.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk3-rs"
+  },
+  {
+    "crate": "gio",
+    "num": "0.22.11",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk-rs-core"
+  },
+  {
+    "crate": "gio-sys",
+    "num": "0.22.11",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk-rs-core"
+  },
+  {
+    "crate": "glib",
+    "num": "0.22.11",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk-rs-core"
+  },
+  {
+    "crate": "glib-macros",
+    "num": "0.22.11",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk-rs-core"
+  },
+  {
+    "crate": "glib-sys",
+    "num": "0.22.11",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk-rs-core"
+  },
+  {
+    "crate": "gobject-sys",
+    "num": "0.22.9",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk-rs-core"
+  },
+  {
+    "crate": "gtk",
+    "num": "0.19.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk3-rs"
+  },
+  {
+    "crate": "gtk-sys",
+    "num": "0.19.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk3-rs"
+  },
+  {
+    "crate": "gtk3-macros",
+    "num": "0.19.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk3-rs"
+  },
+  {
+    "crate": "h2",
+    "num": "0.4.21",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.63",
+    "repository": "https://github.com/hyperium/h2"
+  },
+  {
+    "crate": "hyper",
+    "num": "1.13.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.63",
+    "repository": "https://github.com/hyperium/hyper"
+  },
+  {
+    "crate": "i_overlay",
+    "num": "9.2.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.88",
+    "repository": "https://github.com/iShape-Rust/iOverlay"
+  },
+  {
+    "crate": "ipnet",
+    "num": "2.12.3",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": null,
+    "repository": "https://github.com/krisprice/ipnet"
+  },
+  {
+    "crate": "javascriptcore-rs",
+    "num": "2.0.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": null,
+    "repository": "https://github.com/tauri-apps/javascriptcore-rs"
+  },
+  {
+    "crate": "javascriptcore-rs-sys",
+    "num": "2.0.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": null,
+    "repository": "https://github.com/tauri-apps/javascriptcore-rs"
+  },
+  {
+    "crate": "jiff",
+    "num": "1.0.3",
+    "yanked": false,
+    "license": "Unlicense OR MIT",
+    "rust_version": "1.85",
+    "repository": "https://github.com/BurntSushi/jiff"
+  },
+  {
+    "crate": "jiff-core",
+    "num": "1.0.2",
+    "yanked": false,
+    "license": "Unlicense OR MIT",
+    "rust_version": "1.85",
+    "repository": "https://github.com/BurntSushi/jiff"
+  },
+  {
+    "crate": "jiff-static",
+    "num": "1.0.3",
+    "yanked": false,
+    "license": "Unlicense OR MIT",
+    "rust_version": "1.85",
+    "repository": "https://github.com/BurntSushi/jiff"
+  },
+  {
+    "crate": "json-patch",
+    "num": "5.0.0",
+    "yanked": false,
+    "license": "MIT/Apache-2.0",
+    "rust_version": null,
+    "repository": "https://github.com/idubrov/json-patch"
+  },
+  {
+    "crate": "jsonptr",
+    "num": "0.8.2",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.79.0",
+    "repository": "https://github.com/chanced/jsonptr"
+  },
+  {
+    "crate": "libappindicator",
+    "num": "0.10.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92",
+    "repository": null
+  },
+  {
+    "crate": "libappindicator-sys",
+    "num": "0.10.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92",
+    "repository": null
+  },
+  {
+    "crate": "libloading",
+    "num": "0.9.1",
+    "yanked": false,
+    "license": "ISC",
+    "rust_version": "1.88.0",
+    "repository": "https://github.com/nagisa/rust_libloading/"
+  },
+  {
+    "crate": "litrs",
+    "num": "1.1.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.56",
+    "repository": "https://github.com/LukasKalbertodt/litrs"
+  },
+  {
+    "crate": "muda",
+    "num": "0.22.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/muda"
+  },
+  {
+    "crate": "pango",
+    "num": "0.22.9",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk-rs-core"
+  },
+  {
+    "crate": "pango-sys",
+    "num": "0.22.11",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/gtk-rs/gtk-rs-core"
+  },
+  {
+    "crate": "parking",
+    "num": "2.2.1",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.51",
+    "repository": "https://github.com/smol-rs/parking"
+  },
+  {
+    "crate": "plist",
+    "num": "1.10.5",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.88.0",
+    "repository": "https://github.com/ebarnard/rust-plist/"
+  },
+  {
+    "crate": "rangemap",
+    "num": "1.9.0",
+    "yanked": false,
+    "license": "MIT/Apache-2.0",
+    "rust_version": "1.81.0",
+    "repository": "https://github.com/jeffparsons/rangemap"
+  },
+  {
+    "crate": "sha2",
+    "num": "0.11.2",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.88",
+    "repository": "https://github.com/RustCrypto/hashes"
+  },
+  {
+    "crate": "soup3",
+    "num": "0.9.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://gitlab.gnome.org/World/Rust/soup3-rs"
+  },
+  {
+    "crate": "soup3-sys",
+    "num": "0.9.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://gitlab.gnome.org/World/Rust/soup3-rs"
+  },
+  {
+    "crate": "system-deps",
+    "num": "7.0.8",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.78.0",
+    "repository": "https://github.com/gdesmott/system-deps"
+  },
+  {
+    "crate": "system-deps",
+    "num": "9.0.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.78.0",
+    "repository": "https://github.com/gdesmott/system-deps"
+  },
+  {
+    "crate": "tao",
+    "num": "0.38.0",
+    "yanked": false,
+    "license": "Apache-2.0",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/tao"
+  },
+  {
+    "crate": "target-lexicon",
+    "num": "0.13.5",
+    "yanked": false,
+    "license": "Apache-2.0 WITH LLVM-exception",
+    "rust_version": null,
+    "repository": "https://github.com/bytecodealliance/target-lexicon"
+  },
+  {
+    "crate": "tauri",
+    "num": "2.13.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/tauri"
+  },
+  {
+    "crate": "tauri-build",
+    "num": "2.8.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/tauri"
+  },
+  {
+    "crate": "tauri-codegen",
+    "num": "2.8.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/tauri"
+  },
+  {
+    "crate": "tauri-macros",
+    "num": "2.8.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/tauri"
+  },
+  {
+    "crate": "tauri-plugin",
+    "num": "2.8.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/tauri"
+  },
+  {
+    "crate": "tauri-runtime",
+    "num": "2.13.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/tauri"
+  },
+  {
+    "crate": "tauri-runtime-wry",
+    "num": "2.13.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/tauri"
+  },
+  {
+    "crate": "tauri-utils",
+    "num": "2.11.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/tauri"
+  },
+  {
+    "crate": "toml",
+    "num": "1.2.3+spec-1.1.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85",
+    "repository": "https://github.com/toml-rs/toml"
+  },
+  {
+    "crate": "toml_edit",
+    "num": "0.25.21+spec-1.1.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85",
+    "repository": "https://github.com/toml-rs/toml"
+  },
+  {
+    "crate": "toml_parser",
+    "num": "1.1.7+spec-1.1.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85",
+    "repository": "https://github.com/toml-rs/toml"
+  },
+  {
+    "crate": "tray-icon",
+    "num": "0.27.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/tray-icon"
+  },
+  {
+    "crate": "webkit2gtk",
+    "num": "3.0.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/webkit2gtk-rs"
+  },
+  {
+    "crate": "webkit2gtk-sys",
+    "num": "3.0.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/webkit2gtk-rs"
+  },
+  {
+    "crate": "wry",
+    "num": "0.58.2",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92",
+    "repository": "https://github.com/tauri-apps/wry"
+  },
+  {
+    "crate": "zerocopy",
+    "num": "0.8.66",
+    "yanked": false,
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "rust_version": "1.56.0",
+    "repository": "https://github.com/google/zerocopy"
+  },
+  {
+    "crate": "zerocopy-derive",
+    "num": "0.8.66",
+    "yanked": false,
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "rust_version": null,
+    "repository": "https://github.com/google/zerocopy"
+  },
+  {
+    "crate": "zip",
+    "num": "9.9.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.89",
+    "repository": "https://github.com/zip-rs/zip2"
+  },
+  {
+    "crate": "zlib-rs",
+    "num": "0.6.9",
+    "yanked": false,
+    "license": "Zlib",
+    "rust_version": "1.75",
+    "repository": "https://github.com/trifectatechfoundation/zlib-rs"
+  },
+  {
+    "crate": "zune-core",
+    "num": "0.5.4",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "rust_version": "1.75.0",
+    "repository": "https://github.com/etemesi254/zune-image"
+  }
+]

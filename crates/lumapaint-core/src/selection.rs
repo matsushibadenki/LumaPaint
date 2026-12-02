@@ -208,6 +208,21 @@ impl Selection {
         }
         Ok(())
     }
+    /// Half-open integer bounds for document pixel centers in one hard rectangle.
+    pub(crate) fn pixel_rectangle(&self) -> Option<[u32; 4]> {
+        let [region] = self.regions.as_slice() else {
+            return None;
+        };
+        if self.raster.is_some()
+            || region.shape != SelectionShape::Rectangle
+            || region.operation != SelectionOperation::Replace
+        {
+            return None;
+        }
+        let [x, y, width, height] = region.bounds;
+        Some([x, y, x + width, y + height].map(|edge| (edge - 0.5).ceil() as u32))
+    }
+
     pub fn contains(&self, point: Point) -> bool {
         self.coverage(point) >= 0.5
     }

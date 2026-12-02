@@ -115,6 +115,7 @@ impl RasterKey {
 }
 
 struct RasterJob {
+    uploader: Option<lumapaint_renderer::frame_cache::SvgWorkerUploader>,
     key: RasterKey,
     layers: Vec<lumapaint_core::document::SvgLayer>,
     full_layers: std::collections::HashSet<String>,
@@ -247,6 +248,12 @@ pub fn initialize(app: tauri::AppHandle) {
                     } else {
                         frame_cache.prepare_display_layer(layer, job.size.0, job.size.1)
                     };
+                    if receiver.superseded(job.key.canvas_token) { break; }
+                    let prepared = prepared.map(PreparedDisplayLayer::compact_for_transfer);
+                    let prepared = match &job.uploader {
+                        Some(uploader) => prepared.and_then(|layer| uploader.upload_dense(layer)),
+                        None => prepared,
+                    };
                     match prepared {
                         Ok(layer) => result.as_mut().unwrap().push(layer),
                         Err(error) => { result = Err(error); break; }
@@ -270,6 +277,11 @@ pub fn initialize(app: tauri::AppHandle) {
                 }
                 if render_metrics_enabled() {
                     eprintln!("lumapaint-svg-worker-profile {:?}", lumapaint_renderer::performance::take_and_publish());
+                    if let Ok(layers) = &result {
+                        let payload: usize = layers.iter().map(PreparedDisplayLayer::pixel_bytes).sum();
+                        let device_layers = layers.iter().filter(|layer| matches!(layer, PreparedDisplayLayer::Texture(_))).count();
+                        eprintln!("LumaPaint SVG worker result layers={} cpu_pixel_bytes={payload} worker_textures={device_layers}", layers.len());
+                    }
                     let stats = frame_cache.stats();
                     eprintln!(
                         "LumaPaint text-frame cache rasterized={} reused={} entries={} payload_bytes={} payload_budget_bytes={} evicted={}",
@@ -5742,6 +5754,9 @@ fn schedule_raster_job(canvas: &mut Canvas, document: &Document) -> Result<(), S
     match sender.try_send(
         canvas.token,
         RasterJob {
+            uploader: canvas
+                .renderer
+                .svg_worker_uploader(&layers, document.dimensions()),
             key,
             full_layers: layers
                 .iter()
@@ -5785,6 +5800,7 @@ fn finish_raster_job(
     let revision = DOCUMENT.with(|document| document.borrow().revision());
     let mut failure = None;
     let mut upload_bytes = 0usize;
+    let mut worker_textures = 0;
     let upload_started = Instant::now();
     CANVAS.with(|slot| {
         let mut slot = slot.borrow_mut();
@@ -5827,13 +5843,17 @@ fn finish_raster_job(
                     if !missing.contains(layer.id()) {
                         continue;
                     }
+                    let on_gpu = matches!(&layer, PreparedDisplayLayer::Texture(_));
                     let installed = DOCUMENT.with(|document| {
                         canvas
                             .renderer
                             .install_prepared_display(&document.borrow(), layer)
                     });
                     match installed {
-                        Ok(bytes) => upload_bytes += bytes,
+                        Ok(bytes) => {
+                            upload_bytes += bytes;
+                            worker_textures += usize::from(on_gpu);
+                        }
                         Err(error) => {
                             failure = Some(error);
                             break;
@@ -5848,9 +5868,9 @@ fn finish_raster_job(
         }
         true
     });
-    if render_metrics_enabled() && upload_bytes > 0 {
+    if render_metrics_enabled() && (upload_bytes > 0 || worker_textures > 0) {
         eprintln!(
-            "LumaPaint raster queue_ms={:.2} cpu_ms={:.2} upload_ms={:.2} bytes={upload_bytes}",
+            "LumaPaint raster queue_ms={:.2} cpu_ms={:.2} upload_ms={:.2} bytes={upload_bytes} worker_textures={worker_textures}",
             queued_for.as_secs_f64() * 1000.0,
             cpu_time.as_secs_f64() * 1000.0,
             upload_started.elapsed().as_secs_f64() * 1000.0
@@ -6279,7 +6299,7 @@ impl OpenDocumentContent {
                 window_sessions::shared_tab(*id).is_some_and(|tab| tab.dirty)
                     && !window_sessions::shared_has_other_views(*id)
             }
-            Self::Legacy(document) => document.snapshot().dirty,
+            Self::Legacy(document) => document.is_dirty(),
             Self::Tiled(document) => document.dirty(),
         }
     }
@@ -6435,8 +6455,8 @@ fn activate_document(entry: OpenDocument) {
     let (width, height, canvas_color) = match &entry.content {
         OpenDocumentContent::Shared(_) => unreachable!("shared content was resolved"),
         OpenDocumentContent::Legacy(document) => {
-            let snapshot = document.snapshot();
-            (snapshot.width, snapshot.height, snapshot.canvas_color)
+            let (width, height) = document.dimensions();
+            (width, height, document.canvas_color())
         }
         OpenDocumentContent::Tiled(document) => {
             let (width, height) = document.document.dimensions();
@@ -9440,7 +9460,7 @@ pub fn confirm_discard() -> bool {
         && !window_sessions::shared_has_other_views(ACTIVE_DOCUMENT_ID.with(|active| active.get()))
         && ACTIVE_TILED_DOCUMENT.with(|document| {
             document.borrow().as_ref().map_or_else(
-                || DOCUMENT.with(|doc| doc.borrow().snapshot().dirty),
+                || DOCUMENT.with(|doc| doc.borrow().is_dirty()),
                 TiledSession::dirty,
             )
         });
@@ -9537,7 +9557,7 @@ pub fn close_document(id: u64) -> Result<DocumentWorkspaceSnapshot, String> {
     if is_active {
         let dirty = ACTIVE_TILED_DOCUMENT.with(|document| {
             document.borrow().as_ref().map_or_else(
-                || DOCUMENT.with(|doc| doc.borrow().snapshot().dirty),
+                || DOCUMENT.with(|doc| doc.borrow().is_dirty()),
                 TiledSession::dirty,
             )
         });
@@ -9677,9 +9697,43 @@ fn export_tiled_psd() -> Result<DocumentSnapshot, String> {
     Ok(snapshot)
 }
 
-pub fn file_action(action: super::FileAction) -> Result<DocumentSnapshot, String> {
+/// Start a sheet on its editor window, then let the Tauri event loop handle input.
+pub fn pick_project_file(
+) -> Result<impl std::future::Future<Output = Option<rfd::FileHandle>> + Send, String> {
     text_editor::finish(true)?;
+    let window = APP
+        .get()
+        .and_then(|app| app.get_webview_window(&current_label()))
+        .ok_or("Editor window unavailable / 編集ウインドウを開けません / 编辑窗口不可用")?;
+    Ok(rfd::AsyncFileDialog::new()
+        .set_parent(&window)
+        .add_filter(
+            "LumaPaint / EDFX / SVG / PDF / AI / IDML / PSD / PSB / JPEG / PNG",
+            &[
+                "lumapaint",
+                "edfx",
+                "svg",
+                "pdf",
+                "ai",
+                "idml",
+                "psd",
+                "psb",
+                "jpg",
+                "jpeg",
+                "png",
+            ],
+        )
+        .pick_file())
+}
+
+pub fn file_action(
+    action: super::FileAction,
+    open_path: Option<std::path::PathBuf>,
+) -> Result<DocumentSnapshot, String> {
     use super::FileAction;
+    if !matches!(action, FileAction::Open) {
+        text_editor::finish(true)?;
+    }
     match action {
         FileAction::Export => {
             if ACTIVE_TILED_DOCUMENT.with(|d| d.borrow().is_some()) {
@@ -9747,25 +9801,7 @@ pub fn file_action(action: super::FileAction) -> Result<DocumentSnapshot, String
             });
         }
         FileAction::Open => {
-            let Some(path) = rfd::FileDialog::new()
-                .add_filter(
-                    "LumaPaint / EDFX / SVG / PDF / AI / IDML / PSD / PSB / JPEG / PNG",
-                    &[
-                        "lumapaint",
-                        "edfx",
-                        "svg",
-                        "pdf",
-                        "ai",
-                        "idml",
-                        "psd",
-                        "psb",
-                        "jpg",
-                        "jpeg",
-                        "png",
-                    ],
-                )
-                .pick_file()
-            else {
+            let Some(path) = open_path else {
                 return Ok(DOCUMENT.with(|doc| doc.borrow().snapshot()));
             };
             let extension = path

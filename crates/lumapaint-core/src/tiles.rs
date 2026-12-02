@@ -1613,6 +1613,65 @@ pub fn brush_texture(x: f32, y: f32, texture: f32) -> f32 {
     pencil + (dry - pencil) * (texture - 1.0)
 }
 
+// Keep the GPU tip profile for fractional edges, including scaled previews.
+fn radial_profile(
+    distance: f32,
+    dx: f32,
+    dy: f32,
+    radius: f32,
+    inner: f32,
+    filter_scale: f32,
+) -> f32 {
+    let aa = ((dx.abs() + dy.abs()) / distance.max(0.001)).max(0.01) * filter_scale;
+    let edge = (inner + aa).max(radius + aa);
+    let t = ((distance - inner) / (edge - inner)).clamp(0., 1.);
+    1. - t * t * (3. - 2. * t)
+}
+
+/// An untextured, unclipped dab deposits a constant amount inside its hard core.
+/// Add that part as a contiguous span; evaluate edge pixels with the shared profile.
+fn add_plain_dab(
+    coverage: &mut [f32],
+    bounds: [u32; 4],
+    dab: &RasterDab,
+    inner: f32,
+    filter_scale: f32,
+) {
+    let [left, top, right, bottom] = bounds;
+    let weight = (4. + 12. * dab.hardness) * dab.weight;
+    let outer = dab.radius + 2. * filter_scale;
+    for y in top..bottom {
+        let dy = y as f32 + 0.5 - dab.y;
+        // The antialias fringe is at most sqrt(2) filter pixels wide.
+        // Keep a conservative outer span so fractional edges use the same profile.
+        let outer_half = (outer * outer - dy * dy).max(0.).sqrt();
+        let left = left.max((dab.x - outer_half - 1.).floor() as u32);
+        let right = right.min((dab.x + outer_half + 1.).ceil() as u32);
+        if left >= right {
+            continue;
+        }
+        let half = (inner * inner - dy * dy).max(0.).sqrt();
+        // Leave the boundary pixels to hypot, even when the row is tangent
+        // or the span estimate rounds to an integer.
+        let start = ((dab.x - half + 0.5).ceil() as u32).clamp(left, right);
+        let end = ((dab.x + half - 0.5).floor() as u32).clamp(start, right);
+        let offset = ((y % TILE_SIZE) * TILE_SIZE + left % TILE_SIZE) as usize;
+        let row = &mut coverage[offset..offset + (right - left) as usize];
+        let (leading, rest) = row.split_at_mut((start - left) as usize);
+        let (core, trailing) = rest.split_at_mut((end - start) as usize);
+        for depth in core {
+            *depth += weight;
+        }
+        for (x0, pixels) in [(left, leading), (end, trailing)] {
+            for (x, depth) in (x0..).zip(pixels) {
+                let dx = x as f32 + 0.5 - dab.x;
+                *depth += weight
+                    * radial_profile(dx.hypot(dy), dx, dy, dab.radius, inner, filter_scale).max(0.);
+            }
+        }
+    }
+}
+
 pub(crate) fn dab_density(
     width: u32,
     height: u32,
@@ -1639,6 +1698,17 @@ fn dab_density_on_tiles(
     if let Some(selection) = selection {
         selection.validate()?;
     }
+    // A rectangle can clip each dab by bounds alone. For other selections, plain
+    // brush tips can share one coverage lookup per deposited pixel across dabs.
+    // Keep early rejection for costly pigment sampling outside the selection.
+    let rectangle = selection.and_then(Selection::pixel_rectangle);
+    let selection = selection.filter(|_| rectangle.is_none());
+    let per_dab_clip = selection.filter(|s| {
+        (!s.has_soft_mask() && dabs.len() <= 1)
+            || dabs
+                .iter()
+                .any(|dab| dab.texture != 0. || dab.material.enabled)
+    });
     let mut density: BTreeMap<TileCoord, Vec<f32>> = BTreeMap::new();
     // The grain at a document pixel is shared by overlapping dabs. Watercolor
     // depends on each dab's radial distance, and animated brush envelopes can
@@ -1714,6 +1784,21 @@ fn dab_density_on_tiles(
                 let coverage = density
                     .entry(coord)
                     .or_insert_with(|| vec![0.0; TILE_BYTES / 4]);
+                // Keep the original touched-tile set, including fully clipped
+                // tiles: mask extent and history bookkeeping use these keys.
+                let [clip_left, clip_top, clip_right, clip_bottom] =
+                    rectangle.unwrap_or([0, 0, width, height]);
+                let x0 = left.max(clip_left).max(tile_x * TILE_SIZE);
+                let y0 = top.max(clip_top).max(tile_y * TILE_SIZE);
+                let x1 = right.min(clip_right).min((tile_x + 1) * TILE_SIZE);
+                let y1 = bottom.min(clip_bottom).min((tile_y + 1) * TILE_SIZE);
+                if x0 >= x1 || y0 >= y1 {
+                    continue;
+                }
+                if per_dab_clip.is_none() && dab.texture == 0. && !dab.material.enabled {
+                    add_plain_dab(coverage, [x0, y0, x1, y1], dab, inner, filter_scale);
+                    continue;
+                }
                 // Limit additional scratch storage for large sparse documents.
                 if cache_grain && samples > 1 && grain_cache.len() < 16 {
                     grain_cache
@@ -1721,9 +1806,9 @@ fn dab_density_on_tiles(
                         .or_insert_with(|| vec![-1.; TILE_BYTES / 4]);
                 }
                 let mut cached = grain_cache.get_mut(&coord);
-                for y in top.max(tile_y * TILE_SIZE)..bottom.min((tile_y + 1) * TILE_SIZE) {
-                    for x in left.max(tile_x * TILE_SIZE)..right.min((tile_x + 1) * TILE_SIZE) {
-                        let selection_alpha = selection.map_or(1., |s| {
+                for y in y0..y1 {
+                    for x in x0..x1 {
+                        let selection_alpha = per_dab_clip.map_or(1., |s| {
                             s.coverage(Point {
                                 x: x as f32 + 0.5,
                                 y: y as f32 + 0.5,
@@ -1735,13 +1820,8 @@ fn dab_density_on_tiles(
                         let dx = x as f32 + 0.5 - dab.x;
                         let dy = y as f32 + 0.5 - dab.y;
                         let distance = dx.hypot(dy);
-                        // Preserve the existing 1x/2x radial profile while keeping
-                        // antialiasing at least one output pixel wide when reduced.
-                        let aa =
-                            ((dx.abs() + dy.abs()) / distance.max(0.001)).max(0.01) * filter_scale;
-                        let edge = (inner + aa).max(dab.radius + aa);
-                        let t = ((distance - inner) / (edge - inner)).clamp(0.0, 1.0);
-                        let profile = 1.0 - t * t * (3.0 - 2.0 * t);
+                        let profile =
+                            radial_profile(distance, dx, dy, dab.radius, inner, filter_scale);
                         if profile <= 0.0 {
                             continue;
                         }
@@ -1781,7 +1861,7 @@ fn dab_density_on_tiles(
     }
     // Selection coverage clips the completed stroke, not each dab's optical
     // depth. Otherwise overlapping dabs would turn a feathered edge opaque.
-    if let Some(selection) = selection.filter(|s| s.has_soft_mask()) {
+    if let Some(selection) = selection.filter(|s| per_dab_clip.is_none() || s.has_soft_mask()) {
         for (coord, tile) in &mut density {
             for (index, depth) in tile.iter_mut().enumerate() {
                 if *depth <= 0. {
@@ -1792,7 +1872,9 @@ fn dab_density_on_tiles(
                     y: (coord.y * TILE_SIZE + index as u32 / TILE_SIZE) as f32 + 0.5,
                 };
                 let alpha = selection.coverage(point);
-                if alpha < 1. {
+                if alpha == 0. {
+                    *depth = 0.;
+                } else if alpha < 1. {
                     let coverage = (1. - (-*depth).exp()) * alpha;
                     *depth = -(1. - coverage).max(1e-7).ln();
                 }
@@ -3787,6 +3869,127 @@ fn div_255(value: u32) -> u32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn plain_dab_spans_match_the_scalar_profile_at_edges_and_tile_seams() {
+        let (width, height) = (319, 288);
+        for hardness in [0., 0.37, 0.99, 1.] {
+            for scale in [0.125, 1., 2.] {
+                let mut dabs = Vec::new();
+                for (x, y) in [
+                    (-0.25, 0.5),
+                    (19.125, 20.875),
+                    (255.5, 256.5),
+                    (318.9, 287.1),
+                ] {
+                    for radius in [0.025, 1., 8.5, 64., 100.25] {
+                        dabs.push(RasterDab {
+                            x,
+                            y,
+                            radius,
+                            hardness,
+                            texture_scale: scale,
+                            texture: 0.,
+                            weight: 0.07,
+                            material: Default::default(),
+                        });
+                    }
+                }
+                let fast = dab_density(width, height, &dabs, None).unwrap();
+                for y in 0..height {
+                    for x in 0..width {
+                        let expected: f32 = dabs
+                            .iter()
+                            .map(|dab| {
+                                let dx = x as f32 + 0.5 - dab.x;
+                                let dy = y as f32 + 0.5 - dab.y;
+                                let profile = radial_profile(
+                                    dx.hypot(dy),
+                                    dx,
+                                    dy,
+                                    dab.radius,
+                                    dab.radius * hardness,
+                                    scale.max(1.),
+                                );
+                                (4. + 12. * hardness) * dab.weight * profile
+                            })
+                            .sum();
+                        let tile = TileCoord {
+                            x: x / TILE_SIZE,
+                            y: y / TILE_SIZE,
+                        };
+                        let index = ((y % TILE_SIZE) * TILE_SIZE + x % TILE_SIZE) as usize;
+                        assert_eq!(
+                            fast.get(&tile).map_or(0., |v| v[index]),
+                            expected,
+                            "x={x} y={y} hardness={hardness} scale={scale}"
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn brush_selection_clips_the_accumulated_dabs_at_pixel_centers() {
+        use crate::selection::SelectionShape;
+        use crate::selection_raster::SelectionRaster;
+        let rect = Selection::new(SelectionShape::Rectangle, [251.5, -1.5, 6., 7.]);
+        let mut inverse = rect.clone();
+        inverse.invert(264, 8).unwrap();
+        let soft = Selection::from_raster(
+            SelectionRaster::from_pixels(
+                [6, 1],
+                [1., 0., 0., 8., 253., 0.],
+                &[0, 1, 96, 160, 254, 255],
+            )
+            .unwrap(),
+        )
+        .unwrap();
+        let dab = RasterDab {
+            x: 255.5,
+            y: 3.5,
+            radius: 8.,
+            hardness: 0.8,
+            weight: 0.2,
+            texture: 0.,
+            texture_scale: 1.,
+            material: Default::default(),
+        };
+        for texture in [0., 1.] {
+            let dabs = [
+                dab,
+                RasterDab {
+                    x: 257.,
+                    texture,
+                    ..dab
+                },
+            ];
+            let plain = dab_density(264, 8, &dabs, None).unwrap();
+            for selection in [&rect, &soft, &inverse] {
+                let clipped = dab_density(264, 8, &dabs, Some(selection)).unwrap();
+                assert!(plain.keys().eq(clipped.keys()));
+                for (coord, tile) in &plain {
+                    for (index, &depth) in tile.iter().enumerate() {
+                        let x = coord.x * TILE_SIZE + index as u32 % TILE_SIZE;
+                        let y = coord.y * TILE_SIZE + index as u32 / TILE_SIZE;
+                        let alpha = selection.coverage(Point {
+                            x: x as f32 + 0.5,
+                            y: y as f32 + 0.5,
+                        });
+                        let expected = if alpha == 0. || depth == 0. {
+                            0.
+                        } else if alpha == 1. {
+                            depth
+                        } else {
+                            -(1. - (1. - (-depth).exp()) * alpha).max(1e-7).ln()
+                        };
+                        assert_eq!(clipped[coord][index], expected, "x={x} y={y} alpha={alpha}");
+                    }
+                }
+            }
+        }
+    }
 
     #[test]
     fn cached_filtered_grain_matches_uncached_for_varying_dab_geometry() {

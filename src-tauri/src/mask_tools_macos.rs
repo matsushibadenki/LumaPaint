@@ -286,11 +286,24 @@ impl MaskGesture {
             selection.regions[0].points = self.points.clone();
             selection.regions[0].radius = self.radius;
         }
+        // Shape painting needs an explicit canvas clip. Raster dabs above are
+        // already bounded by the document dimensions passed to paint_brush_dabs.
+        let canvas;
+        let clip = match &self.clip {
+            Some(selection) => selection,
+            None => {
+                canvas = Selection::new(
+                    SelectionShape::Rectangle,
+                    [0., 0., self.size.0 as f32, self.size.1 as f32],
+                );
+                &canvas
+            }
+        };
         effects
             .mask
             .as_mut()
             .ok_or("Layer mask not found")?
-            .paint_selection(&selection, self.clip.as_ref(), self.reveal)?;
+            .paint_selection(&selection, Some(clip), self.reveal)?;
         Ok(effects)
     }
 }
@@ -403,12 +416,7 @@ pub(super) fn pointer(point: Point, phase: u8) -> Result<bool, String> {
                 revision: s.revision,
                 layer: s.layer_id,
                 effects: e,
-                clip: Some(s.selection.unwrap_or_else(|| {
-                    Selection::new(
-                        SelectionShape::Rectangle,
-                        [0., 0., s.width as f32, s.height as f32],
-                    )
-                })),
+                clip: s.selection,
                 points: vec![point],
                 brush,
                 size: (s.width, s.height),
@@ -716,6 +724,9 @@ mod tests {
                     b.borrow_mut().size = 8.;
                 });
                 assert!(pointer(Point { x: 8., y: 8. }, 0).unwrap());
+                MASK_GESTURE.with(|slot| {
+                    assert_eq!(slot.borrow().as_ref().unwrap().clip, input.selection);
+                });
                 assert!(pointer(Point { x: 24., y: 8. }, 1).unwrap());
                 // Preview is transient; the original mask is unchanged until release.
                 assert_eq!(effects(&id).mask.unwrap().coverage([16.5, 8.5]), 1.);

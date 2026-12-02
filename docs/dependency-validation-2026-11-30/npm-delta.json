@@ -1,0 +1,145 @@
+{
+  "changed": {
+    "node_modules/@oxc-project/types": {
+      "before": "0.156.0",
+      "after": "0.160.0"
+    },
+    "node_modules/@rolldown/binding-android-arm-eabi": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-android-arm64": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-darwin-arm64": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-darwin-x64": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-freebsd-x64": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-linux-arm-gnueabihf": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-linux-arm64-gnu": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-linux-arm64-musl": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-linux-ppc64-gnu": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-linux-s390x-gnu": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-linux-x64-gnu": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-linux-x64-musl": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-openharmony-arm64": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-wasm32-wasi": {
+      "before": null,
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-win32-arm64-msvc": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@rolldown/binding-win32-x64-msvc": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/@tauri-apps/api": {
+      "before": "2.12.5",
+      "after": "2.13.0"
+    },
+    "node_modules/@tauri-apps/cli": {
+      "before": "2.12.6",
+      "after": "2.13.0"
+    },
+    "node_modules/@tauri-apps/cli-darwin-arm64": {
+      "before": "2.12.6",
+      "after": "2.13.0"
+    },
+    "node_modules/@tauri-apps/cli-darwin-x64": {
+      "before": "2.12.6",
+      "after": "2.13.0"
+    },
+    "node_modules/@tauri-apps/cli-linux-arm-gnueabihf": {
+      "before": "2.12.6",
+      "after": "2.13.0"
+    },
+    "node_modules/@tauri-apps/cli-linux-arm64-gnu": {
+      "before": "2.12.6",
+      "after": "2.13.0"
+    },
+    "node_modules/@tauri-apps/cli-linux-arm64-musl": {
+      "before": "2.12.6",
+      "after": "2.13.0"
+    },
+    "node_modules/@tauri-apps/cli-linux-riscv64-gnu": {
+      "before": "2.12.6",
+      "after": "2.13.0"
+    },
+    "node_modules/@tauri-apps/cli-linux-x64-gnu": {
+      "before": "2.12.6",
+      "after": "2.13.0"
+    },
+    "node_modules/@tauri-apps/cli-linux-x64-musl": {
+      "before": "2.12.6",
+      "after": "2.13.0"
+    },
+    "node_modules/@tauri-apps/cli-win32-arm64-msvc": {
+      "before": "2.12.6",
+      "after": "2.13.0"
+    },
+    "node_modules/@tauri-apps/cli-win32-ia32-msvc": {
+      "before": "2.12.6",
+      "after": "2.13.0"
+    },
+    "node_modules/@tauri-apps/cli-win32-x64-msvc": {
+      "before": "2.12.6",
+      "after": "2.13.0"
+    },
+    "node_modules/@types/react": {
+      "before": "19.3.0",
+      "after": "19.3.3"
+    },
+    "node_modules/napi-windows-process-start-time": {
+      "before": null,
+      "after": "0.1.0"
+    },
+    "node_modules/postcss": {
+      "before": "8.5.33",
+      "after": "8.5.34"
+    },
+    "node_modules/rolldown": {
+      "before": "1.2.16",
+      "after": "1.3.4"
+    },
+    "node_modules/vite": {
+      "before": "8.3.6",
+      "after": "8.4.0"
+    }
+  },
+  "removed": []
+}

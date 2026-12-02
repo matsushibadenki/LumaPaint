@@ -92,8 +92,11 @@ impl LayerMask {
         brush: crate::document::Brush,
         clip: Option<&Selection>,
     ) -> Result<(), String> {
-        self.validate()?;
-        brush.validate()?;
+        {
+            let _timer = crate::performance::time("mask_brush_validate");
+            self.validate()?;
+            brush.validate()?;
+        }
         let Some(MaskContent::Pixel {
             width,
             height,
@@ -105,7 +108,10 @@ impl LayerMask {
         };
         let (old_width, old_height) = (*width, *height);
         let (mut remaining_runs, mut remaining_gray) = (runs.as_slice(), gray.as_slice());
-        let density = crate::tiles::dab_density(size.0, size.1, dabs, clip)?;
+        let density = {
+            let _timer = crate::performance::time("mask_brush_density");
+            crate::tiles::dab_density(size.0, size.1, dabs, clip)?
+        };
         if density.is_empty() || brush.no_color || brush.opacity * brush.alpha == 0. {
             return Ok(());
         }
@@ -150,6 +156,7 @@ impl LayerMask {
         let mut pixels = vec![0u8; (right - left) as usize];
         let mut runs = Vec::new();
         let mut gray = Vec::new();
+        let rows_timer = crate::performance::time("mask_brush_rebuild_rows");
         for y in 0..height {
             let old_row = y.saturating_sub(shift_y) * old_width;
             let new_row = y * width;
@@ -173,6 +180,7 @@ impl LayerMask {
             expand_run_range(&mut pixels, row_gray, old_row, shift_x, left, |run| {
                 run[2] as u8
             });
+            let composite_timer = crate::performance::time("mask_brush_composite");
             for (x, pixel) in (left..right).zip(&mut pixels) {
                 let p = mapped(transform, [x as f32 + 0.5, y as f32 + 0.5]);
                 if p.x < 0. || p.y < 0. {
@@ -199,6 +207,7 @@ impl LayerMask {
                 );
                 *pixel = if self.inverted { 255 - value } else { value };
             }
+            drop(composite_timer);
             let mut x = 0;
             while x < pixels.len() {
                 let value = pixels[x];
@@ -214,6 +223,7 @@ impl LayerMask {
             copy_run_range(row_runs, old_row, new_row, shift_x, right..width, &mut runs);
             copy_run_range(row_gray, old_row, new_row, shift_x, right..width, &mut gray);
         }
+        drop(rows_timer);
         let next = Self {
             transform,
             content: Some(MaskContent::Pixel {
@@ -224,7 +234,10 @@ impl LayerMask {
             }),
             ..*self
         };
-        next.validate()?;
+        {
+            let _timer = crate::performance::time("mask_brush_validate");
+            next.validate()?;
+        }
         *self = next;
         Ok(())
     }

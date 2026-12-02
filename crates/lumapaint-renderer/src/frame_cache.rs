@@ -1,5 +1,6 @@
 //! CPU cache for independently editable text frames in one vector layer.
 use super::{prepare_svg_layer, vector, PreparedSvgLayer};
+pub use crate::svg_transfer::{SvgRows, SvgWorkerUploader, WorkerSvgTexture};
 use lumapaint_core::document::SvgLayer;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -64,6 +65,8 @@ pub(crate) fn patch_rows(
 /// Worker result for display. Export and compatibility compositing retain full pixels.
 pub enum PreparedDisplayLayer {
     Full(PreparedSvgLayer),
+    Rows(PreparedSvgLayer<SvgRows>),
+    Texture(PreparedSvgLayer<WorkerSvgTexture>),
     Text(PreparedTextLayer),
 }
 
@@ -134,6 +137,8 @@ impl PreparedDisplayLayer {
     pub fn id(&self) -> &str {
         match self {
             Self::Full(layer) => &layer.id,
+            Self::Rows(layer) => &layer.id,
+            Self::Texture(layer) => &layer.id,
             Self::Text(layer) => &layer.id,
         }
     }
@@ -142,6 +147,8 @@ impl PreparedDisplayLayer {
     pub fn pixel_bytes(&self) -> usize {
         match self {
             Self::Full(layer) => layer.pixels.len(),
+            Self::Rows(layer) => layer.pixels.bytes.len(),
+            Self::Texture(_) => 0,
             Self::Text(layer) => layer.tiled.as_ref().map_or_else(
                 || layer.frames.iter().map(|f| f.frame.len()).sum(),
                 |image| image.payload_bytes(),
