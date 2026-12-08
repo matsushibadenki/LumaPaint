@@ -9726,6 +9726,44 @@ pub fn pick_project_file(
         .pick_file())
 }
 
+pub fn pick_anime_js_file() -> Result<
+    (
+        u64,
+        impl std::future::Future<Output = Option<rfd::FileHandle>> + Send,
+    ),
+    String,
+> {
+    let document_id = ACTIVE_DOCUMENT_ID.with(|id| id.get());
+    require_anime_js_document(document_id)?;
+    let window = APP
+        .get()
+        .and_then(|app| app.get_webview_window(&current_label()))
+        .ok_or("Editor window unavailable / 編集ウインドウを開けません / 编辑窗口不可用")?;
+    let dialog = rfd::AsyncFileDialog::new()
+        .set_parent(&window)
+        .add_filter("Anime.js 5.0 (HTML)", &["html"])
+        .set_file_name("Animation.html")
+        .save_file();
+    Ok((document_id, dialog))
+}
+
+fn require_anime_js_document(document_id: u64) -> Result<(), String> {
+    if !DOCUMENT_OPEN.with(|open| open.get())
+        || ACTIVE_DOCUMENT_ID.with(|id| id.get()) != document_id
+        || ACTIVE_TILED_DOCUMENT.with(|document| document.borrow().is_some())
+    {
+        return Err("Choose an open standard document / 開いている標準文書を選択してください / 请选择打开的标准文档".into());
+    }
+    Ok(())
+}
+
+pub fn anime_js_source(document_id: u64) -> Result<Document, String> {
+    require_anime_js_document(document_id)?;
+    ensure_document_open()?;
+    timeline::flush_editing()?;
+    Ok(DOCUMENT.with(|document| document.borrow().clone_for_rendering()))
+}
+
 pub fn file_action(
     action: super::FileAction,
     open_path: Option<std::path::PathBuf>,

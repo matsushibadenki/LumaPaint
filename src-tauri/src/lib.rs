@@ -319,6 +319,7 @@ pub fn run() {
             canvas::set_tool_zoom,
             canvas::numeric_tool,
             canvas::project_action,
+            canvas::export_anime_js,
             canvas::drop_files,
             file_format_capabilities,
             canvas::import_svg_layer,

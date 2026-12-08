@@ -22,7 +22,7 @@ import type { Locale } from '../i18n';
 import { messages } from '../i18n';
 import { workspaceMessages } from '../workspace-i18n';
 import { menuMessages } from '../menu-i18n';
-import type { BitDepth, ColorMode, DocumentEditAction, DocumentSnapshot, PathEditAction } from '../bridge';
+import type { BitDepth, ColorMode, DocumentEditAction, DocumentSnapshot, PathEditAction, ProjectFileAction } from '../bridge';
 
 type EntryItem = { feature?: FeatureType; id?: string; label: string; action?: () => void; enabled?: boolean; checked?: boolean; shortcut?: string; planned?: boolean; children?: Entry[] };
 type Entry = EntryItem | null;
@@ -44,7 +44,7 @@ type Props = {
   onGuides:(action:'visibility'|'lock'|'make'|'release'|'clear'|'snap'|'selectAll'|'invertSelection'|'deselect'|'thirds'|'quarters'|'margins'|'saveLayout'|'loadLayout')=>void;
   outlineDisplay: boolean; onOutlineDisplay: (value: boolean) => void;
   locale: Locale; document: DocumentSnapshot; canFile: boolean; hasDocument: boolean; canEdit: boolean; canHistory?: boolean;
-  zoom: number; panels: boolean; onFile: (action: 'open' | 'save' | 'saveAs' | 'export') => void;
+  zoom: number; panels: boolean; onFile: (action: ProjectFileAction) => void;
   onNewWindow: () => void; onNew: () => void; onCloseDocument: () => void;
   onPlace:()=>void;
   onImportSvg: () => void;
@@ -125,7 +125,8 @@ export function WorkspaceMenu(props: Props) {
         { id: 'command.import', label: {ja:'画像を読み込み…',en:'Import Image…','zh-CN':'导入图像…'}[locale], enabled: canFile && hasDocument && canEdit, action: props.onImportImage },
         { id: 'menu.importSvg', label: t.importSvg, enabled: canFile && hasDocument, action: onImportSvg },
       ] },
-      { id: 'menu.export', label: t.export, enabled: canFile && hasDocument, action: () => onFile('export') }],
+      { id: 'menu.export', label: t.export, enabled: canFile && hasDocument, action: () => onFile('export') },
+      { id: 'menu.exportAnimeJs', label: t.exportAnimeJs, enabled: canFile && canEdit, action: () => onFile('exportAnimeJs') }],
     [{ id: 'menu.undo', label: w.undo, enabled: canHistory && doc.canUndo, shortcut: 'CmdOrCtrl+Z', action: () => onEdit('undo') },
       { id: 'menu.redo', label: w.redo, enabled: canHistory && doc.canRedo, shortcut: 'CmdOrCtrl+Shift+Z', action: () => onEdit('redo') }, null,
       { id: 'menu.colorSettings', label: t.colorSettings, enabled: hasDocument, action: onColorSettings }, null, { id: 'menu.cut', label: t.cut, enabled: canEdit, shortcut: 'CmdOrCtrl+X', action: () => onEdit('cut') }, { id: 'menu.copy', label: t.copy, enabled: canEdit, shortcut: 'CmdOrCtrl+C', action: () => onEdit('copy') }, { id: 'menu.paste', label: t.paste, enabled: canEdit, shortcut: 'CmdOrCtrl+V', action: () => onEdit('paste') }, null,
@@ -233,7 +234,7 @@ export function WorkspaceMenu(props: Props) {
   const commands:Command[]=[];
   const palette = commandPaletteLabels[locale];
   const needsDocument = new Set(['menu.closeDocument', 'command.place', 'menu.save',
-    'menu.saveAs', 'command.import', 'menu.importSvg', 'menu.export', 'menu.undo', 'menu.redo']);
+    'menu.saveAs', 'command.import', 'menu.importSvg', 'menu.export', 'menu.exportAnimeJs', 'menu.undo', 'menu.redo']);
   const collect=(entries:Entry[],category:string,path:string,parentEnabled=true)=>entries.forEach((entry,index)=>{
     if(!entry)return;const id=entry.id??`${path}.${index}`;
     if(entry.children)collect(entry.children,`${category} › ${entry.label}`,id,parentEnabled&&entry.enabled!==false);

@@ -1,5 +1,6 @@
 //! External-format adapters. The dependency points toward the native core, never toward UI.
 pub mod after_effects;
+pub mod anime_js;
 pub mod color;
 pub mod export;
 pub mod idml;

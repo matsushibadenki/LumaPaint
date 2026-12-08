@@ -31,7 +31,7 @@ import { CloneStampControls } from './components/CloneStampControls';
 import { setLayerEffects, setRasterBlendMode, type RasterBlendMode } from './bridge';
 import { invoke } from '@tauri-apps/api/core';
 import { DocumentTabMenu } from './components/DocumentTabMenu';
-import { moveDocumentToWindow, openDocumentView } from './bridge';
+import { moveDocumentToWindow, openDocumentView, type ProjectFileAction } from './bridge';
 import { GuideOptions } from './components/GuideOptions';
 import { editGuides,editLayerGroups } from './bridge';
 import { useMeasurementUnit, pixelsPerMeasurement, unitSymbols } from './measurement-units';
@@ -546,7 +546,7 @@ export function Workspace() {
     finally { setBusy(false); }
   }, [ready, busy, updateDocument]);
 
-  const file = useCallback(async (action: 'open' | 'save' | 'saveAs' | 'export') => {
+  const file = useCallback(async (action: ProjectFileAction) => {
     if ((action !== 'open' && !documentAvailable) || filePending.current) return;
     filePending.current = true; setFileBusy(true); setError('');
     try { await projectAction(action); updateWorkspace(await getDocumentWorkspace()); }

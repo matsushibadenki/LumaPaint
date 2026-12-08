@@ -176,6 +176,36 @@ pub fn after_effects(document: &Document) -> Result<ExportedDocument, String> {
     })
 }
 
+pub fn anime_js(mut source: Document) -> Result<Vec<u8>, String> {
+    source.finish();
+    let mut preview = source.clone_for_rendering();
+    let (width, height) = source.dimensions();
+    let animation = source.animation();
+    let (start, end) = animation.playback_bounds();
+    let mut previous = None;
+    lumapaint_formats::anime_js::html(
+        width,
+        height,
+        animation.fps,
+        end - start,
+        animation.looping,
+        |offset| {
+            let frame = start + offset;
+            if previous.is_some_and(|last| animation.same_picture(last, frame)) {
+                return Ok(None);
+            }
+            preview.evaluate_animation_incremental_with_outlines(
+                &source,
+                frame,
+                previous,
+                Some(&lumapaint_renderer::text_outlines::outline),
+            );
+            previous = Some(frame);
+            lumapaint_renderer::thumbnails::document_png(&preview).map(Some)
+        },
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -263,6 +293,73 @@ mod tests {
             before
         );
     }
+    #[test]
+    fn anime_js_preserves_work_area_cels_transforms_and_transparency() {
+        use base64::{engine::general_purpose::STANDARD, Engine};
+        use lumapaint_core::document::{
+            animation::{Interpolation, Keyframe, Property, WorkArea},
+            Brush, CanvasColor, Point,
+        };
+
+        let mut state = Document::default().document_state();
+        state.width = 64;
+        state.height = 32;
+        state.canvas_color = Some(CanvasColor::Transparent);
+        let mut document = Document::from_document_state(state).unwrap();
+        document.set_animation_settings(12, 6, false).unwrap();
+        document
+            .begin(Point { x: 10., y: 24. }, Brush::default())
+            .unwrap();
+        document.finish();
+        document.capture_animation_cel("layer-1", 2, false).unwrap();
+        document.blank_animation_cel("layer-1", 3).unwrap();
+        document
+            .import_svg_as_layer(
+                "Shape".into(),
+                r#"<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32"><rect x="3" y="3" width="8" height="8" fill="red" fill-opacity=".5"/></svg>"#.into(),
+            )
+            .unwrap();
+        let layer = document.artwork_svg_layers().next().unwrap().id.clone();
+        for (frame, value) in [(2, 0.), (3, 32.)] {
+            document
+                .set_animation_key(
+                    &layer,
+                    Property::X,
+                    Keyframe {
+                        frame,
+                        value,
+                        interpolation: Interpolation::Hold,
+                        curve: None,
+                    },
+                )
+                .unwrap();
+        }
+        document
+            .set_animation_work_area(Some(WorkArea {
+                start: 2,
+                end: 5,
+                enabled: true,
+            }))
+            .unwrap();
+        let html = String::from_utf8(anime_js(document.clone_for_rendering()).unwrap()).unwrap();
+        assert!(html.contains("const frameAssets = [0, 1, 1]"));
+        assert!(html.contains("fps: 12, looping: false"));
+        let frames: Vec<_> = html
+            .lines()
+            .filter_map(|line| line.strip_prefix("'data:image/png;base64,"))
+            .map(|data| {
+                let bytes = STANDARD.decode(data.trim_end_matches("',")).unwrap();
+                image::load_from_memory(&bytes).unwrap().to_rgba8()
+            })
+            .collect();
+        assert_eq!(frames.len(), 2);
+        assert!(frames[0].get_pixel(10, 24)[3] > 0);
+        assert_eq!(frames[1].get_pixel(10, 24)[3], 0);
+        assert_eq!(frames[0].get_pixel(7, 7).0, [255, 0, 0, 128]);
+        assert_eq!(frames[1].get_pixel(39, 7).0, [255, 0, 0, 128]);
+        assert_eq!(frames[1].get_pixel(7, 7)[3], 0);
+    }
+
     #[test]
     fn ae_export_preserves_live_drawing_and_animation() {
         use lumapaint_core::document::{Brush, Point};

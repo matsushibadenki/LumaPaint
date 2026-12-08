@@ -460,8 +460,12 @@ export function dropFiles(paths: string[], targetId: number | null): Promise<{wo
   return result;
 }
 
-export function projectAction(action: 'open' | 'save' | 'saveAs' | 'export'): Promise<DocumentSnapshot> {
-  const result = canvasQueue.then(() => invoke<DocumentSnapshot>('project_action', { action }));
+export type ProjectFileAction = 'open' | 'save' | 'saveAs' | 'export' | 'exportAnimeJs';
+
+export function projectAction(action: ProjectFileAction): Promise<DocumentSnapshot | void> {
+  const result = canvasQueue.then<DocumentSnapshot | void>(() => action === 'exportAnimeJs'
+    ? invoke<void>('export_anime_js')
+    : invoke<DocumentSnapshot>('project_action', { action }));
   canvasQueue = result.then(() => undefined, () => undefined);
   return result;
 }

@@ -1341,6 +1341,38 @@ pub async fn project_action(
     }
 }
 
+#[tauri::command]
+pub async fn export_anime_js(window: tauri::WebviewWindow) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    {
+        let (document_id, dialog) = on_main(window.clone(), platform::pick_anime_js_file).await?;
+        let Some(destination) = dialog.await else {
+            return Ok(());
+        };
+        let path = destination.path().to_owned();
+        if !path
+            .extension()
+            .is_some_and(|ext| ext.eq_ignore_ascii_case("html"))
+        {
+            return Err(
+                "Choose an .html file / 拡張子を .html にしてください / 请使用 .html 扩展名".into(),
+            );
+        }
+        let source = on_main(window, move || platform::anime_js_source(document_id)).await?;
+        crate::diagnostic_jobs::spawn_blocking(move || {
+            let html = crate::vector_export::anime_js(source)?;
+            crate::project_file::write(&path, &html)
+        })
+        .await
+        .map_err(|e| e.to_string())?
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = window;
+        Err("Anime.js export requires the macOS canvas / Anime.js書き出しはmacOS版で利用できます / Anime.js 导出需要 macOS 版".into())
+    }
+}
+
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FileDropResult {

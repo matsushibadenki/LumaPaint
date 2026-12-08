@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>LumaPaint · Anime.js 5.0</title>
+<style>
+  :root { color-scheme: light dark; font: 1rem system-ui, sans-serif; }
+  body { margin: 0; padding: 1rem; }
+  main { display: grid; gap: .75rem; justify-items: center; }
+  img { display: block; max-width: 100%; max-height: 80vh; object-fit: contain;
+        width: auto; height: auto; background: repeating-conic-gradient(#bbb 0% 25%, #eee 0% 50%) 0 0 / 16px 16px; }
+  .controls { display: flex; width: min(100%, 48rem); align-items: center; gap: .75rem; flex-wrap: wrap; }
+  input { flex: 1; min-width: 5rem; }
+  output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+</style>
+<main>
+  <img id="picture" alt="">
+  <div class="controls">
+    <button id="play" type="button">Play</button>
+    <input id="seek" type="range" min="0" value="0" step="1" aria-label="Frame">
+    <output id="frame" for="seek"></output>
+  </div>
+</main>

@@ -31,6 +31,12 @@ Pointer-down with a painting tool loads the held cel for editing at the current 
 
 This follows the layer/property/key organization of [After Effects keyframe interpolation](https://helpx.adobe.com/ie/after-effects/desktop/animate-in-after-effects/animation-keyframes/keyframe-interpolation.html), and the exposure workflow of [Photoshop frame animation](https://helpx.adobe.com/uk/photoshop/desktop/add-video-and-animation/create-animation-frames/create-frame-based-animations.html). It does not claim full After Effects or Photoshop feature compatibility.
 
+## Browser playback with Anime.js 5.0
+
+In the macOS app, open a standard document and choose **File → Export Anime.js 5.0 HTML…**. Open the exported HTML in a browser to play, pause, or seek with the slider. Use the arrow keys while the slider is focused to step a frame at a time. The player uses the document’s frame rate and loop setting. It exports the active page and enabled work area, or the full timeline when the work area is disabled. The controls follow the browser language for English, Japanese, and Simplified Chinese.
+
+The file embeds [Anime.js 5.0.0](https://github.com/juliangarnier/anime/releases/tag/v5.0.0) and the rendered RGBA PNG frames, so it plays offline. Cel exposures, transforms, motion presets, and transparency are evaluated by LumaPaint’s Rust renderer. Consecutive frames displaying the same artwork reuse the preceding picture, and identical PNGs share a single embedded asset. The HTML is a flattened playback export. Use the native project to keep editing layers and keys. Export is bounded to 16,777,216 pixels per frame, 1,073,741,824 rendered pixels in total, and a 64 MiB HTML file.
+
 ## Model and playback
 
 `document::animation` stores settings and per-layer tracks. Pixel source/stroke data is shared through immutable `Arc<Cel>` references so duplicate exposures and timeline history do not repeatedly copy all artwork. Timeline edits are validated before commit. Shortening duration past authored data is rejected. A layer or page switch, changed document revision, document closure, or editor closure invalidates the Rust preview. Passive timeline queries do not finish an active paint gesture.
