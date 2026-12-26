@@ -107,7 +107,7 @@ impl PrintLayout {
         let h = snapshot.state().height as f32;
         let real = |v: [f32; 4]| {
             v.into_iter()
-                .map(|v| lopdf::Object::Real(v * scale))
+                .map(|v| lopdf::Object::Real(f64::from(v * scale)))
                 .collect::<Vec<_>>()
         };
         for id in pdf.get_pages().values() {

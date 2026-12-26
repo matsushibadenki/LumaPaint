@@ -1,0 +1,303 @@
+[
+  {
+    "crate": "android_system_properties",
+    "num": "0.1.7",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": null
+  },
+  {
+    "crate": "brotli",
+    "num": "9.1.5",
+    "yanked": false,
+    "license": "BSD-3-Clause AND MIT",
+    "rust_version": "1.59.0"
+  },
+  {
+    "crate": "brotli-decompressor",
+    "num": "6.4.2",
+    "yanked": false,
+    "license": "BSD-3-Clause/MIT",
+    "rust_version": null
+  },
+  {
+    "crate": "byteorder",
+    "num": "1.5.1",
+    "yanked": false,
+    "license": "Unlicense OR MIT",
+    "rust_version": "1.60"
+  },
+  {
+    "crate": "cc",
+    "num": "1.13.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.65.0"
+  },
+  {
+    "crate": "find-msvc-tools",
+    "num": "0.1.17",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.65.0"
+  },
+  {
+    "crate": "fontconfig-parser",
+    "num": "0.5.9",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": null
+  },
+  {
+    "crate": "glow",
+    "num": "0.18.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "rust_version": null
+  },
+  {
+    "crate": "http",
+    "num": "1.6.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.57.0"
+  },
+  {
+    "crate": "image-webp",
+    "num": "0.2.5",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.80.1"
+  },
+  {
+    "crate": "javascriptcore-rs",
+    "num": "2.1.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": null
+  },
+  {
+    "crate": "javascriptcore-rs-sys",
+    "num": "2.1.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": null
+  },
+  {
+    "crate": "jiff",
+    "num": "1.1.0",
+    "yanked": false,
+    "license": "Unlicense OR MIT",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "jiff-core",
+    "num": "1.1.0",
+    "yanked": false,
+    "license": "Unlicense OR MIT",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "jiff-static",
+    "num": "1.1.0",
+    "yanked": false,
+    "license": "Unlicense OR MIT",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "lopdf",
+    "num": "0.48.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.88"
+  },
+  {
+    "crate": "macro_rules_attribute",
+    "num": "0.2.3",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT OR Zlib",
+    "rust_version": null
+  },
+  {
+    "crate": "macro_rules_attribute-proc_macro",
+    "num": "0.2.3",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT OR Zlib",
+    "rust_version": null
+  },
+  {
+    "crate": "memchr",
+    "num": "2.8.4",
+    "yanked": false,
+    "license": "Unlicense OR MIT",
+    "rust_version": "1.61"
+  },
+  {
+    "crate": "muda",
+    "num": "0.22.2",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92"
+  },
+  {
+    "crate": "naga",
+    "num": "31.0.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.87"
+  },
+  {
+    "crate": "naga-types",
+    "num": "31.0.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": null
+  },
+  {
+    "crate": "pastey",
+    "num": "0.2.3",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.54"
+  },
+  {
+    "crate": "pin-project-lite",
+    "num": "0.2.19",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.37"
+  },
+  {
+    "crate": "rustc-hash",
+    "num": "2.1.4",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.77"
+  },
+  {
+    "crate": "rustls",
+    "num": "0.23.48",
+    "yanked": false,
+    "license": "Apache-2.0 OR ISC OR MIT",
+    "rust_version": "1.71"
+  },
+  {
+    "crate": "serde_json",
+    "num": "1.0.156",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.71"
+  },
+  {
+    "crate": "sha2",
+    "num": "0.11.3",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.88"
+  },
+  {
+    "crate": "sync_wrapper",
+    "num": "1.0.3",
+    "yanked": false,
+    "license": "Apache-2.0",
+    "rust_version": null
+  },
+  {
+    "crate": "webkit2gtk",
+    "num": "3.1.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92"
+  },
+  {
+    "crate": "webkit2gtk-sys",
+    "num": "3.1.0",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.92"
+  },
+  {
+    "crate": "wgpu",
+    "num": "31.0.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.87.0"
+  },
+  {
+    "crate": "wgpu-core",
+    "num": "31.0.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.87"
+  },
+  {
+    "crate": "wgpu-core-deps-apple",
+    "num": "31.0.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.87"
+  },
+  {
+    "crate": "wgpu-core-deps-emscripten",
+    "num": "31.0.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.87"
+  },
+  {
+    "crate": "wgpu-core-deps-linux-android-bsd",
+    "num": "31.0.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.87"
+  },
+  {
+    "crate": "wgpu-core-deps-windows",
+    "num": "31.0.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.87"
+  },
+  {
+    "crate": "wgpu-hal",
+    "num": "31.0.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.87"
+  },
+  {
+    "crate": "wgpu-naga-bridge",
+    "num": "31.0.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.87"
+  },
+  {
+    "crate": "wgpu-sync",
+    "num": "31.0.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.87"
+  },
+  {
+    "crate": "wgpu-types",
+    "num": "31.0.1",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.87"
+  },
+  {
+    "crate": "windows-link",
+    "num": "0.101.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "windows-sys",
+    "num": "0.101.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85"
+  }
+]

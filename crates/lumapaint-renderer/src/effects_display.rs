@@ -246,6 +246,7 @@ impl EffectsDisplay {
                 crate::gpu_metrics::create_texture!(
                     device,
                     &wgpu::TextureDescriptor {
+                        texture_binding_view_dimension: None,
                         label: Some("Direct effects texture"),
                         size: wgpu::Extent3d {
                             width: size.0,
@@ -265,6 +266,7 @@ impl EffectsDisplay {
             });
         let source_view = source_texture.map(|texture| {
             texture.create_view(&wgpu::TextureViewDescriptor {
+                swizzle: wgpu::TextureComponentSwizzle::default(),
                 format: Some(wgpu::TextureFormat::Rgba8Unorm),
                 ..Default::default()
             })

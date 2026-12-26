@@ -1023,6 +1023,7 @@ impl TileTexture {
         let texture = crate::gpu_metrics::create_texture!(
             device,
             &wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: Some("Tile composite"),
                 size: wgpu::Extent3d {
                     width,
@@ -2801,6 +2802,7 @@ impl Renderer {
                     let texture = crate::gpu_metrics::create_texture!(
                         self.device,
                         &wgpu::TextureDescriptor {
+                            texture_binding_view_dimension: None,
                             label: Some("Retained tiled text target"),
                             size: wgpu::Extent3d {
                                 width: prepared.size.0,
@@ -3016,6 +3018,7 @@ impl Renderer {
                 let texture = crate::gpu_metrics::create_texture!(
                     self.device,
                     &wgpu::TextureDescriptor {
+                        texture_binding_view_dimension: None,
                         label: Some("Retained text GPU composite"),
                         size: wgpu::Extent3d {
                             width: prepared.size.0,
@@ -3604,6 +3607,7 @@ impl Renderer {
         prepared: PreparedSvgLayer<P>,
     ) -> CachedSvg {
         let view = texture.create_view(&wgpu::TextureViewDescriptor {
+            swizzle: wgpu::TextureComponentSwizzle::default(),
             format: Some(wgpu::TextureFormat::Rgba8UnormSrgb),
             ..Default::default()
         });
@@ -3851,6 +3855,7 @@ impl Renderer {
         let (brush_format, brush_features) = brush_format_for_adapter(&adapter);
         let (device, queue) = adapter
             .request_device(&wgpu::DeviceDescriptor {
+                default_queue: wgpu::QueueDescriptor::default(),
                 label: Some("LumaPaint preview device"),
                 #[cfg(target_os = "ios")]
                 required_limits: wgpu::Limits {
@@ -3890,7 +3895,7 @@ impl Renderer {
             .formats
             .iter()
             .copied()
-            .find(wgpu::TextureFormat::is_srgb)
+            .find(wgpu::TextureFormat::has_srgb_suffix)
             .ok_or("No sRGB surface format available")?;
         let mut config = surface
             .get_default_config(&adapter, viewport.width, viewport.height)
@@ -4669,6 +4674,7 @@ impl Renderer {
             let texture = crate::gpu_metrics::create_texture!(
                 self.device,
                 &wgpu::TextureDescriptor {
+                    texture_binding_view_dimension: None,
                     label: Some("Linear high precision composite"),
                     size: wgpu::Extent3d {
                         width: viewport.width,
@@ -5322,6 +5328,7 @@ impl Renderer {
             let texture = crate::gpu_metrics::create_texture!(
                 self.device,
                 &wgpu::TextureDescriptor {
+                    texture_binding_view_dimension: None,
                     label: Some("Brush paint mask"),
                     size: wgpu::Extent3d {
                         width: viewport.width,

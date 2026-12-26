@@ -28,14 +28,14 @@ fn resolve<'a>(doc: &'a lopdf::Document, mut value: &'a Object) -> Result<&'a Ob
 }
 fn num(o: &Object) -> Result<f32, ImportError> {
     let n = match o {
-        Object::Integer(n) => *n as f32,
+        Object::Integer(n) => *n as f64,
         Object::Real(n) => *n,
         _ => return Err(malformed()),
     };
     if !n.is_finite() || n.abs() > 1e7 {
         return Err(malformed());
     }
-    Ok(n)
+    Ok(n as f32)
 }
 fn nums(o: &[Object], n: usize) -> Result<Vec<f32>, ImportError> {
     if o.len() != n {
@@ -1028,6 +1028,27 @@ fn read_page(
 mod transparency_tests {
     use super::*;
     use lopdf::{dictionary, Stream};
+    #[test]
+    fn f64_numbers_are_bounded_before_rounding_to_document_coordinates() {
+        assert_eq!(num(&Object::Real(0.5)).unwrap(), 0.5);
+        assert_eq!(num(&Object::Real(10_000_000.)).unwrap(), 10_000_000.);
+        for value in [
+            10_000_000.1,
+            -10_000_000.1,
+            f64::MAX,
+            f64::INFINITY,
+            f64::NAN,
+        ] {
+            assert!(matches!(
+                num(&Object::Real(value)),
+                Err(ImportError::Malformed(_))
+            ));
+        }
+        assert!(matches!(
+            num(&Object::Integer(i64::MAX)),
+            Err(ImportError::Malformed(_))
+        ));
+    }
     fn interpret(isolated: bool, knockout: bool, alpha: f32) -> Result<String, ImportError> {
         let mut doc = lopdf::Document::new();
         let form = doc.add_object(Stream::new(

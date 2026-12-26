@@ -171,6 +171,8 @@ pub(super) fn rasterize_shared(
             None,
             None,
         )?;
+        // The imported texture must be fully defined even if a caller draws only a region.
+        surface.canvas().clear(skia_safe::Color::TRANSPARENT);
         draw(&mut surface);
         context.flush(None);
         if !context.submit(gpu::SyncCpu::No) || context.abandoned() {
@@ -209,6 +211,7 @@ pub(super) fn rasterize_shared(
             device.create_texture_from_hal::<wgpu::hal::api::Metal>(
                 hal,
                 &wgpu::TextureDescriptor {
+                    texture_binding_view_dimension: None,
                     label: Some("Shared Skia vector texture"),
                     size,
                     mip_level_count: 1,
@@ -219,6 +222,7 @@ pub(super) fn rasterize_shared(
                     view_formats: &[wgpu::TextureFormat::Rgba8UnormSrgb],
                 },
                 wgpu::TextureUses::COLOR_TARGET,
+                true, // Skia cleared every texel and submitted writes on this same queue.
             )
         })
     });
@@ -389,6 +393,7 @@ mod tests {
                 let texture = device.create_texture_with_data(
                     &queue,
                     &wgpu::TextureDescriptor {
+                        texture_binding_view_dimension: None,
                         label: None,
                         size: wgpu::Extent3d {
                             width: bounds[2] as u32,
@@ -586,7 +591,7 @@ mod tests {
         let adapter = pollster::block_on(instance.request_adapter(&Default::default())).unwrap();
         let (device, queue) =
             pollster::block_on(adapter.request_device(&Default::default())).unwrap();
-        for (body, opacity) in [
+        for (case, (body, opacity)) in [
             (
                 r#"<defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="red"/><stop offset="1" stop-color="blue" stop-opacity=".4"/></linearGradient></defs><rect x="8" y="7" width="125" height="61" fill="url(#g)"/>"#,
                 1.0,
@@ -603,7 +608,10 @@ mod tests {
                 r#"<text x="5" y="40" font-size="24" font-family="sans-serif">GPU 日本語</text>"#,
                 0.6,
             ),
-        ] {
+        ]
+        .into_iter()
+        .enumerate()
+        {
             let source = format!(
                 r#"<svg xmlns="http://www.w3.org/2000/svg" width="180" height="80">{body}</svg>"#
             );
@@ -619,6 +627,7 @@ mod tests {
             // thread-local context and backend wrappers.
             SHARED_CONTEXTS.with(|slot| slot.borrow_mut().clear());
             let _view = texture.create_view(&wgpu::TextureViewDescriptor {
+                swizzle: wgpu::TextureComponentSwizzle::default(),
                 format: Some(wgpu::TextureFormat::Rgba8UnormSrgb),
                 ..Default::default()
             });
@@ -684,6 +693,42 @@ mod tests {
             );
             drop(mapped);
             buffer.unmap();
+            if let Ok(directory) = std::env::var("LUMAPAINT_GPU_ARTIFACTS") {
+                std::fs::create_dir_all(&directory).unwrap();
+                let mut straight = actual;
+                for pixel in straight.as_chunks_mut::<4>().0 {
+                    let alpha = u32::from(pixel[3]);
+                    for channel in &mut pixel[..3] {
+                        *channel = (u32::from(*channel) * 255 + alpha / 2)
+                            .checked_div(alpha)
+                            .unwrap_or(0)
+                            .min(255) as u8;
+                    }
+                }
+                image::save_buffer(
+                    std::path::Path::new(&directory).join(format!("shared-metal-svg-{case}.png")),
+                    &straight,
+                    width,
+                    height,
+                    image::ColorType::Rgba8,
+                )
+                .unwrap();
+                for pixel in straight.as_chunks_mut::<4>().0 {
+                    let alpha = u32::from(pixel[3]);
+                    for channel in &mut pixel[..3] {
+                        *channel = ((u32::from(*channel) * alpha + 255 * (255 - alpha) + 127) / 255) as u8;
+                    }
+                    pixel[3] = 255;
+                }
+                image::save_buffer(
+                    std::path::Path::new(&directory).join(format!("shared-metal-svg-{case}-white.png")),
+                    &straight,
+                    width,
+                    height,
+                    image::ColorType::Rgba8,
+                )
+                .unwrap();
+            }
         }
         let unsupported = r#"<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><defs><pattern id="g" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="red"/></pattern></defs><rect width="16" height="16" fill="url(#g)"/></svg>"#;
         assert!(super::super::rasterize_svg_object_shared(

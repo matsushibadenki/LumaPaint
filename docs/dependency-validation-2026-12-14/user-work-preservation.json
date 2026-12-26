@@ -1,0 +1,9 @@
+{
+  "all_initial_rust_source_diffs_unchanged": true,
+  "source_diff_count": 24,
+  "user_mask_tile_benchmark_hashes": {
+    "crates/lumapaint-core/src/tiles.rs": "da68ca98fdb90ee2623dea4bd8c8a8d73c0db2623f1f597fd60e70caf32c48b8",
+    "crates/lumapaint-core/src/layer_mask_paint.rs": "6c7d5b01c2b81efe4fb2d8bb268922cc84189c297fea4bd5357c2bf9c9ea4a14",
+    "crates/lumapaint-core/examples/bench_mask_selection.rs": "e2f15f73c7794d7639ccea9c20123fba895456f2553dfba4c7ecfce916ddfb77"
+  }
+}

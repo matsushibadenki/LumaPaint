@@ -170,6 +170,7 @@ struct Out {@builtin(position) position:vec4<f32>,@location(0) uv:vec2<f32>,@loc
         let texture = crate::gpu_metrics::create_texture!(
             device,
             &wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: Some("Retained motion surface"),
                 size: wgpu::Extent3d {
                     width: size[0],
@@ -323,6 +324,7 @@ struct Out {@builtin(position) position:vec4<f32>,@location(0) uv:vec2<f32>,@loc
             let depth = crate::gpu_metrics::create_texture!(
                 device,
                 &wgpu::TextureDescriptor {
+                    texture_binding_view_dimension: None,
                     label: Some("Motion mesh depth"),
                     size: wgpu::Extent3d {
                         width: v.width,
@@ -341,6 +343,7 @@ struct Out {@builtin(position) position:vec4<f32>,@location(0) uv:vec2<f32>,@loc
             let color = crate::gpu_metrics::create_texture!(
                 device,
                 &wgpu::TextureDescriptor {
+                    texture_binding_view_dimension: None,
                     label: Some("Motion mesh MSAA"),
                     size: wgpu::Extent3d {
                         width: v.width,
@@ -445,6 +448,7 @@ mod tests {
             depth_or_array_layers: 1,
         };
         let output = device.create_texture(&wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: Some("Mesh test output"),
             size,
             mip_level_count: 1,

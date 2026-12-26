@@ -7,7 +7,7 @@ version = "0.0.2"
 edition = "2021"
 
 [workspace.dependencies]
-serde = { version = "=1.0.229", features = ["derive", "rc"] }
+serde = { version = "=1.0.230", features = ["derive", "rc"] }
 
 [profile.release]
 lto = "thin"

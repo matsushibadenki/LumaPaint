@@ -116,7 +116,7 @@ impl Interpreter<'_> {
                         let values: Vec<Object> = endpoints[0]
                             .iter()
                             .zip(&endpoints[1])
-                            .map(|(a, b)| Object::Real(a + weight * (b - a)))
+                            .map(|(a, b)| Object::Real(f64::from(a + weight * (b - a))))
                             .collect();
                         Ok((t, self.color(&values, channels)?))
                     })

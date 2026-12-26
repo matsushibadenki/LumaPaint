@@ -1,0 +1,29 @@
+{
+  "url": "https://registry.npmjs.org/animejs/latest",
+  "version": "5.0.1",
+  "dist": {
+    "shasum": "0a505d9973222821b947bf6c83d38a6f85ecd374",
+    "tarball": "https://registry.npmjs.org/animejs/-/animejs-5.0.1.tgz",
+    "fileCount": 221,
+    "integrity": "sha512-GHtCu9uDUcVxDjGFiZ5VGN5OZSt3KExdMrtITnRXYQIZXt8GmHeImjI5uno6lDXhdEQ0SIoWbqX73m1kFaDYhw==",
+    "signatures": [
+      {
+        "sig": "MEQCIG0UGr5P7WPMtv5Hl/7KZCL1SU8kAd3omwJJPAawaRDwAiBd/Hk35cFRJq/9K7S33v2HwRHQEvsTp9twLdmuHztlKg==",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "sig": "MEUCIHnLpInOqBxK9sizMvsjMZIOJemqxBT8SG9b7/AndewpAiEAoxB7YpMQ6spTgHc9ZcqgwcQTbN4GdDvq0VGZfi0pYC8=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "unpackedSize": 2464609
+  },
+  "repository": {
+    "url": "git+https://github.com/juliangarnier/anime.git",
+    "type": "git"
+  },
+  "license": "MIT",
+  "bundle_sha256": "4bf5c6f445d2199252d8e2a986d05f3612483485d02d7102fc7046ee70ccd811",
+  "integrity_verified": true,
+  "published_at": "2026-12-08T16:38:53.919Z"
+}

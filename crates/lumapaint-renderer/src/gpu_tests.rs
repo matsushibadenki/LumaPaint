@@ -28,6 +28,7 @@ fn gpu_vector_srgb_red_reaches_display_p3_without_color_shift() {
     let tex = gpu.device.create_texture_with_data(
         &gpu.queue,
         &wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size: wgpu::Extent3d {
                 width: 1,
@@ -65,6 +66,7 @@ fn gpu_vector_srgb_red_reaches_display_p3_without_color_shift() {
     let vector_group = group(&image);
     let target = || {
         gpu.device.create_texture(&wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size: wgpu::Extent3d {
                 width: W,
@@ -318,6 +320,7 @@ fn gpu_extended_tile_upload_preserves_out_of_gamut_and_alpha() {
         ],
     });
     let output = gpu.device.create_texture(&wgpu::TextureDescriptor {
+        texture_binding_view_dimension: None,
         label: None,
         size: wgpu::Extent3d {
             width: W,
@@ -429,6 +432,7 @@ fn gpu_extended_tile_upload_preserves_out_of_gamut_and_alpha() {
         ],
     });
     let p3 = gpu.device.create_texture(&wgpu::TextureDescriptor {
+        texture_binding_view_dimension: None,
         label: None,
         size: wgpu::Extent3d {
             width: W,
@@ -545,6 +549,7 @@ fn gpu_onion_overlay_matches_surface_formats_and_keeps_half_alpha() {
         let texture = gpu.device.create_texture_with_data(
             &gpu.queue,
             &wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: None,
                 size: wgpu::Extent3d {
                     width: 1,
@@ -584,6 +589,7 @@ fn gpu_onion_overlay_matches_surface_formats_and_keeps_half_alpha() {
             ],
         });
         let output = gpu.device.create_texture(&wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size: wgpu::Extent3d {
                 width: W,
@@ -710,6 +716,7 @@ fn gpu_rgba16f_accumulates_low_alpha_and_presents_without_channel_conversion() {
         &gpu.uniform_layout,
     );
     let descriptor = |format, usage| wgpu::TextureDescriptor {
+        texture_binding_view_dimension: None,
         label: None,
         size: wgpu::Extent3d {
             width: 1,
@@ -966,6 +973,7 @@ impl Gpu {
             eprintln!("Brush accumulation format: {brush_format:?}");
             let (device, queue) = adapter
                 .request_device(&wgpu::DeviceDescriptor {
+                    default_queue: wgpu::QueueDescriptor::default(),
                     required_features: brush_features,
                     ..Default::default()
                 })
@@ -1073,6 +1081,7 @@ impl Gpu {
         };
         let texture = |format, usage| {
             self.device.create_texture(&wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: None,
                 size,
                 mip_level_count: 1,
@@ -1262,6 +1271,7 @@ impl Gpu {
             self.device.create_texture_with_data(
                 &self.queue,
                 &wgpu::TextureDescriptor {
+                    texture_binding_view_dimension: None,
                     label: Some("Pixel layer brush comparison"),
                     size: wgpu::Extent3d {
                         width,
@@ -1320,6 +1330,7 @@ impl Gpu {
             ],
         });
         let output = self.device.create_texture(&wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size: wgpu::Extent3d {
                 width: W,
@@ -1657,6 +1668,7 @@ fn gpu_workspace_shared_pixels_preserve_diff_uploads() {
     let texture = gpu.device.create_texture_with_data(
         &gpu.queue,
         &wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: Some("Shared workspace upload regression"),
             size: wgpu::Extent3d {
                 width: 64,
@@ -1757,6 +1769,7 @@ fn gpu_svg_strided_upload_preserves_padding_and_bottom_right_edges() {
         let texture = gpu.device.create_texture_with_data(
             &gpu.queue,
             &wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: Some("Strided upload edge regression"),
                 size,
                 mip_level_count: 1,
@@ -1983,6 +1996,7 @@ fn gpu_tile_preview_uses_document_coordinates_and_premultiplied_blending() {
     });
     let render = || {
         let output = gpu.device.create_texture(&wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size: wgpu::Extent3d {
                 width: 305,
@@ -2482,6 +2496,7 @@ fn gpu_vector_drag_translates_cached_content_and_clips_to_document() {
     let texture = gpu.device.create_texture_with_data(
         &gpu.queue,
         &wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size: wgpu::Extent3d {
                 width: 960,
@@ -2545,6 +2560,7 @@ fn gpu_vector_drag_translates_cached_content_and_clips_to_document() {
             depth_or_array_layers: 1,
         };
         let output = gpu.device.create_texture(&wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size,
             mip_level_count: 1,
@@ -2640,6 +2656,7 @@ fn gpu_text_frame_overlay_pipeline_is_valid() {
     let pipeline =
         frame_overlay::pipeline(&gpu.device, &layout, wgpu::TextureFormat::Rgba8UnormSrgb);
     let output = gpu.device.create_texture(&wgpu::TextureDescriptor {
+        texture_binding_view_dimension: None,
         label: None,
         size: wgpu::Extent3d {
             width: W,
@@ -2724,6 +2741,7 @@ fn gpu_channel_components_and_alpha() {
     };
     let texture = |usage| {
         gpu.device.create_texture(&wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size,
             mip_level_count: 1,
@@ -2869,6 +2887,7 @@ fn gpu_svg_rect_upload_matches_full_image_after_move_clear_and_undo() {
     let texture = gpu.device.create_texture_with_data(
         &gpu.queue,
         &wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: Some("SVG differential upload regression"),
             size: wgpu::Extent3d {
                 width,
@@ -3039,6 +3058,7 @@ fn gpu_pixel_tile_upload_preserves_untouched_pixels_opacity_and_edge_clears() {
     let texture = gpu.device.create_texture_with_data(
         &gpu.queue,
         &wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: Some("SVG differential upload regression"),
             size: wgpu::Extent3d {
                 width,
@@ -3285,6 +3305,7 @@ fn gpu_artboard_exterior_masks_page_pixels() {
     };
     let texture = |usage| {
         gpu.device.create_texture(&wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size,
             mip_level_count: 1,
@@ -3495,6 +3516,7 @@ fn verify_object_texture_moves(shared: bool) {
     let texture = gpu.device.create_texture_with_data(
         &gpu.queue,
         &wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size: wgpu::Extent3d {
                 width: rectangle[2] as u32,
@@ -3524,6 +3546,7 @@ fn verify_object_texture_moves(shared: bool) {
     #[cfg(not(all(feature = "skia", target_os = "macos")))]
     assert!(!shared);
     let texture_view = texture.create_view(&wgpu::TextureViewDescriptor {
+        swizzle: wgpu::TextureComponentSwizzle::default(),
         format: Some(format),
         ..Default::default()
     });
@@ -3590,6 +3613,7 @@ fn verify_object_texture_moves(shared: bool) {
     let retained_source = cache.source.as_ptr();
     let retained_path = cache.objects[0].path.data.as_ptr();
     let output = gpu.device.create_texture(&wgpu::TextureDescriptor {
+        texture_binding_view_dimension: None,
         label: None,
         size: wgpu::Extent3d {
             width: W,
@@ -3919,6 +3943,7 @@ fn retained_text_frames_comparison(opacity: f32, overlap: bool, tiled: bool) {
             gpu.device.create_texture_with_data(
                 &gpu.queue,
                 &wgpu::TextureDescriptor {
+                    texture_binding_view_dimension: None,
                     label: None,
                     size: wgpu::Extent3d {
                         width: rect[2] as u32,
@@ -3981,6 +4006,7 @@ fn retained_text_frames_comparison(opacity: f32, overlap: bool, tiled: bool) {
             let texture = gpu.device.create_texture_with_data(
                 &gpu.queue,
                 &wgpu::TextureDescriptor {
+                    texture_binding_view_dimension: None,
                     label: None,
                     size: wgpu::Extent3d {
                         width,
@@ -4009,6 +4035,7 @@ fn retained_text_frames_comparison(opacity: f32, overlap: bool, tiled: bool) {
         })
         .collect();
     let composite = gpu.device.create_texture(&wgpu::TextureDescriptor {
+        texture_binding_view_dimension: None,
         label: None,
         size: wgpu::Extent3d {
             width: 960,
@@ -4089,6 +4116,7 @@ fn retained_text_frames_comparison(opacity: f32, overlap: bool, tiled: bool) {
         });
         let render = |runs: &[(wgpu::BindGroup, wgpu::BindGroup)]| {
             let output = gpu.device.create_texture(&wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: None,
                 size: wgpu::Extent3d {
                     width: W,
@@ -4345,6 +4373,7 @@ fn gpu_tiled_text_replacement_clears_old_bounds_without_materialization() {
     let gpu = Gpu::new();
     let (width, height) = (512, 384);
     let target = gpu.device.create_texture(&wgpu::TextureDescriptor {
+        texture_binding_view_dimension: None,
         label: None,
         size: wgpu::Extent3d {
             width,

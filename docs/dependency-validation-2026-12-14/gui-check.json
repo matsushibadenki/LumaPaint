@@ -1,0 +1,15 @@
+{
+  "app": "target/debug/bundle/macos/LumaPaint.app",
+  "binary_sha256": "38ae016cbc37404e5d430124bf9a973399bec584a69306828f177cdf342c2880",
+  "document": "new unsaved A4 RGB/sRGB 8-bit test document",
+  "metal": "Apple M4, ready",
+  "stroke_counts": [
+    1,
+    0,
+    1
+  ],
+  "toolbar_brush_selected_after_ready": true,
+  "recovery_copies": "Later selected; no recovery copies deleted or restored",
+  "cleanup": "Only newly created test document closed/discarded; no documents left open",
+  "latency_comparison": "deferred"
+}

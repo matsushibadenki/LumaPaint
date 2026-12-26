@@ -1,0 +1,77 @@
+diff --git a/crates/lumapaint-core/src/layer_mask_paint.rs b/crates/lumapaint-core/src/layer_mask_paint.rs
+index 4ae8c5b..91ebf54 100644
+--- a/crates/lumapaint-core/src/layer_mask_paint.rs
++++ b/crates/lumapaint-core/src/layer_mask_paint.rs
+@@ -196,6 +196,9 @@ impl LayerMask {
+                 };
+                 let depth = tile[((wy % crate::tiles::TILE_SIZE) * crate::tiles::TILE_SIZE
+                     + wx % crate::tiles::TILE_SIZE) as usize];
++                if depth == 0. {
++                    continue;
++                }
+                 let amount = (1. - (-depth).exp()) * brush.opacity * brush.alpha;
+                 let old = if self.inverted { 255 - *pixel } else { *pixel };
+                 let value = crate::brush_blend::composite_gray(
+@@ -515,6 +518,62 @@ mod tests {
+         .unwrap();
+         assert_eq!(mask.coverage([16.5, 16.5]), 1.);
+     }
++    #[test]
++    fn zero_depth_preserves_gray_masks_for_blends_and_inversion() {
++        use crate::{
++            brush_blend::BrushBlendMode, selection_raster::SelectionRaster, tiles::RasterDab,
++        };
++        let selection = Selection::from_raster(
++            SelectionRaster::from_coverage([32, 32], [1., 0., 0., 1., 0., 0.], |x, y| {
++                ((x * 23 + y * 11) % 256) as u8
++            })
++            .unwrap(),
++        )
++        .unwrap();
++        let clip = Selection::new(
++            crate::selection::SelectionShape::Rectangle,
++            [0., 0., 2., 2.],
++        );
++        let dab = RasterDab {
++            x: 24.5,
++            y: 24.5,
++            radius: 2.,
++            hardness: 1.,
++            weight: 1.,
++            texture: 0.,
++            texture_scale: 1.,
++            material: Default::default(),
++        };
++        for inverted in [false, true] {
++            for blend_mode in [
++                BrushBlendMode::Normal,
++                BrushBlendMode::Clear,
++                BrushBlendMode::Dissolve,
++                BrushBlendMode::Multiply,
++                BrushBlendMode::Hue,
++            ] {
++                let mut mask =
++                    LayerMask::from_selection(MaskKind::Pixel, Some(&selection), 32, 32).unwrap();
++                mask.inverted = inverted;
++                let before = mask.clone();
++                mask.paint_brush_dabs(
++                    (32, 32),
++                    &[dab],
++                    crate::document::Brush {
++                        color: [57; 3],
++                        opacity: 0.6,
++                        alpha: 0.8,
++                        blend_mode,
++                        ..Default::default()
++                    },
++                    Some(&clip),
++                )
++                .unwrap();
++                assert_eq!(mask, before, "{blend_mode:?}, inverted={inverted}");
++            }
++        }
++    }
++
+     #[test]
+     fn brush_splices_runs_crossing_both_sides_of_the_edited_tile() {
+         use crate::{document::Brush, tiles::RasterDab};

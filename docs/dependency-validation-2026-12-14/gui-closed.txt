@@ -1,0 +1,96 @@
+The following is a diff from the previous accessibility tree for Window: "LumaPaint" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 199-201
+~197 standard window LumaPaint, Secondary Actions: Raise
+~	198 scroll area
++		199 HTML content Description: LumaPaint, URL: tauri://localhost/
++			200 container
++				201 pop up button LumaPaintメニュー
++				202 menu bar アプリケーションメニュー
++					203 (collapsed) ファイル, Secondary Actions: Expand
++					204 (collapsed) 編集, Secondary Actions: Expand
++					205 (collapsed) イメージ, Secondary Actions: Expand
++					206 (collapsed) オブジェクト, Secondary Actions: Expand
++					207 (collapsed) レイヤー, Secondary Actions: Expand
++					208 (collapsed) 書式, Secondary Actions: Expand
++					209 (collapsed) 選択, Secondary Actions: Expand
++					210 (collapsed) 選択範囲, Secondary Actions: Expand
++					211 (collapsed) フィルター, Secondary Actions: Expand
++					212 (collapsed) 表示, Secondary Actions: Expand
++					213 (collapsed) プラグイン, Secondary Actions: Expand
++					214 (collapsed) ウインドウ, Secondary Actions: Expand
++					215 (collapsed) ヘルプ, Secondary Actions: Expand
++				216 toggle button 画像・動画ブラウザー, Value: off
++				217 toggle button LUTエディタ, Value: off
++				218 toggle button カラートーンクリエイター, Value: off
++				219 toggle button パネル, Value: on
++			220 container ハンド
++				221 text ペイント用ツール ハンド ドラッグしてドキュメントの表示位置を移動
++				222 text ドキュメントは開かれていません
++			223 container
++				224 container ツール, Help: クリックで選択。選択中のアイコンをクリック、またはダブルクリックで設定。長押し・右クリックでツール切替。
++					225 (settable, unknown) ツールモードを切り替え
++						226 radio button ペイント用ツール, Value: 1
++						227 radio button ベクター用ツール, Value: 0
++						228 radio button レイアウト用ツール, Value: 0
++						229 radio button アニメーション用ツール, Value: 0
++					230 toggle button (disabled) ベクター選択 · ベクター選択, Value: off
++					231 toggle button (disabled) 選択ツール · 長方形選択, Value: off
++					232 toggle button (disabled) なげなわ · なげなわ, Value: off
++					233 toggle button (disabled) オブジェクト選択 · オブジェクト選択, Value: off
++					234 toggle button (disabled) 表示ツール · 拡大, Value: off
++					235 toggle button (disabled) ハンド, Value: on
++					236 toggle button (disabled) 変形ツール · 拡大・縮小, Value: off
++					237 toggle button (disabled) 切り抜き, Help: 切り抜き (C), Value: off
++					238 toggle button (disabled) スポイト, Help: スポイト (I), Value: off
++					239 toggle button (disabled) グラデーション, Help: グラデーション (G), Value: off
++					240 toggle button (disabled) 塗りつぶし, Help: 塗りつぶし (⇧G), Value: off
++					241 toggle button (disabled) 描くツール · ブラシ, Value: off
++					242 toggle button (disabled) コピースタンプ, Help: コピースタンプ (S), Value: off
++					243 toggle button (disabled) 消すツール · 消しゴム, Value: off
++					244 toggle button (disabled) ぼかし · ぼかし, Value: off
++					245 container 描画色 · 背景色
++						246 button (collapsed) 背景色, Help: 背景色: #FFFFFF, Secondary Actions: Expand
++						247 button (collapsed) 描画色, Help: 描画色: #202020, Secondary Actions: Expand
++						248 button 描画色と背景色を入れ替え, Help: 描画色と背景色を入れ替え (X)
++				249 button (disabled, collapsed) ドキュメントの配置, Secondary Actions: Expand
++				250 tab group (selectable) ドキュメント 1
++				251 text タブをここにドロップ
++				252 menu Secondary Actions: Cancel
++				253 menu Secondary Actions: Cancel
++				254 tab group (selectable) ドキュメント下部パネル
++					255 tab (selectable, collapsed) タイムライン, Secondary Actions: Expand
++					256 tab (selectable, collapsed) AI生成, Secondary Actions: Expand
++				257 container 使用した色
++					258 button 描画色に設定 · #202020 · 100% · srgb
++				259 container プロパティ
++					260 splitter パネルの幅, Value: 308
++					261 container
++						262 text レイヤー
++						263 button パネルを切り離す
++						264 button パネル配置をリセット
++					265 tab group (selectable) プロパティ
++						266 tab (selected) レイヤー
++						267 tab (selectable) レイヤーエフェクト
++						268 tab (selectable) スウォッチ
++						269 tab (selectable) カラー
++						270 tab (selectable) グラデーション
++						271 tab (selectable) ブラシ
++						272 tab (selectable) 線
++						273 tab (selectable) スクリーントーン
++						274 tab (selectable) 文字
++						275 tab (selectable) 飾り文字
++						276 tab (selectable) 変形
++						277 tab (selectable) 整列
++						278 tab (selectable) パスファインダー
++						279 tab (selectable) ページ
++						280 tab (selectable) リンク
++						281 tab (selectable) モーション
++						282 tab (selectable) ドキュメント
++					283 container レイヤー
++						284 button レイヤー
++						285 button チャンネル
++						286 button パス
++	287 close button
++	288 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
++	289 minimize button
++	290 text LumaPaint

@@ -90,7 +90,14 @@ pub(super) fn apply(
         snapshot.state().width as f32,
         snapshot.state().height as f32,
     ]);
-    let real = |values: &[f32]| values.iter().copied().map(Object::Real).collect::<Vec<_>>();
+    let real = |values: &[f32]| {
+        values
+            .iter()
+            .copied()
+            .map(f64::from)
+            .map(Object::Real)
+            .collect::<Vec<_>>()
+    };
     let mut ops = vec![
         Operation::new("q", vec![]),
         Operation::new(

@@ -144,6 +144,7 @@ pub(super) const SVG_COMPARISON_BUDGET: usize = 32 * 1024 * 1024;
 
 pub(super) fn svg_texture_descriptor(width: u32, height: u32) -> wgpu::TextureDescriptor<'static> {
     wgpu::TextureDescriptor {
+        texture_binding_view_dimension: None,
         label: Some("SVG layer texture"),
         size: wgpu::Extent3d {
             width,

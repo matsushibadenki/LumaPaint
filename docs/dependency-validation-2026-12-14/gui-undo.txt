@@ -1,0 +1,11 @@
+The following is a diff from the previous accessibility tree for Window: "名称未設定 1 * — LumaPaint" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 222-251
+~				220 container ハンド
+~					221 text ペイント用ツール ハンド ドラッグしてドキュメントの表示位置を移動
+~						265 toggle button ハンド, Value: on
+~						271 toggle button 描くツール · ブラシ, Value: off
+~						289 image ドラッグしてドキュメントの表示位置を移動
+~						294 container 復旧用コピーを更新中…
+~							295 text 復旧用コピーを更新中…
+~							370 text 1 レイヤー 0 ストローク
+The focused UI element is 197 container

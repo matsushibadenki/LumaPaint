@@ -1,0 +1,265 @@
+{
+  "mask": {
+    "1-plain-none": {
+      "n": 50,
+      "median_ms": 0.3149375,
+      "p95_ms": 0.325334,
+      "p99_ms": 0.32720800000000005,
+      "maximum_ms": 0.32720800000000005
+    },
+    "1-plain-feather": {
+      "n": 50,
+      "median_ms": 0.3637085,
+      "p95_ms": 0.37166699999999997,
+      "p99_ms": 0.438666,
+      "maximum_ms": 0.438666
+    },
+    "1-graphite-none": {
+      "n": 50,
+      "median_ms": 0.32454150000000004,
+      "p95_ms": 1.558875,
+      "p99_ms": 6.553,
+      "maximum_ms": 6.553
+    },
+    "1-graphite-feather": {
+      "n": 50,
+      "median_ms": 0.3930215,
+      "p95_ms": 1.311292,
+      "p99_ms": 1.901208,
+      "maximum_ms": 1.901208
+    },
+    "1-textured-none": {
+      "n": 50,
+      "median_ms": 0.32410400000000006,
+      "p95_ms": 0.970333,
+      "p99_ms": 1.209958,
+      "maximum_ms": 1.209958
+    },
+    "1-textured-feather": {
+      "n": 50,
+      "median_ms": 0.39166650000000003,
+      "p95_ms": 0.433333,
+      "p99_ms": 1.194542,
+      "maximum_ms": 1.194542
+    },
+    "16-plain-none": {
+      "n": 50,
+      "median_ms": 0.4339585,
+      "p95_ms": 0.44783300000000004,
+      "p99_ms": 1.284834,
+      "maximum_ms": 1.284834
+    },
+    "16-plain-feather": {
+      "n": 50,
+      "median_ms": 0.5546249999999999,
+      "p95_ms": 0.5754170000000001,
+      "p99_ms": 0.615875,
+      "maximum_ms": 0.615875
+    },
+    "16-graphite-none": {
+      "n": 50,
+      "median_ms": 0.594833,
+      "p95_ms": 0.6715,
+      "p99_ms": 0.683708,
+      "maximum_ms": 0.683708
+    },
+    "16-graphite-feather": {
+      "n": 50,
+      "median_ms": 0.8213330000000001,
+      "p95_ms": 0.850625,
+      "p99_ms": 0.901667,
+      "maximum_ms": 0.901667
+    },
+    "16-textured-none": {
+      "n": 50,
+      "median_ms": 0.5801875,
+      "p95_ms": 0.603875,
+      "p99_ms": 0.624291,
+      "maximum_ms": 0.624291
+    },
+    "16-textured-feather": {
+      "n": 50,
+      "median_ms": 0.8075829999999999,
+      "p95_ms": 0.819292,
+      "p99_ms": 0.842792,
+      "maximum_ms": 0.842792
+    },
+    "128-plain-none": {
+      "n": 50,
+      "median_ms": 0.715042,
+      "p95_ms": 0.743,
+      "p99_ms": 0.814,
+      "maximum_ms": 0.814
+    },
+    "128-plain-feather": {
+      "n": 50,
+      "median_ms": 0.839854,
+      "p95_ms": 0.9175829999999999,
+      "p99_ms": 1.0432080000000001,
+      "maximum_ms": 1.0432080000000001
+    },
+    "128-graphite-none": {
+      "n": 50,
+      "median_ms": 1.983771,
+      "p95_ms": 2.011375,
+      "p99_ms": 2.174708,
+      "maximum_ms": 2.174708
+    },
+    "128-graphite-feather": {
+      "n": 50,
+      "median_ms": 2.3887705,
+      "p95_ms": 2.42625,
+      "p99_ms": 2.4794169999999998,
+      "maximum_ms": 2.4794169999999998
+    },
+    "128-textured-none": {
+      "n": 50,
+      "median_ms": 1.8591045,
+      "p95_ms": 1.945417,
+      "p99_ms": 2.019709,
+      "maximum_ms": 2.019709
+    },
+    "128-textured-feather": {
+      "n": 50,
+      "median_ms": 2.2836870000000005,
+      "p95_ms": 2.360417,
+      "p99_ms": 2.4466669999999997,
+      "maximum_ms": 2.4466669999999997
+    },
+    "600-plain-none": {
+      "n": 50,
+      "median_ms": 1.9157505000000001,
+      "p95_ms": 1.9966659999999998,
+      "p99_ms": 2.3024169999999997,
+      "maximum_ms": 2.3024169999999997
+    },
+    "600-plain-feather": {
+      "n": 50,
+      "median_ms": 2.045896,
+      "p95_ms": 2.2154160000000003,
+      "p99_ms": 2.342625,
+      "maximum_ms": 2.342625
+    },
+    "600-graphite-none": {
+      "n": 50,
+      "median_ms": 7.7786875,
+      "p95_ms": 8.032833,
+      "p99_ms": 8.208833,
+      "maximum_ms": 8.208833
+    },
+    "600-graphite-feather": {
+      "n": 50,
+      "median_ms": 9.1648335,
+      "p95_ms": 9.792333000000001,
+      "p99_ms": 9.916915999999999,
+      "maximum_ms": 9.916915999999999
+    },
+    "600-textured-none": {
+      "n": 50,
+      "median_ms": 7.2628125,
+      "p95_ms": 7.598292000000001,
+      "p99_ms": 8.258291,
+      "maximum_ms": 8.258291
+    },
+    "600-textured-feather": {
+      "n": 50,
+      "median_ms": 8.541708499999999,
+      "p95_ms": 8.928583,
+      "p99_ms": 14.290667,
+      "maximum_ms": 14.290667
+    }
+  },
+  "scene": {
+    "small": {
+      "n": 150,
+      "median_ms": 0.3860205,
+      "p95_ms": 0.7704160000000001,
+      "p99_ms": 0.9102089999999999,
+      "maximum_ms": 0.959958
+    },
+    "medium": {
+      "n": 150,
+      "median_ms": 1.024813,
+      "p95_ms": 1.0407080000000002,
+      "p99_ms": 1.0508330000000001,
+      "maximum_ms": 1.0565419999999999
+    },
+    "large": {
+      "n": 150,
+      "median_ms": 5.508521,
+      "p95_ms": 5.563375,
+      "p99_ms": 5.6345,
+      "maximum_ms": 5.665292
+    },
+    "stress": {
+      "n": 150,
+      "median_ms": 10.8685835,
+      "p95_ms": 11.21825,
+      "p99_ms": 12.345,
+      "maximum_ms": 15.372875
+    },
+    "artwork": {
+      "n": 150,
+      "median_ms": 1.8096455000000002,
+      "p95_ms": 1.9670830000000001,
+      "p99_ms": 2.034209,
+      "maximum_ms": 2.096375
+    },
+    "text_blur": {
+      "n": 150,
+      "median_ms": 1.7705205,
+      "p95_ms": 1.808084,
+      "p99_ms": 1.821791,
+      "maximum_ms": 1.822459
+    }
+  },
+  "resources": [
+    {
+      "cpu_s": 0.59,
+      "rss_bytes": 3211264,
+      "instructions": 13472695416
+    },
+    {
+      "cpu_s": 0.59,
+      "rss_bytes": 3424256,
+      "instructions": 13474612930
+    },
+    {
+      "cpu_s": 0.58,
+      "rss_bytes": 3129344,
+      "instructions": 13472210859
+    },
+    {
+      "cpu_s": 0.6,
+      "rss_bytes": 3997696,
+      "instructions": 13473528357
+    },
+    {
+      "cpu_s": 0.58,
+      "rss_bytes": 3162112,
+      "instructions": 13470762267
+    }
+  ],
+  "cache_warm": {
+    "svg_parses": 0,
+    "cache_hits": 150,
+    "cache_misses": 0,
+    "cache_bypasses": 0,
+    "admissions": 0,
+    "evictions": 0
+  },
+  "cache_all": {
+    "svg_parses": 30,
+    "cache_hits": 150,
+    "cache_misses": 30,
+    "cache_bypasses": 0,
+    "admissions": 30,
+    "evictions": 17,
+    "max_insertion_retained_bytes": 66180992
+  },
+  "resource_medians": {
+    "cpu_s": 0.59,
+    "rss_bytes": 3211264,
+    "instructions": 13472695416
+  }
+}

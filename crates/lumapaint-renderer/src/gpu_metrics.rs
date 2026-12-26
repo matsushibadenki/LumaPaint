@@ -37,6 +37,7 @@ impl CachedTextureLease {
         let lease = registry.entries.get(texture).and_then(Weak::upgrade);
         let lease = lease.unwrap_or_else(|| {
             let bytes = texture_bytes(&wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: None,
                 size: texture.size(),
                 mip_level_count: texture.mip_level_count(),
@@ -429,6 +430,7 @@ mod tests {
         samples: u32,
     ) -> wgpu::TextureDescriptor<'static> {
         wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size: wgpu::Extent3d {
                 width: size[0],
@@ -621,6 +623,7 @@ mod tests {
         );
         write_buffer!(queue, &target, 0, &[9, 8, 7, 6]);
         let descriptor = |width, height| wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size: wgpu::Extent3d {
                 width,

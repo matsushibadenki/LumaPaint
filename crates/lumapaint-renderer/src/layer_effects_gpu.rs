@@ -644,6 +644,7 @@ mod tests {
             let effects = effects(3);
             let config = config(&effects).unwrap();
             let legacy_texture = gpu.device.create_texture(&wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: Some("Benchmark readback-upload texture"),
                 size: wgpu::Extent3d {
                     width: dimension,

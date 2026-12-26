@@ -225,6 +225,7 @@ impl GlyphAtlas {
         let texture = crate::gpu_metrics::create_texture!(
             device,
             &wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: Some("retained glyph coverage atlas"),
                 size: wgpu::Extent3d {
                     width: side,

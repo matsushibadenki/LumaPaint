@@ -20,12 +20,12 @@ Sources:
 - https://github.com/rust-skia/rust-skia/tree/0.153.3
 - https://github.com/rust-skia/skia-binaries/releases/tag/0.153.3
 
-## Dependency inventory (2026-11-30)
+## Dependency inventory (2026-12-21)
 
-`cargo-license-inventory.json` inventories 639 locked Cargo packages across
+`cargo-license-inventory.json` inventories 624 locked Cargo packages across
 platforms/features, including packages that may not be linked into this build.
 No package lacks both a license expression and a license file in Cargo metadata.
-`npm-license-inventory.json` records all 83 locked npm packages and their license
+`npm-license-inventory.json` records all 84 locked npm packages and their license
 expressions from package-lock.json; none lacks license metadata.
 Regenerate with:
 
@@ -103,3 +103,27 @@ The ZIP notice was rechecked against 9.9.0 and is byte-identical. Cargo and npm
 license inventories reflect the final stable graph (639 and 83 packages).
 Existing vendor/native source notices and patches are retained. See
 `docs/dependency-update-2026-11-30.md`.
+
+### Stable GPU/PDF refresh (2026-12-07)
+
+Updated the Cargo inventory for wgpu 31.0.1 and lopdf 0.48.0, and included the
+upstream wgpu MIT/Apache notice originals. The lopdf source LICENSE remains
+byte-identical to the included notice. Vendor and Skia native patches/notices
+are unchanged. See `docs/dependency-update-2026-12-07.md`.
+
+### Stable dependency audit (2026-12-14)
+
+Cargo and npm inventories cover 623 and 83 resolved packages. Added the upstream
+unicode-segmentation MIT/Apache/copyright originals and refreshed the moxcms
+notices against 0.8.2. Vendored Anime.js 5.0.1 is distributed separately from the
+83 npm lock entries; its MIT notice is byte-identical to the previous version.
+Vendor/native patches and other notices are retained. See
+`docs/dependency-update-2026-12-14.md`.
+
+### Stable dependency audit (2026-12-21)
+
+Cargo and npm inventories cover 624 and 84 resolved packages. The official
+ZIP 9.10.0 source license and the Anime.js 5.1.0 UMD distribution's MIT license
+match the existing notices byte for byte. Anime.js is vendored separately from
+the npm lock. The native FreeType, libpng and Skia notices are unchanged.
+See `docs/dependency-update-2026-12-21.md`.

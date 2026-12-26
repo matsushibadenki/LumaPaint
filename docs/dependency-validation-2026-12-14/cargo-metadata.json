@@ -1,0 +1,324 @@
+[
+  {
+    "crate": "aws-lc-rs",
+    "num": "1.20.0",
+    "yanked": false,
+    "license": "ISC AND (Apache-2.0 OR ISC)",
+    "rust_version": "1.71.0"
+  },
+  {
+    "crate": "aws-lc-sys",
+    "num": "0.48.0",
+    "yanked": false,
+    "license": "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)",
+    "rust_version": "1.71.0"
+  },
+  {
+    "crate": "block-buffer",
+    "num": "0.12.2",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "cc",
+    "num": "1.14.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.65.0"
+  },
+  {
+    "crate": "combine",
+    "num": "4.6.10",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": null
+  },
+  {
+    "crate": "cookie",
+    "num": "0.18.4",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.56"
+  },
+  {
+    "crate": "cpufeatures",
+    "num": "0.3.2",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "find-msvc-tools",
+    "num": "0.1.18",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.65.0"
+  },
+  {
+    "crate": "getrandom",
+    "num": "0.4.4",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "hybrid-array",
+    "num": "0.4.16",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "hyper",
+    "num": "1.13.1",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.63"
+  },
+  {
+    "crate": "hyper-util",
+    "num": "0.1.22",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "i_overlay",
+    "num": "9.3.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.88"
+  },
+  {
+    "crate": "indexmap",
+    "num": "2.15.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "minisign-verify",
+    "num": "0.3.2",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.80"
+  },
+  {
+    "crate": "mio",
+    "num": "1.2.6",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.71"
+  },
+  {
+    "crate": "moxcms",
+    "num": "0.8.2",
+    "yanked": false,
+    "license": "BSD-3-Clause OR Apache-2.0",
+    "rust_version": "1.85.0"
+  },
+  {
+    "crate": "pxfm",
+    "num": "0.2.1",
+    "yanked": false,
+    "license": "BSD-3-Clause OR Apache-2.0",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "r-efi",
+    "num": "7.2.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+    "rust_version": "1.68"
+  },
+  {
+    "crate": "rand",
+    "num": "0.10.5",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "roxmltree",
+    "num": "0.21.3",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.60"
+  },
+  {
+    "crate": "rustls",
+    "num": "0.23.49",
+    "yanked": false,
+    "license": "Apache-2.0 OR ISC OR MIT",
+    "rust_version": "1.71"
+  },
+  {
+    "crate": "schannel",
+    "num": "0.1.31",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.71.0"
+  },
+  {
+    "crate": "serde",
+    "num": "1.0.230",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.71"
+  },
+  {
+    "crate": "serde_core",
+    "num": "1.0.230",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.71"
+  },
+  {
+    "crate": "serde_derive",
+    "num": "1.0.230",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.71"
+  },
+  {
+    "crate": "serde_json",
+    "num": "1.0.157",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.71"
+  },
+  {
+    "crate": "simd_cesu8",
+    "num": "1.2.1",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.85.0"
+  },
+  {
+    "crate": "siphasher",
+    "num": "1.0.5",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": null
+  },
+  {
+    "crate": "skia-svg-macros",
+    "num": "0.2.1",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.87"
+  },
+  {
+    "crate": "socket2",
+    "num": "0.6.7",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.70"
+  },
+  {
+    "crate": "system-configuration",
+    "num": "0.8.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.64.0"
+  },
+  {
+    "crate": "tauri",
+    "num": "2.13.1",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92"
+  },
+  {
+    "crate": "tauri-build",
+    "num": "2.8.1",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92"
+  },
+  {
+    "crate": "tauri-codegen",
+    "num": "2.8.1",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92"
+  },
+  {
+    "crate": "tauri-macros",
+    "num": "2.8.1",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92"
+  },
+  {
+    "crate": "tauri-plugin",
+    "num": "2.8.1",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92"
+  },
+  {
+    "crate": "tauri-runtime",
+    "num": "2.13.1",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92"
+  },
+  {
+    "crate": "tauri-runtime-wry",
+    "num": "2.14.0",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92"
+  },
+  {
+    "crate": "tauri-utils",
+    "num": "2.11.1",
+    "yanked": false,
+    "license": "Apache-2.0 OR MIT",
+    "rust_version": "1.92"
+  },
+  {
+    "crate": "tokio",
+    "num": "1.54.2",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "tracing-core",
+    "num": "0.1.37",
+    "yanked": false,
+    "license": "MIT",
+    "rust_version": "1.71.0"
+  },
+  {
+    "crate": "unicode-segmentation",
+    "num": "1.14.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85.0"
+  },
+  {
+    "crate": "windows-registry",
+    "num": "0.101.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "windows-result",
+    "num": "0.101.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85"
+  },
+  {
+    "crate": "windows-strings",
+    "num": "0.101.0",
+    "yanked": false,
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.85"
+  }
+]

@@ -1,0 +1,295 @@
+Analysis of sampling mask (pid 27518) every 1 millisecond
+Process:         mask [27518]
+Path:            /private/tmp/*/mask
+Load Address:    0x10052c000
+Identifier:      mask
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  zsh [27500]
+Target Type:     live task
+
+Date/Time:       2026-12-23 10:02:01.684 +0900
+Launch Time:     2026-12-23 10:02:01.633 +0900
+OS Version:      macOS 27.3 (26C62)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         2512K
+Physical footprint (peak):  2512K
+Idle exit:                  untracked
+----
+
+Call graph:
+    1682 Thread_213346   DispatchQueue_1: com.apple.main-thread  (serial)
+      1682 start  (in dyld) + 6652  [0x18784cf90]
+        1682 main  (in mask) + 52  [0x100533980]
+          1682 _RNvNtCs1coMeGJvsuS_3std2rt19lang_start_internal  (in mask) + 916  [0x1005673f4]
+            1682 _RNCINvNtCs1coMeGJvsuS_3std2rt10lang_startuE0Cs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 16  [0x10052fd80]
+              1682 _RINvNtNtCs1coMeGJvsuS_3std3sys9backtrace28___rust_begin_short_backtraceFEuuECs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 12  [0x10052de84]
+                1599 _RNvCs6SGLmB5wSPC_20bench_mask_selection4main  (in mask) + 4388  [0x100530ee4]
+                + 343 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 10108  [0x100542c3c]
+                + ! 341 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 10684,10776,...  [0x100542e7c,0x100542ed8,...]
+                + ! 2 _platform_memset  (in libsystem_platform.dylib) + 140  [0x18c97eb1c]
+                + 291 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 5672  [0x100541ae8]
+                + ! 236 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 5560,5812,...  [0x100541a78,0x100541b74,...]
+                + ! 39 hypotf  (in libsystem_m.dylib) + 52,4  [0x2d8be5eb4,0x2d8be5e84]
+                + ! 16 DYLD-STUB$$hypotf  (in mask) + 4  [0x10057697c]
+                + 224 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 6152  [0x100541cc8]
+                + ! 138 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 5552,5564,...  [0x100541a70,0x100541a7c,...]
+                + ! 70 _RNvNtCsb15QW9S8BUZ_14lumapaint_core13natural_media17deposition_mapped  (in mask) + 32,272,...  [0x100547024,0x100547114,...]
+                + ! 16 _RNvNtCsb15QW9S8BUZ_14lumapaint_core13natural_media17deposition_mapped  (in mask) + 116  [0x100547078]
+                + !   16 _RNvNtCsb15QW9S8BUZ_14lumapaint_core13natural_media6relief  (in mask) + 4,8,...  [0x100547370,0x100547374,...]
+                + 143 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 4956  [0x10054181c]
+                + ! 112 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 5020,5048,...  [0x10054185c,0x100541878,...]
+                + ! 16 DYLD-STUB$$hypotf  (in mask) + 4  [0x10057697c]
+                + ! 15 hypotf  (in libsystem_m.dylib) + 4,52  [0x2d8be5e84,0x2d8be5eb4]
+                + 125 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 4652  [0x1005416ec]
+                + ! 97 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 4792,4716,...  [0x100541778,0x10054172c,...]
+                + ! 19 hypotf  (in libsystem_m.dylib) + 52,4  [0x2d8be5eb4,0x2d8be5e84]
+                + ! 9 DYLD-STUB$$hypotf  (in mask) + 4  [0x10057697c]
+                + 118 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 5636  [0x100541ac4]
+                + ! 93 _RNvMs0_NtCsb15QW9S8BUZ_14lumapaint_core9selectionNtB5_9Selection8coverage  (in mask) + 72  [0x100543850]
+                + ! : 92 _RNvMs_NtCsb15QW9S8BUZ_14lumapaint_core16selection_rasterNtB4_15SelectionRaster8coverage  (in mask) + 1240,152,...  [0x100545e40,0x100545a00,...]
+                + ! : 1 _RNvMs0_NtCsb15QW9S8BUZ_14lumapaint_core9selectionNtB5_9Selection8coverage  (in mask) + 72  [0x100543850]
+                + ! 12 _RNvMs0_NtCsb15QW9S8BUZ_14lumapaint_core9selectionNtB5_9Selection8coverage  (in mask) + 1360,20,...  [0x100543d58,0x10054381c,...]
+                + ! 11 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 5636,7664,...  [0x100541ac4,0x1005422b0,...]
+                + ! 2 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 5636  [0x100541ac4]
+                + !   2 _RNvMs0_NtCsb15QW9S8BUZ_14lumapaint_core9selectionNtB5_9Selection8coverage  (in mask) + 64  [0x100543848]
+                + 105 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 10896  [0x100542f50]
+                + ! 49 _RNvNtCsb15QW9S8BUZ_14lumapaint_core11brush_blend9composite  (in mask) + 636,908,...  [0x100546d7c,0x100546e8c,...]
+                + ! 45 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 10684,10640,...  [0x100542e7c,0x100542e50,...]
+                + ! 10 _RNvNtCsb15QW9S8BUZ_14lumapaint_core11brush_blend9composite  (in mask) + 428  [0x100546cac]
+                + ! : 10 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core11brush_blendNtB2_14BrushBlendMode5blend  (in mask) + 16,28,...  [0x10053f654,0x10053f660,...]
+                + ! 1 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core11brush_blendNtB2_14BrushBlendMode5blend  (in mask) + 3624  [0x10054046c]
+                + 71 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 7732  [0x1005422f4]
+                + ! 44 _RNvMs0_NtCsb15QW9S8BUZ_14lumapaint_core9selectionNtB5_9Selection8coverage  (in mask) + 72  [0x100543850]
+                + ! : 44 _RNvMs_NtCsb15QW9S8BUZ_14lumapaint_core16selection_rasterNtB4_15SelectionRaster8coverage  (in mask) + 1240,1248,...  [0x100545e40,0x100545e48,...]
+                + ! 20 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 7664,7676,...  [0x1005422b0,0x1005422bc,...]
+                + ! 5 _RNvMs0_NtCsb15QW9S8BUZ_14lumapaint_core9selectionNtB5_9Selection8coverage  (in mask) + 1360,12,...  [0x100543d58,0x100543814,...]
+                + ! 2 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 7732  [0x1005422f4]
+                + !   2 _RNvMs0_NtCsb15QW9S8BUZ_14lumapaint_core9selectionNtB5_9Selection8coverage  (in mask) + 56  [0x100543840]
+                + 69 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 10908  [0x100542f5c]
+                + ! 68 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 10992,11016,...  [0x100542fb0,0x100542fc8,...]
+                + ! 1 _RNvXs1_NtCsb15QW9S8BUZ_14lumapaint_core11performanceNtB5_5TimerNtNtNtCs9nEiEE0E2Vj_4core3ops4drop4Drop4drop  (in mask) + 32  [0x100547860]
+                + 50 _RNvNtCsb15QW9S8BUZ_14lumapaint_core13natural_media17deposition_mapped  (in mask) + 388,368,...  [0x100547188,0x100547174,...]
+                + 15 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 10812  [0x100542efc]
+                + ! 7 expf  (in libsystem_m.dylib) + 100,84  [0x2d8be9b64,0x2d8be9b54]
+                + ! 6 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 10848,10860,...  [0x100542f20,0x100542f2c,...]
+                + ! 2 DYLD-STUB$$expf  (in mask) + 4  [0x100576934]
+                + 6 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 1988  [0x100540c84]
+                + ! 4 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 5452,3420,...  [0x100541a0c,0x10054121c,...]
+                + ! 2 _platform_memset  (in libsystem_platform.dylib) + 140  [0x18c97eb1c]
+                + 5 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 668  [0x10054075c]
+                + ! 3 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 668,716,...  [0x10054075c,0x10054078c,...]
+                + ! 2 _RNvMs1_NtCsb15QW9S8BUZ_14lumapaint_core13natural_mediaNtB5_16MaterialSettings8validate  (in mask) + 36  [0x1005442a4]
+                + !   2 _RNvMs_NtCsb15QW9S8BUZ_14lumapaint_core13natural_mediaNtB4_13PaperSettings8validate  (in mask) + 84,432  [0x1005457e8,0x100545944]
+                + 5 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 7792  [0x100542330]
+                + ! 5 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 7676,7664  [0x1005422bc,0x1005422b0]
+                + 5 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 11892  [0x100543334]
+                + ! 5 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core10layer_maskNtB2_9LayerMask8validate  (in mask) + 1000,1008,...  [0x10053f538,0x10053f540,...]
+                + 5 _RNvNtCsb15QW9S8BUZ_14lumapaint_core11brush_blend9composite  (in mask) + 968  [0x100546ec8]
+                + 4 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 5148  [0x1005418dc]
+                + ! 4 _xzm_malloc_large_huge  (in libsystem_malloc.dylib) + 968  [0x189260568]
+                + !   4 xzm_segment_group_alloc_chunk  (in libsystem_malloc.dylib) + 1416  [0x189240cb8]
+                + !     4 _xzm_segment_group_clear_chunk  (in libsystem_malloc.dylib) + 44  [0x1892406d8]
+                + !       4 madvise  (in libsystem_kernel.dylib) + 8  [0x1878df9b0]
+                + 4 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 11224  [0x100543098]
+                + ! 2 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 10956,11148  [0x100542f8c,0x10054304c]
+                + ! 2 _RNvMs4_NtCs3vUkWdPtNor_5alloc7raw_vecINtB5_6RawVecAmj3_E8grow_oneCsb15QW9S8BUZ_14lumapaint_core  (in mask) + 60  [0x10057221c]
+                + !   1 _RNvMs5_NtCs3vUkWdPtNor_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsb15QW9S8BUZ_14lumapaint_core  (in mask) + 224  [0x100572384]
+                + !   | 1 _realloc  (in libsystem_malloc.dylib) + 520  [0x18926d374]
+                + !   |   1 _malloc_zone_realloc  (in libsystem_malloc.dylib) + 148  [0x18926cac8]
+                + !   |     1 xzm_malloc_zone_malloc_type_realloc  (in libsystem_malloc.dylib) + 536  [0x18925d4f4]
+                + !   |       1 _xzm_malloc_large_huge  (in libsystem_malloc.dylib) + 968  [0x189260568]
+                + !   |         1 xzm_segment_group_alloc_chunk  (in libsystem_malloc.dylib) + 564  [0x189240964]
+                + !   |           1 _xzm_segment_group_find_and_allocate_chunk  (in libsystem_malloc.dylib) + 508  [0x189240fd4]
+                + !   |             1 _xzm_segment_group_span_mark_smaller  (in libsystem_malloc.dylib) + 156  [0x189242400]
+                + !   1 _RNvMs5_NtCs3vUkWdPtNor_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsb15QW9S8BUZ_14lumapaint_core  (in mask) + 256  [0x1005723a4]
+                + !     1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 192  [0x189267834]
+                + 3 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 964  [0x100540884]
+                + ! 3 _RNvMs0_NtCsb15QW9S8BUZ_14lumapaint_core9selectionNtB5_9Selection8validate  (in mask) + 48  [0x100543db0]
+                + !   3 _RNvMs_NtCsb15QW9S8BUZ_14lumapaint_core16selection_rasterNtB4_15SelectionRaster8validate  (in mask) + 420,440,...  [0x100546040,0x100546054,...]
+                + 2 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 3492  [0x100541264]
+                + ! 2 _xzm_malloc_large_huge  (in libsystem_malloc.dylib) + 968  [0x189260568]
+                + !   1 xzm_segment_group_alloc_chunk  (in libsystem_malloc.dylib) + 564  [0x189240964]
+                + !   : 1 _xzm_segment_group_find_and_allocate_chunk  (in libsystem_malloc.dylib) + 508  [0x189240fd4]
+                + !   :   1 _xzm_reclaim_mark_used_locked  (in libsystem_malloc.dylib) + 108  [0x189242e8c]
+                + !   1 xzm_segment_group_alloc_chunk  (in libsystem_malloc.dylib) + 1416  [0x189240cb8]
+                + !     1 _xzm_segment_group_clear_chunk  (in libsystem_malloc.dylib) + 44  [0x1892406d8]
+                + !       1 madvise  (in libsystem_kernel.dylib) + 8  [0x1878df9b0]
+                + 1 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 184  [0x100540578]
+                + ! 1 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core10layer_maskNtB2_9LayerMask8validate  (in mask) + 908  [0x10053f4dc]
+                + 1 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 10072  [0x100542c18]
+                + ! 1 DYLD-STUB$$bzero  (in mask) + 4  [0x1005768b0]
+                + 1 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 11252  [0x1005430b4]
+                + ! 1 _RNvMs4_NtCs3vUkWdPtNor_5alloc7raw_vecINtB5_6RawVecAmj2_E8grow_oneCsb15QW9S8BUZ_14lumapaint_core  (in mask) + 60  [0x1005721b8]
+                + !   1 _RNvMs5_NtCs3vUkWdPtNor_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsb15QW9S8BUZ_14lumapaint_core  (in mask) + 224  [0x100572384]
+                + !     1 _realloc  (in libsystem_malloc.dylib) + 520  [0x18926d374]
+                + !       1 _malloc_zone_realloc  (in libsystem_malloc.dylib) + 148  [0x18926cac8]
+                + !         1 xzm_malloc_zone_malloc_type_realloc  (in libsystem_malloc.dylib) + 668  [0x18925d578]
+                + !           1 _xzm_free  (in libsystem_malloc.dylib) + 1356  [0x189264ba8]
+                + !             1 mach_absolute_time  (in libsystem_kernel.dylib) + 108  [0x1878dd0f8]
+                + 1 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 12060  [0x1005433dc]
+                + ! 1 _RINvNtCs9nEiEE0E2Vj_4core3ptr9drop_glueNtNtCsb15QW9S8BUZ_14lumapaint_core10layer_mask11MaskContentEBF_  (in mask) + 412  [0x10053da18]
+                + !   1 _xzm_free_main  (in libsystem_malloc.dylib) + 696  [0x189269110]
+                + 1 _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 12116  [0x100543414]
+                + ! 1 _RINvNtCs9nEiEE0E2Vj_4core3ptr9drop_glueINtNtNtNtCs3vUkWdPtNor_5alloc11collections5btree3map8BTreeMapNtNtCsb15QW9S8BUZ_14lumapaint_core5tiles9TileCoordINtNtBK_3vec3VecfEEEB1E_  (in mask) + 140  [0x10053d720]
+                + !   1 xzm_segment_group_free_chunk  (in libsystem_malloc.dylib) + 624  [0x189241700]
+                + !     1 _xzm_segment_group_segment_span_free_coalesce  (in libsystem_malloc.dylib) + 460  [0x189241dd8]
+                + !       1 _xzm_segment_group_span_mark_used  (in libsystem_malloc.dylib) + 124  [0x189243750]
+                + !         1 _xzm_reclaim_mark_used  (in libsystem_malloc.dylib) + 124  [0x189240350]
+                + !           1 _xzm_reclaim_mark_used_locked  (in libsystem_malloc.dylib) + 60  [0x189242e5c]
+                + !             1 mach_vm_reclaim_try_cancel  (in libsystem_kernel.dylib) + 260  [0x1878f073c]
+                + !               1 mach_absolute_time  (in libsystem_kernel.dylib) + 108  [0x1878dd0f8]
+                + 1 expf  (in libsystem_m.dylib) + 104  [0x2d8be9b68]
+                69 _RNvCs6SGLmB5wSPC_20bench_mask_selection4main  (in mask) + 6712  [0x1005317f8]
+                + 37 _RINvXs1q_NtNtCskow4QvINmmu_10serde_core3ser5implsINtNtCs3vUkWdPtNor_5alloc3vec3VecAmj3_ENtB9_9Serialize9serializeQINtNtCsdkl4fJxlzuv_10serde_json3ser10SerializerQIBM_hEEECs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 140,280,...  [0x10052ee8c,0x10052ef18,...]
+                + 10 _RINvXs1q_NtNtCskow4QvINmmu_10serde_core3ser5implsINtNtCs3vUkWdPtNor_5alloc3vec3VecAmj3_ENtB9_9Serialize9serializeQINtNtCsdkl4fJxlzuv_10serde_json3ser10SerializerQIBM_hEEECs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 640  [0x10052f080]
+                + ! 5 DYLD-STUB$$memcpy  (in mask) + 4  [0x1005769ac]
+                + ! 5 _platform_memmove  (in libsystem_platform.dylib) + 0,428,...  [0x18c97ed60,0x18c97ef0c,...]
+                + 10 _RINvXs1q_NtNtCskow4QvINmmu_10serde_core3ser5implsINtNtCs3vUkWdPtNor_5alloc3vec3VecAmj3_ENtB9_9Serialize9serializeQINtNtCsdkl4fJxlzuv_10serde_json3ser10SerializerQIBM_hEEECs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 880  [0x10052f170]
+                + ! 9 _platform_memmove  (in libsystem_platform.dylib) + 452,460,...  [0x18c97ef24,0x18c97ef2c,...]
+                + ! 1 DYLD-STUB$$memcpy  (in mask) + 4  [0x1005769ac]
+                + 9 _RINvXs1q_NtNtCskow4QvINmmu_10serde_core3ser5implsINtNtCs3vUkWdPtNor_5alloc3vec3VecAmj3_ENtB9_9Serialize9serializeQINtNtCsdkl4fJxlzuv_10serde_json3ser10SerializerQIBM_hEEECs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 400  [0x10052ef90]
+                + ! 8 _platform_memmove  (in libsystem_platform.dylib) + 460,12,...  [0x18c97ef2c,0x18c97ed6c,...]
+                + ! 1 DYLD-STUB$$memcpy  (in mask) + 4  [0x1005769ac]
+                + 2 _RINvXs1q_NtNtCskow4QvINmmu_10serde_core3ser5implsINtNtCs3vUkWdPtNor_5alloc3vec3VecAmj3_ENtB9_9Serialize9serializeQINtNtCsdkl4fJxlzuv_10serde_json3ser10SerializerQIBM_hEEECs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 1064  [0x10052f228]
+                + ! 2 _RINvNvMs2_NtCs3vUkWdPtNor_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 68  [0x1005719d0]
+                + !   2 _RNvMs5_NtCs3vUkWdPtNor_5alloc7raw_vecNtB5_11RawVecInner11finish_growCs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 56  [0x100571a68]
+                + !     2 _realloc  (in libsystem_malloc.dylib) + 520  [0x18926d374]
+                + !       2 _malloc_zone_realloc  (in libsystem_malloc.dylib) + 148  [0x18926cac8]
+                + !         2 xzm_malloc_zone_malloc_type_realloc  (in libsystem_malloc.dylib) + 636  [0x18925d558]
+                + !           2 _platform_memmove  (in libsystem_platform.dylib) + 88,180  [0x18c97edb8,0x18c97ee14]
+                + 1 _RINvXs1q_NtNtCskow4QvINmmu_10serde_core3ser5implsINtNtCs3vUkWdPtNor_5alloc3vec3VecAmj3_ENtB9_9Serialize9serializeQINtNtCsdkl4fJxlzuv_10serde_json3ser10SerializerQIBM_hEEECs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 1088  [0x10052f240]
+                +   1 _RINvNvMs2_NtCs3vUkWdPtNor_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 68  [0x1005719d0]
+                +     1 _RNvMs5_NtCs3vUkWdPtNor_5alloc7raw_vecNtB5_11RawVecInner11finish_growCs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 56  [0x100571a68]
+                +       1 _realloc  (in libsystem_malloc.dylib) + 520  [0x18926d374]
+                +         1 _malloc_zone_realloc  (in libsystem_malloc.dylib) + 148  [0x18926cac8]
+                +           1 xzm_malloc_zone_malloc_type_realloc  (in libsystem_malloc.dylib) + 636  [0x18925d558]
+                +             1 _platform_memmove  (in libsystem_platform.dylib) + 88  [0x18c97edb8]
+                5 _RNvCs6SGLmB5wSPC_20bench_mask_selection4main  (in mask) + 8844  [0x10053204c]
+                + 5 _RNvXse_NtNtCs1coMeGJvsuS_3std2io5stdioRNtB5_6StdoutNtNtNtCs9nEiEE0E2Vj_4core2io5write5Write9write_fmt  (in mask) + 68  [0x10056e954]
+                +   4 _RNvNtCs9nEiEE0E2Vj_4core3fmt5write  (in mask) + 144  [0x1005364c8]
+                +   ! 4 _RNvXNvNtNtCs9nEiEE0E2Vj_4core2io5write17default_write_fmtINtB2_7AdapterNtNtNtCs1coMeGJvsuS_3std2io5stdio10StdoutLockENtNtB8_3fmt5Write9write_strB1d_  (in mask) + 24  [0x10056d258]
+                +   !   4 _RNvXsh_NtNtCs1coMeGJvsuS_3std2io5stdioNtB5_10StdoutLockNtNtNtCs9nEiEE0E2Vj_4core2io5write5Write9write_all  (in mask) + 136  [0x10056eab0]
+                +   !     4 _RNvMs_NtNtNtCs3vUkWdPtNor_5alloc2io8buffered9bufwriterINtB4_9BufWriterNtNtNtCs1coMeGJvsuS_3std2io5stdio9StdoutRawE9flush_bufB1c_  (in mask) + 140  [0x100562754]
+                +   !       4 write  (in libsystem_kernel.dylib) + 8  [0x1878e0838]
+                +   1 _RNvNtCs9nEiEE0E2Vj_4core3fmt5write  (in mask) + 96  [0x100536498]
+                +     1 _RNvXsd_NtNtNtCs9nEiEE0E2Vj_4core3fmt3num3impyNtB9_7Display3fmt  (in mask) + 280  [0x10053bbe4]
+                +       1 _RNvXNvNtNtCs9nEiEE0E2Vj_4core2io5write17default_write_fmtINtB2_7AdapterNtNtNtCs1coMeGJvsuS_3std2io5stdio10StdoutLockENtNtB8_3fmt5Write9write_strB1d_  (in mask) + 24  [0x10056d258]
+                +         1 _RNvXsh_NtNtCs1coMeGJvsuS_3std2io5stdioNtB5_10StdoutLockNtNtNtCs9nEiEE0E2Vj_4core2io5write5Write9write_all  (in mask) + 64  [0x10056ea68]
+                +           1 _RNvNtNtCs9nEiEE0E2Vj_4core5slice6memchr15memrchr_aligned  (in mask) + 216  [0x100537504]
+                4 _RNvCs6SGLmB5wSPC_20bench_mask_selection4main  (in mask) + 6804  [0x100531854]
+                + 4 _RINvXsR_NtNtCskow4QvINmmu_10serde_core3ser5implsAmj2_NtB8_9Serialize9serializeQINtNtCsdkl4fJxlzuv_10serde_json3ser10SerializerQINtNtCs3vUkWdPtNor_5alloc3vec3VechEEECs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 40,504  [0x10052fa68,0x10052fc38]
+                4 _RNvCs6SGLmB5wSPC_20bench_mask_selection4main  (in mask) + 7940  [0x100531cc4]
+                + 4 _platform_memcmp  (in libsystem_platform.dylib) + 56,48,...  [0x18c97c1a8,0x18c97c1a0,...]
+                1 _RNvCs6SGLmB5wSPC_20bench_mask_selection4main  (in mask) + 6256  [0x100531630]
+                  1 _RNvXs1_NtCsdkl4fJxlzuv_10serde_json3serQINtB5_10SerializerQINtNtCs3vUkWdPtNor_5alloc3vec3VechEENtNtCskow4QvINmmu_10serde_core3ser10Serializer13serialize_strCs6SGLmB5wSPC_20bench_mask_selection  (in mask) + 36  [0x100533288]
+
+Total number in stack (recursive counted multiple, when >=5):
+        14       _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask) + 0  [0x1005404c0]
+        5       _RNvMs0_NtCsb15QW9S8BUZ_14lumapaint_core9selectionNtB5_9Selection8coverage  (in mask) + 0  [0x100543808]
+        5       _platform_memmove  (in libsystem_platform.dylib) + 0  [0x18c97ed60]
+
+Sort by top of stack, same collapsed (when >= 5):
+        _RNvMNtCsb15QW9S8BUZ_14lumapaint_core16layer_mask_paintNtNtB4_10layer_mask9LayerMask16paint_brush_dabs  (in mask)        1088
+        _RNvMs_NtCsb15QW9S8BUZ_14lumapaint_core16selection_rasterNtB4_15SelectionRaster8coverage  (in mask)        136
+        _RNvNtCsb15QW9S8BUZ_14lumapaint_core13natural_media17deposition_mapped  (in mask)        120
+        hypotf  (in libsystem_m.dylib)        73
+        _RNvNtCsb15QW9S8BUZ_14lumapaint_core11brush_blend9composite  (in mask)        54
+        DYLD-STUB$$hypotf  (in mask)        41
+        _RINvXs1q_NtNtCskow4QvINmmu_10serde_core3ser5implsINtNtCs3vUkWdPtNor_5alloc3vec3VecAmj3_ENtB9_9Serialize9serializeQINtNtCsdkl4fJxlzuv_10serde_json3ser10SerializerQIBM_hEEECs6SGLmB5wSPC_20bench_mask_selection  (in mask)        37
+        _platform_memmove  (in libsystem_platform.dylib)        25
+        _RNvMs0_NtCsb15QW9S8BUZ_14lumapaint_core9selectionNtB5_9Selection8coverage  (in mask)        22
+        _RNvNtCsb15QW9S8BUZ_14lumapaint_core13natural_media6relief  (in mask)        16
+        _RNvMNtCsb15QW9S8BUZ_14lumapaint_core11brush_blendNtB2_14BrushBlendMode5blend  (in mask)        11
+        expf  (in libsystem_m.dylib)        8
+        DYLD-STUB$$memcpy  (in mask)        7
+        _RNvMNtCsb15QW9S8BUZ_14lumapaint_core10layer_maskNtB2_9LayerMask8validate  (in mask)        6
+        madvise  (in libsystem_kernel.dylib)        5
+
+Binary Images:
+       0x10052c000 -        0x10058be37 +mask (0) <FC8FA0D5-4626-313F-8FED-34C04968664E> /tmp/*/mask
+       0x187798000 -        0x1877e778b  libobjc.A.dylib (973.2) <DF2ADA7A-8595-382F-B7BE-39E7D1D85195> /usr/lib/libobjc.A.dylib
+       0x1877e8000 -        0x1877f223f  libsharedcache.dylib (0) <29A7D66E-8E54-3922-92EF-388F2EA58143> /usr/lib/libsharedcache.dylib
+       0x1877f3000 -        0x18781ad23  libdyld.dylib (27200.1) <790B80C3-C31C-310F-8C86-8BA51F5A1455> /usr/lib/system/libdyld.dylib
+       0x18781b000 -        0x1878db447  dyld (1.0.0 - 27200.1) <A78F36BC-F394-3F6A-B97E-83107986D2AC> /usr/lib/dyld
+       0x1878dc000 -        0x18791ab03  libsystem_kernel.dylib (13432.61.2) <F70DBC7E-C99B-3321-BE30-BEC88573C2C2> /usr/lib/system/libsystem_kernel.dylib
+       0x18791b000 -        0x1879278ab  libsystem_pthread.dylib (553.40.2) <F7DF6363-84DC-3921-BB96-180AC3B85C41> /usr/lib/system/libsystem_pthread.dylib
+       0x187928000 -        0x187939b8b  libsystem_notify.dylib (368.40.2) <34721FDE-63BE-357C-BFC5-BA4DFEFE55FD> /usr/lib/system/libsystem_notify.dylib
+       0x18793a000 -        0x1879bcd03  libsystem_c.dylib (1786.60.2) <1073F573-2C72-3B53-9CE3-D1EAAB29CE72> /usr/lib/system/libsystem_c.dylib
+       0x18922d000 -        0x189282c0f  libsystem_malloc.dylib (886.60.6) <37623B3E-A3F4-33C0-94CD-523965B9906A> /usr/lib/system/libsystem_malloc.dylib
+       0x189283000 -        0x18928cb13  libsystem_darwin.dylib (1786.60.2) <6E9C75D0-C50E-36D9-8252-E24663CFF1D7> /usr/lib/system/libsystem_darwin.dylib
+       0x18bf4c000 -        0x18bfa10d7  libxpc.dylib (3298.60.20) <F6BA6C80-82D5-3EFA-A75F-F886412D0551> /usr/lib/system/libxpc.dylib
+       0x18bfa2000 -        0x18c057837  libcorecrypto.dylib (2109.60.7) <BA302487-1EE3-3F87-8409-90319AA63C77> /usr/lib/system/libcorecrypto.dylib
+       0x18c058000 -        0x18c0869d3  libsystem_info.dylib (603.40.2) <52C9928E-7D42-3DB9-8F83-F5410F3422EA> /usr/lib/system/libsystem_info.dylib
+       0x18c087000 -        0x18c0a0eff  libc++abi.dylib (2200.32) <2D7C8BAE-3565-380C-AA42-298B682D8DB8> /usr/lib/libc++abi.dylib
+       0x18c751000 -        0x18c7571e7  libsystem_coreservices.dylib (203.1.1) <A61B609C-BC66-3A9B-A801-2334A63B9B0F> /usr/lib/system/libsystem_coreservices.dylib
+       0x18c90f000 -        0x18c92f05b  libsystem_trace.dylib (1966.60.8) <E4113EB1-A3E6-320B-BB20-6768C9B5FAEE> /usr/lib/system/libsystem_trace.dylib
+       0x18c930000 -        0x18c93301f  libsystem_blocks.dylib (98.1) <5B0D600F-0099-3506-9092-492A78F5B7A1> /usr/lib/system/libsystem_blocks.dylib
+       0x18c934000 -        0x18c97a27f  libdispatch.dylib (1605.60.5) <E84B684D-E48B-3099-AED0-D10885D849D1> /usr/lib/system/libdispatch.dylib
+       0x18c97b000 -        0x18c984553  libsystem_platform.dylib (402.60.2) <145F116B-0C43-33EC-84B4-78D556D88B14> /usr/lib/system/libsystem_platform.dylib
+       0x18c985000 -        0x18c987d2b  libsystem_featureflags.dylib (111) <8AE18127-E00C-3C7C-B6D7-99CD1C08293D> /usr/lib/system/libsystem_featureflags.dylib
+       0x18c988000 -        0x18ca1d033  libc++.1.dylib (2200.32) <4A4581F2-8283-3C94-815D-0B5CAFC3D15A> /usr/lib/libc++.1.dylib
+       0x18e4d5000 -        0x18e510bd3  libsystem_containermanager.dylib (833.61.1) <911FC286-AA6B-3C07-A95E-2B80E38A93C2> /usr/lib/system/libsystem_containermanager.dylib
+       0x18eabb000 -        0x18ead2397  libsystem_asl.dylib (409.60.2) <DF67E638-5D1A-3EE2-9C72-370732C63EF2> /usr/lib/system/libsystem_asl.dylib
+       0x18f394000 -        0x18f394f2f  libobjcMsgSend.dylib (973.2) <2F196697-8722-3295-9466-97D0E8BB3CAC> /usr/lib/objc/libobjcMsgSend.dylib
+       0x19716b000 -        0x197183643  libsystem_networkextension.dylib (2365.60.13.0.1) <486483FC-EF16-3D5D-9381-A9A62F74866E> /usr/lib/system/libsystem_networkextension.dylib
+       0x197334000 -        0x19733afc3  libsystem_sandbox.dylib (3051.61.1) <D7CDBD3D-B968-393C-BC24-EA18BBEECC6D> /usr/lib/system/libsystem_sandbox.dylib
+       0x197394000 -        0x197394f2f  libobjcMsgSend1.dylib (973.2) <5E8B64CB-E318-3D31-B6AF-4F1D3ACEF7F4> /usr/lib/objc/libobjcMsgSend1.dylib
+       0x19b1be000 -        0x19b1c5edf  libsystem_symptoms.dylib (2394.60.12) <809CBE70-D03E-358D-A816-931282127C43> /usr/lib/system/libsystem_symptoms.dylib
+       0x19f394000 -        0x19f394f2f  libobjcMsgSend2.dylib (973.2) <0EE51097-5C1E-31A1-B3DD-57B2D8C769E7> /usr/lib/objc/libobjcMsgSend2.dylib
+       0x1a43c5000 -        0x1a43c927f  libsystem_configuration.dylib (1453.61.1) <1E034E7D-C18B-317D-BBA2-6CC202C05887> /usr/lib/system/libsystem_configuration.dylib
+       0x1a7394000 -        0x1a7394f2f  libobjcMsgSend3.dylib (973.2) <94FBE2B2-B214-3DE6-B339-45A671062936> /usr/lib/objc/libobjcMsgSend3.dylib
+       0x1af394000 -        0x1af394f2f  libobjcMsgSend4.dylib (973.2) <B2ECB0E8-D57B-3870-B4ED-13B932F150C8> /usr/lib/objc/libobjcMsgSend4.dylib
+       0x1b7394000 -        0x1b7394f2f  libobjcMsgSend5.dylib (973.2) <8241416C-F050-3A1F-AFC4-6250E53F8CC9> /usr/lib/objc/libobjcMsgSend5.dylib
+       0x1bef5e000 -        0x1bef66af7  libsystem_dnssd.dylib (3111.60.12) <544F324E-C49D-326A-B8CC-9A046F634153> /usr/lib/system/libsystem_dnssd.dylib
+       0x1bf394000 -        0x1bf394f2f  libobjcMsgSend6.dylib (973.2) <D3A86FEA-D9E4-3397-A4C5-2346DDC93909> /usr/lib/objc/libobjcMsgSend6.dylib
+       0x1c5eec000 -        0x1c5eeef73  libquarantine.dylib (217.40.5) <82FFD11E-1245-3C2B-A207-0DA916E821A3> /usr/lib/system/libquarantine.dylib
+       0x1c7394000 -        0x1c7394f2f  libobjcMsgSend7.dylib (973.2) <8A57B846-C023-3EDF-A72A-BF47240CE0CD> /usr/lib/objc/libobjcMsgSend7.dylib
+       0x1c7e97000 -        0x1c7ea1837  libcopyfile.dylib (260.40.4) <8C9F9304-7285-304F-A966-50D6F1CF7039> /usr/lib/system/libcopyfile.dylib
+       0x1cbd27000 -        0x1cbd2dfe5  libRosetta.dylib (385) <EC3FFA01-0FC5-3108-B8BD-E41D69814163> /usr/lib/libRosetta.dylib
+       0x1cf394000 -        0x1cf394f2f  libobjcMsgSend8.dylib (973.2) <9C11B4B4-879F-33EC-8CFF-B4EADFF4738B> /usr/lib/objc/libobjcMsgSend8.dylib
+       0x1d7394000 -        0x1d7394f2f  libobjcMsgSend9.dylib (973.2) <8CAA625A-E987-33EB-BD7C-BC8C9F0570B7> /usr/lib/objc/libobjcMsgSend9.dylib
+       0x1df394000 -        0x1df394f2f  libobjcMsgSend10.dylib (973.2) <DAC82C61-C79D-3F07-B542-88E009B7A0E3> /usr/lib/objc/libobjcMsgSend10.dylib
+       0x1e7394000 -        0x1e7394f2f  libobjcMsgSend11.dylib (973.2) <1E29B293-2102-3CC7-93C7-261F65A817E4> /usr/lib/objc/libobjcMsgSend11.dylib
+       0x20f394000 -        0x20f394f2f  libobjcMsgSend12.dylib (973.2) <380EFF35-0D3E-3728-B3A8-563C2492FC48> /usr/lib/objc/libobjcMsgSend12.dylib
+       0x217394000 -        0x217394f2f  libobjcMsgSend13.dylib (973.2) <76C24C87-9848-3C27-BE2B-60DC79C2C21A> /usr/lib/objc/libobjcMsgSend13.dylib
+       0x21f394000 -        0x21f394f2f  libobjcMsgSend14.dylib (973.2) <7701C60D-4ACD-3CB5-8F0A-0967643B36AF> /usr/lib/objc/libobjcMsgSend14.dylib
+       0x227394000 -        0x227394f2f  libobjcMsgSend15.dylib (973.2) <16D4AABA-BAFE-3059-8939-A5DCCF390798> /usr/lib/objc/libobjcMsgSend15.dylib
+       0x22f394000 -        0x22f394f2f  libobjcMsgSend16.dylib (973.2) <B574B872-65F5-3FDD-96DF-A81EE7C5A391> /usr/lib/objc/libobjcMsgSend16.dylib
+       0x237394000 -        0x237394f2f  libobjcMsgSend17.dylib (973.2) <FFB77F96-DB5F-3F8D-B1A4-9474F3AE4FCA> /usr/lib/objc/libobjcMsgSend17.dylib
+       0x23f394000 -        0x23f394f2f  libobjcMsgSend18.dylib (973.2) <B1FE1826-67D3-3367-A0DB-2C4FFF809BF3> /usr/lib/objc/libobjcMsgSend18.dylib
+       0x247394000 -        0x247394f2f  libobjcMsgSend19.dylib (973.2) <3CF87B3F-14D2-374B-9E30-8E95A26B8E1F> /usr/lib/objc/libobjcMsgSend19.dylib
+       0x24f394000 -        0x24f394f2f  libobjcMsgSend20.dylib (973.2) <7F82D711-78CC-3A00-8BEC-76F70CC39BDC> /usr/lib/objc/libobjcMsgSend20.dylib
+       0x257394000 -        0x257394f2f  libobjcMsgSend21.dylib (973.2) <6D25DDCF-2E7C-38F0-AE84-0FDC3B5D70F5> /usr/lib/objc/libobjcMsgSend21.dylib
+       0x25f394000 -        0x25f394f2f  libobjcMsgSend22.dylib (973.2) <EA3A6D72-7BC6-3845-ADDF-BC602DA8C7EC> /usr/lib/objc/libobjcMsgSend22.dylib
+       0x267394000 -        0x267394f2f  libobjcMsgSend23.dylib (973.2) <BF8300B5-0B64-3B6D-9D4C-6941623C638C> /usr/lib/objc/libobjcMsgSend23.dylib
+       0x26f394000 -        0x26f394f2f  libobjcMsgSend24.dylib (973.2) <0CFE9ACF-D164-3834-85D9-1F4E3A89DCEC> /usr/lib/objc/libobjcMsgSend24.dylib
+       0x28f394000 -        0x28f394f2f  libobjcMsgSend25.dylib (973.2) <E04EA458-135E-3BCF-A3F6-26BF7B2C319B> /usr/lib/objc/libobjcMsgSend25.dylib
+       0x297394000 -        0x297394f2f  libobjcMsgSend26.dylib (973.2) <54A36130-CAD6-3102-B9EA-DD665FF09BFB> /usr/lib/objc/libobjcMsgSend26.dylib
+       0x29f394000 -        0x29f394f2f  libobjcMsgSend27.dylib (973.2) <7CEC7549-40A1-3F82-BF98-2EA585366B23> /usr/lib/objc/libobjcMsgSend27.dylib
+       0x2a7394000 -        0x2a7394f2f  libobjcMsgSend28.dylib (973.2) <13ADAD36-4B1C-3EB1-8F0A-BC6AC57CD19A> /usr/lib/objc/libobjcMsgSend28.dylib
+       0x2af394000 -        0x2af394f2f  libobjcMsgSend29.dylib (973.2) <FAFEE330-82E4-3833-B4DD-91C3F5D321E2> /usr/lib/objc/libobjcMsgSend29.dylib
+       0x2b7394000 -        0x2b7394f2f  libobjcMsgSend30.dylib (973.2) <9607B025-155B-379F-ABA3-135E38535B6A> /usr/lib/objc/libobjcMsgSend30.dylib
+       0x2bf394000 -        0x2bf394f2f  libobjcMsgSend31.dylib (973.2) <5BF991AE-A8DB-3520-B740-08641B80B361> /usr/lib/objc/libobjcMsgSend31.dylib
+       0x2c7394000 -        0x2c7394f2f  libobjcMsgSend32.dylib (973.2) <D9C915A7-6232-326B-96B1-4A75AAC38BCA> /usr/lib/objc/libobjcMsgSend32.dylib
+       0x2cf394000 -        0x2cf394f2f  libobjcMsgSend33.dylib (973.2) <226A9916-ED0F-354D-A168-9FC518630619> /usr/lib/objc/libobjcMsgSend33.dylib
+       0x2d685c000 -        0x2d685d8f3  libSystem.B.dylib (1359.40.3) <6422F757-58E5-35F3-B85D-679FDFE63258> /usr/lib/libSystem.B.dylib
+       0x2d7394000 -        0x2d7394f2f  libobjcMsgSend34.dylib (973.2) <99CA9116-FD11-39C6-8CC3-6E568BF252D6> /usr/lib/objc/libobjcMsgSend34.dylib
+       0x2d8a2d000 -        0x2d8a31f1b  libcache.dylib (95) <A58C99A3-5CF2-3EF9-A7DE-944D230E9A73> /usr/lib/system/libcache.dylib
+       0x2d8a32000 -        0x2d8a3e7ef  libcommonCrypto.dylib (600041.60.3) <5C1DB91C-56D8-3295-BE34-AD06B05A402D> /usr/lib/system/libcommonCrypto.dylib
+       0x2d8a3f000 -        0x2d8a428bf  libcompiler_rt.dylib (103.4) <97E60E2A-9DC3-3E64-86A6-E587E1FD3B76> /usr/lib/system/libcompiler_rt.dylib
+       0x2d8bac000 -        0x2d8bace27  libkeymgr.dylib (31) <325CE1E3-639C-3E67-A1EE-C57DB0A4FC42> /usr/lib/system/libkeymgr.dylib
+       0x2d8bc7000 -        0x2d8bca4f7  libmacho.dylib (27200.1) <6B7A06A3-5464-3711-BDA7-2F9F567CBA6C> /usr/lib/system/libmacho.dylib
+       0x2d8bcb000 -        0x2d8bcd987  libremovefile.dylib (96.40.3) <C0466289-855A-34A2-8260-29A8D87DC8EF> /usr/lib/system/libremovefile.dylib
+       0x2d8bce000 -        0x2d8bd307f  libsystem_collections.dylib (1786.60.2) <3E8DE901-01C4-32E1-87D1-20D31EB52123> /usr/lib/system/libsystem_collections.dylib
+       0x2d8bd4000 -        0x2d8bd775b  libsystem_darwindirectory.dylib (129.0.1) <FD3938DD-C3F5-3FE0-8ADA-0F52F48AA30B> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x2d8bd8000 -        0x2d8be30df  libsystem_eligibility.dylib (446.61.2) <46990FCC-070A-3710-9A62-635450022A10> /usr/lib/system/libsystem_eligibility.dylib
+       0x2d8be4000 -        0x2d8c21b67  libsystem_m.dylib (3326.40.2) <E9B769E8-9A01-3C0E-82B5-64698D263D92> /usr/lib/system/libsystem_m.dylib
+       0x2d8c22000 -        0x2d8c2b42b  libsystem_sanitizers.dylib (32) <17F09227-66D6-3709-94A9-ED70C4BDD6A9> /usr/lib/system/libsystem_sanitizers.dylib
+       0x2d8c2c000 -        0x2d8c2ef1f  libsystem_secinit.dylib (182.40.2) <09DB4F07-16EE-338F-8BA7-2FF0289D3747> /usr/lib/system/libsystem_secinit.dylib
+       0x2d8c2f000 -        0x2d8c2fa1b  libsystem_trial.dylib (511.2.4) <6CBF00DF-753A-318A-97CC-016EF7CC4F10> /usr/lib/system/libsystem_trial.dylib
+       0x2d8c31000 -        0x2d8c3ac87  libunwind.dylib (2200.5) <DD7D2EAC-B96A-3D81-A7CC-93A1F819FFDA> /usr/lib/system/libunwind.dylib
+       0x2df394000 -        0x2df394f2f  libobjcMsgSend35.dylib (973.2) <7849D305-1A38-3C7B-8034-F1886A84CD37> /usr/lib/objc/libobjcMsgSend35.dylib

@@ -288,6 +288,7 @@ pub(crate) async fn request_job_device(
     };
     adapter
         .request_device(&wgpu::DeviceDescriptor {
+            default_queue: wgpu::QueueDescriptor::default(),
             required_features,
             ..Default::default()
         })
@@ -496,6 +497,7 @@ mod tests {
             assert!(adapter.features().contains(wgpu::Features::TIMESTAMP_QUERY));
             adapter
                 .request_device(&wgpu::DeviceDescriptor {
+                    default_queue: wgpu::QueueDescriptor::default(),
                     required_features: wgpu::Features::TIMESTAMP_QUERY,
                     ..Default::default()
                 })
@@ -505,6 +507,7 @@ mod tests {
         let mut timing = FrameTiming::new(&device, &queue).unwrap();
         assert_ne!(timing.stream_id, 0);
         let texture = device.create_texture(&wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size: wgpu::Extent3d {
                 width: 4,

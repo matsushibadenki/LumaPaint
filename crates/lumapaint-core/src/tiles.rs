@@ -1819,13 +1819,16 @@ fn dab_density_on_tiles(
                 let mut cached = grain_cache.get_mut(&coord);
                 for y in y0..y1 {
                     for x in x0..x1 {
-                        let selection_alpha = per_dab_clip.map_or(1., |s| {
-                            s.coverage(Point {
-                                x: x as f32 + 0.5,
-                                y: y as f32 + 0.5,
-                            })
-                        });
-                        if selection_alpha <= 0. {
+                        let index = ((y % TILE_SIZE) * TILE_SIZE + x % TILE_SIZE) as usize;
+                        // Positive depth proves this pixel already passed the same
+                        // stroke's selection. Soft coverage is still applied once below.
+                        if per_dab_clip.is_some_and(|selection| {
+                            coverage[index] <= 0.
+                                && selection.coverage(Point {
+                                    x: x as f32 + 0.5,
+                                    y: y as f32 + 0.5,
+                                }) <= 0.
+                        }) {
                             continue;
                         }
                         let dx = x as f32 + 0.5 - dab.x;
@@ -1838,7 +1841,6 @@ fn dab_density_on_tiles(
                         if profile <= 0.0 {
                             continue;
                         }
-                        let index = ((y % TILE_SIZE) * TILE_SIZE + x % TILE_SIZE) as usize;
                         let prior = cached.as_ref().map_or(-1., |values| values[index]);
                         let mut pigment = prior.max(0.);
                         if prior < 0. {
@@ -3971,7 +3973,27 @@ mod tests {
             texture_scale: 1.,
             material: Default::default(),
         };
-        for texture in [0., 1.] {
+        use crate::natural_media::{MaterialSettings, Medium};
+        for (texture, material) in [
+            (0., MaterialSettings::default()),
+            (1., MaterialSettings::default()),
+            (
+                0.,
+                MaterialSettings {
+                    enabled: true,
+                    ..Default::default()
+                },
+            ),
+            (
+                0.,
+                MaterialSettings {
+                    enabled: true,
+                    medium: Medium::Watercolor,
+                    ..Default::default()
+                },
+            ),
+        ] {
+            let dab = RasterDab { material, ..dab };
             let dabs = [
                 dab,
                 RasterDab {

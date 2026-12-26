@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#f27540"/><stop offset="1" stop-color="#3156c8"/></linearGradient></defs>
+  <rect x="40" y="40" width="560" height="220" rx="24" fill="url(#g)"/>
+  <circle cx="180" cy="150" r="65" fill="#fff" fill-opacity=".5"/>
+  <path d="M330 200 Q400 60 490 190" fill="none" stroke="#fff" stroke-width="14"/>
+  <text x="45" y="330" font-family="sans-serif" font-size="36" fill="#202020">GPU 日本語 中文</text>
+</svg>

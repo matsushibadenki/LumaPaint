@@ -247,6 +247,7 @@ impl Paint {
         let masks = crate::gpu_metrics::create_texture!(
             device,
             &wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: Some("Retained compatibility clip masks"),
                 size: wgpu::Extent3d {
                     width: mask_size[0],
@@ -262,6 +263,7 @@ impl Paint {
             }
         );
         let mask_view = masks.create_view(&wgpu::TextureViewDescriptor {
+            swizzle: wgpu::TextureComponentSwizzle::default(),
             dimension: Some(wgpu::TextureViewDimension::D2Array),
             ..Default::default()
         });

@@ -1,0 +1,265 @@
+{
+  "mask": {
+    "1-plain-none": {
+      "n": 50,
+      "median_ms": 0.315,
+      "p95_ms": 1.099125,
+      "p99_ms": 1.399375,
+      "maximum_ms": 1.399375
+    },
+    "1-plain-feather": {
+      "n": 50,
+      "median_ms": 0.3633335,
+      "p95_ms": 0.976708,
+      "p99_ms": 1.028583,
+      "maximum_ms": 1.028583
+    },
+    "1-graphite-none": {
+      "n": 50,
+      "median_ms": 0.3248125,
+      "p95_ms": 0.6212920000000001,
+      "p99_ms": 0.6605829999999999,
+      "maximum_ms": 0.6605829999999999
+    },
+    "1-graphite-feather": {
+      "n": 50,
+      "median_ms": 0.3894795,
+      "p95_ms": 0.669458,
+      "p99_ms": 0.676125,
+      "maximum_ms": 0.676125
+    },
+    "1-textured-none": {
+      "n": 50,
+      "median_ms": 0.32,
+      "p95_ms": 0.496542,
+      "p99_ms": 0.498833,
+      "maximum_ms": 0.498833
+    },
+    "1-textured-feather": {
+      "n": 50,
+      "median_ms": 0.38635450000000005,
+      "p95_ms": 0.544875,
+      "p99_ms": 0.545292,
+      "maximum_ms": 0.545292
+    },
+    "16-plain-none": {
+      "n": 50,
+      "median_ms": 0.429521,
+      "p95_ms": 0.56075,
+      "p99_ms": 0.570625,
+      "maximum_ms": 0.570625
+    },
+    "16-plain-feather": {
+      "n": 50,
+      "median_ms": 0.553979,
+      "p95_ms": 0.669709,
+      "p99_ms": 0.760083,
+      "maximum_ms": 0.760083
+    },
+    "16-graphite-none": {
+      "n": 50,
+      "median_ms": 0.588688,
+      "p95_ms": 0.6701670000000001,
+      "p99_ms": 0.688166,
+      "maximum_ms": 0.688166
+    },
+    "16-graphite-feather": {
+      "n": 50,
+      "median_ms": 0.8137289999999999,
+      "p95_ms": 0.877375,
+      "p99_ms": 1.4238330000000001,
+      "maximum_ms": 1.4238330000000001
+    },
+    "16-textured-none": {
+      "n": 50,
+      "median_ms": 0.573,
+      "p95_ms": 0.599292,
+      "p99_ms": 0.6233329999999999,
+      "maximum_ms": 0.6233329999999999
+    },
+    "16-textured-feather": {
+      "n": 50,
+      "median_ms": 0.7998125,
+      "p95_ms": 0.815625,
+      "p99_ms": 0.84,
+      "maximum_ms": 0.84
+    },
+    "128-plain-none": {
+      "n": 50,
+      "median_ms": 0.7069584999999999,
+      "p95_ms": 0.753208,
+      "p99_ms": 0.755625,
+      "maximum_ms": 0.755625
+    },
+    "128-plain-feather": {
+      "n": 50,
+      "median_ms": 0.8279369999999999,
+      "p95_ms": 0.8630829999999999,
+      "p99_ms": 0.871084,
+      "maximum_ms": 0.871084
+    },
+    "128-graphite-none": {
+      "n": 50,
+      "median_ms": 1.960979,
+      "p95_ms": 2.0115,
+      "p99_ms": 2.038875,
+      "maximum_ms": 2.038875
+    },
+    "128-graphite-feather": {
+      "n": 50,
+      "median_ms": 2.3724375,
+      "p95_ms": 2.434834,
+      "p99_ms": 2.4804589999999997,
+      "maximum_ms": 2.4804589999999997
+    },
+    "128-textured-none": {
+      "n": 50,
+      "median_ms": 1.8363334999999998,
+      "p95_ms": 1.889041,
+      "p99_ms": 2.147833,
+      "maximum_ms": 2.147833
+    },
+    "128-textured-feather": {
+      "n": 50,
+      "median_ms": 2.260625,
+      "p95_ms": 2.432042,
+      "p99_ms": 2.688708,
+      "maximum_ms": 2.688708
+    },
+    "600-plain-none": {
+      "n": 50,
+      "median_ms": 1.912479,
+      "p95_ms": 2.026625,
+      "p99_ms": 2.321417,
+      "maximum_ms": 2.321417
+    },
+    "600-plain-feather": {
+      "n": 50,
+      "median_ms": 2.0407085,
+      "p95_ms": 2.113417,
+      "p99_ms": 2.134666,
+      "maximum_ms": 2.134666
+    },
+    "600-graphite-none": {
+      "n": 50,
+      "median_ms": 7.747978999999999,
+      "p95_ms": 8.009459,
+      "p99_ms": 8.168458,
+      "maximum_ms": 8.168458
+    },
+    "600-graphite-feather": {
+      "n": 50,
+      "median_ms": 9.101791500000001,
+      "p95_ms": 9.415792,
+      "p99_ms": 9.5375,
+      "maximum_ms": 9.5375
+    },
+    "600-textured-none": {
+      "n": 50,
+      "median_ms": 7.2039165,
+      "p95_ms": 7.6733329999999995,
+      "p99_ms": 8.030917,
+      "maximum_ms": 8.030917
+    },
+    "600-textured-feather": {
+      "n": 50,
+      "median_ms": 8.5598955,
+      "p95_ms": 8.958209,
+      "p99_ms": 9.60725,
+      "maximum_ms": 9.60725
+    }
+  },
+  "scene": {
+    "small": {
+      "n": 150,
+      "median_ms": 0.342875,
+      "p95_ms": 0.37929199999999996,
+      "p99_ms": 0.789208,
+      "maximum_ms": 0.825416
+    },
+    "medium": {
+      "n": 150,
+      "median_ms": 1.0260414999999998,
+      "p95_ms": 1.122541,
+      "p99_ms": 1.166375,
+      "maximum_ms": 1.168542
+    },
+    "large": {
+      "n": 150,
+      "median_ms": 5.6267085,
+      "p95_ms": 5.889375,
+      "p99_ms": 6.288042000000001,
+      "maximum_ms": 6.83725
+    },
+    "stress": {
+      "n": 150,
+      "median_ms": 11.287208,
+      "p95_ms": 13.417333000000001,
+      "p99_ms": 14.703375,
+      "maximum_ms": 22.361875
+    },
+    "artwork": {
+      "n": 150,
+      "median_ms": 1.9613749999999999,
+      "p95_ms": 2.18025,
+      "p99_ms": 2.547042,
+      "maximum_ms": 2.648625
+    },
+    "text_blur": {
+      "n": 150,
+      "median_ms": 1.5868959999999999,
+      "p95_ms": 2.6711660000000004,
+      "p99_ms": 3.61675,
+      "maximum_ms": 4.379709
+    }
+  },
+  "resources": [
+    {
+      "cpu_s": 0.61,
+      "rss_bytes": 4112384,
+      "instructions": 13474520215
+    },
+    {
+      "cpu_s": 0.58,
+      "rss_bytes": 3801088,
+      "instructions": 13473186755
+    },
+    {
+      "cpu_s": 0.58,
+      "rss_bytes": 3522560,
+      "instructions": 13472901164
+    },
+    {
+      "cpu_s": 0.58,
+      "rss_bytes": 3506176,
+      "instructions": 13473129469
+    },
+    {
+      "cpu_s": 0.6,
+      "rss_bytes": 3506176,
+      "instructions": 13475105640
+    }
+  ],
+  "cache_warm": {
+    "svg_parses": 0,
+    "cache_hits": 150,
+    "cache_misses": 0,
+    "cache_bypasses": 0,
+    "admissions": 0,
+    "evictions": 0
+  },
+  "cache_all": {
+    "svg_parses": 30,
+    "cache_hits": 150,
+    "cache_misses": 30,
+    "cache_bypasses": 0,
+    "admissions": 30,
+    "evictions": 17,
+    "max_insertion_retained_bytes": 66180992
+  },
+  "resource_medians": {
+    "cpu_s": 0.58,
+    "rss_bytes": 3522560,
+    "instructions": 13473186755
+  }
+}

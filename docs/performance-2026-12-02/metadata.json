@@ -1,0 +1,19 @@
+{
+  "head": "c03ed7eaf01955f419b25dcdac3e40d8def87edb",
+  "initial_status": "clean",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Homebrew)",
+  "platform": "macOS 27.2.1 (26B131), ARM64",
+  "before_tiles_sha256": "f8f62956a4a775ce60c1d86b1ca97301d3cc9ecc6050cd51e2335318ea9f77c6",
+  "source_sha256": {
+    "Cargo.lock": "adca80720266459f37bd2d6eba19348f469fcab0e41cf4ca9cdc9c5ab4875a3b",
+    "Cargo.toml": "28d6c27fe0c172a0eac5847599882d29e5a9ebb9855a388e40730ceadadb1ffc",
+    "crates/lumapaint-core/src/tiles.rs": "da68ca98fdb90ee2623dea4bd8c8a8d73c0db2623f1f597fd60e70caf32c48b8",
+    "crates/lumapaint-core/examples/bench_mask_selection.rs": "e2f15f73c7794d7639ccea9c20123fba895456f2553dfba4c7ecfce916ddfb77",
+    "crates/lumapaint-renderer/src/thumbnails.rs": "d97431422946a237695b5c2dbe7d61db3e37840838eb35c8724407e079e66764",
+    "crates/lumapaint-core/src/layer_mask_paint.rs": "513d983673aca5ae52fdd6a3638b580198a6bb63ccd6166c8b8b1b17e88d6b41"
+  },
+  "binaries": {
+    "before": "2c9f17785e8a9d7d92f12262ac4bf58d42866a7cc324fd0531605bb11f67fadf",
+    "after": "110864cc681b36506328640543956aad38a8e7ec64bb8104e694d66eb71f6863"
+  }
+}

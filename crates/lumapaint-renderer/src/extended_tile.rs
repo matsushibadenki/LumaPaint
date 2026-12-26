@@ -36,6 +36,7 @@ impl ExtendedTileTexture {
         let texture = crate::gpu_metrics::create_texture!(
             device,
             &wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: Some("Extended linear tile composite"),
                 size: wgpu::Extent3d {
                     width,

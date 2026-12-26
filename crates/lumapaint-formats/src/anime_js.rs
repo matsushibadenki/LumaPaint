@@ -93,7 +93,7 @@ mod tests {
         assert!(html.contains("width: 10, height: 20, fps: 120, looping: true"));
         assert_eq!(html.matches("'data:image/png;base64,").count(), 2);
         assert!(html.contains("Anime.js - UMD minified bundle"));
-        assert!(html.contains("@version v5.0.0"));
+        assert!(html.contains("@version v5.1.0"));
         assert!(html.contains("anime.createTimer"));
         assert!(html.contains("The MIT License"));
     }

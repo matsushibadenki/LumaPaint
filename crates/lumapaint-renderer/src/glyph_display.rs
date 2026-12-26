@@ -293,6 +293,7 @@ mod tests {
         let display_id = layer.id.clone();
         let render = |display: &Display| {
             let target = device.create_texture(&wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: None,
                 size: wgpu::Extent3d {
                     width: 256,

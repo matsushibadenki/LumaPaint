@@ -533,7 +533,7 @@ fn pdf_print_marks_keep_bleed_artwork_and_clear_outer_paper() {
             .unwrap()
             .iter()
             .map(|o| match o {
-                lopdf::Object::Real(v) => *v,
+                lopdf::Object::Real(v) => *v as f32,
                 lopdf::Object::Integer(v) => *v as f32,
                 _ => panic!(),
             })

@@ -1,0 +1,5 @@
+The following is a diff from the previous accessibility tree for Window: "名称未設定 1 * — LumaPaint" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~						294 container 復旧用コピーを保存済み · 作品ファイルは別途保存してください
+~							295 text 復旧用コピーを保存済み · 作品ファイルは別途保存してください
+~							370 text 1 レイヤー 1 ストローク
+The focused UI element is 197 container

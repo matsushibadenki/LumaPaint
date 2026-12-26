@@ -1,0 +1,60 @@
+ M Cargo.lock
+ M Cargo.toml
+ M crates/lumapaint-core/Cargo.toml
+ M crates/lumapaint-core/src/layer_mask_paint.rs
+ M crates/lumapaint-core/src/tiles.rs
+ M crates/lumapaint-formats/Cargo.toml
+ M crates/lumapaint-formats/src/anime_js.rs
+ M crates/lumapaint-formats/src/pdf/print_layout.rs
+ M crates/lumapaint-formats/src/pdf/read.rs
+ M crates/lumapaint-formats/src/pdf/read/gradients.rs
+ M crates/lumapaint-formats/src/pdf/registration.rs
+ M crates/lumapaint-mcp/Cargo.toml
+ M crates/lumapaint-renderer/Cargo.toml
+ M crates/lumapaint-renderer/src/effects_display.rs
+ M crates/lumapaint-renderer/src/extended_tile.rs
+ M crates/lumapaint-renderer/src/glyph_atlas.rs
+ M crates/lumapaint-renderer/src/glyph_display.rs
+ M crates/lumapaint-renderer/src/glyph_draw.rs
+ M crates/lumapaint-renderer/src/gpu_metrics.rs
+ M crates/lumapaint-renderer/src/gpu_tests.rs
+ M crates/lumapaint-renderer/src/gpu_timing.rs
+ M crates/lumapaint-renderer/src/layer_effects_gpu.rs
+ M crates/lumapaint-renderer/src/lib.rs
+ M crates/lumapaint-renderer/src/motion_mesh.rs
+ M crates/lumapaint-renderer/src/native_bezier.rs
+ M crates/lumapaint-renderer/src/native_composite.rs
+ M crates/lumapaint-renderer/src/native_paint.rs
+ M crates/lumapaint-renderer/src/svg_transfer.rs
+ M crates/lumapaint-renderer/src/vector/workspace_gpu.rs
+ M crates/lumapaint-renderer/src/vector_gpu.rs
+ M crates/lumapaint-renderer/tests/vector_io_roundtrip.rs
+ M crates/lumapaint-svg/Cargo.toml
+ M docs/roadmap.md
+ M package-lock.json
+ M package.json
+ M pnpm-lock.yaml
+ M src-tauri/Cargo.toml
+ M third-party-notices/README.md
+ M third-party-notices/cargo-license-inventory.json
+ M third-party-notices/npm-license-inventory.json
+ M vendor/animejs/README.md
+ M vendor/animejs/anime.umd.min.js
+?? crates/lumapaint-core/examples/bench_mask_selection.rs
+?? docs/dependency-update-2026-12-07.md
+?? docs/dependency-update-2026-12-14.md
+?? docs/dependency-update-2026-12-21.md
+?? docs/dependency-validation-2026-12-07/
+?? docs/dependency-validation-2026-12-14/
+?? docs/dependency-validation-2026-12-21/
+?? docs/optimization-2026-12-02.md
+?? docs/optimization-2026-12-09.md
+?? docs/optimization-2026-12-16.md
+?? docs/performance-2026-12-02/
+?? docs/performance-2026-12-09/
+?? docs/performance-2026-12-16/
+?? third-party-notices/unicode-segmentation-COPYRIGHT
+?? third-party-notices/unicode-segmentation-LICENSE-APACHE
+?? third-party-notices/unicode-segmentation-LICENSE-MIT
+?? third-party-notices/wgpu-LICENSE.APACHE
+?? third-party-notices/wgpu-LICENSE.MIT

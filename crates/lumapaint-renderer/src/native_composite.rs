@@ -127,6 +127,7 @@ fn linear(c:vec3<f32>)->vec3<f32>{return select(c/12.92,pow((c+.055)/1.055,vec3(
         let texture = crate::gpu_metrics::create_texture!(
             device,
             &wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: Some("Native encoded layer target"),
                 size: wgpu::Extent3d {
                     width: size[0],

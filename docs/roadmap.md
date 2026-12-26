@@ -7,6 +7,34 @@
 - 🟠 [Next] ファイルアプリからの開く・書き出す操作と複数文書を追加。続いてレイヤー編集をiPadから利用できるようにする。
 - ⭕️ [Pending] Apple Pencil実機で筆圧・傾き・パームリジェクション・入力遅延を検証する。
 
+## 外部依存のstable更新（2026-12-21）
+
+- 🟢 [Done] TypeScript 7.1.2・Vite 8.4.4・React型定義、Anime.js 5.1.0、i_overlay 9.4.0・ZIP 9.10.0・libc、Tokioなど互換の間接依存を更新。npm／pnpm 84組一致、Cargo 624件・npm 84件のライセンスを同期。[更新と検証](dependency-update-2026-12-21.md)。
+- 🟢 [Done] frontend・依存境界・計測／色モード・配置・3言語、fmt／Clippy、workspace実行1,388件・文書テスト、共有Metal 5件・追加GPU回帰6件・Display P3・Blocks、Anime.jsの統合6件が通過。macOS debug appの起動・描画・Undo／RedoとMetal出力を確認。
+- 🟠 [Next] GPU本体44件成功、既存のブラシ2件が同じ条件で失敗。交差画像は前回とバイト一致。既存課題として継続。
+- 🔴 [Later] SVG 0.51は独自修正とフィルター／フォントAPIの移行後、moxcms 0.9.3は同じP3基準を通る候補で再検討。Skia 0.159はprerelease、親の制約外の間接依存は保留。
+- ⭕️ [Pending] 署名付き配布・Release・Windows/Linux、全GUI／全言語、SVG GUI読み込みとAnime.jsのブラウザ表示、起動時のショートカット、実アプリの遅延比較は未検証。
+
+## 外部依存のstable更新（2026-12-14）
+
+- 🟢 [Done] Tauri／CLI 2.13.1・build 2.8.1、Vite 8.4.2、serde／JSON・Unicode・XML・i_overlay・互換間接依存を更新。moxcmsはP3基準を通過した0.8.2、同梱Anime.jsは公式npm stable 5.0.1を採用。[更新と検証](dependency-update-2026-12-14.md)。
+- 🟢 [Done] npm／pnpm 83組一致、Cargo 623件・npm 83件のライセンスを整合。既存Rust差分24件とタイル・マスク・ベンチのハッシュを保持。vendor独自修正と既存roadmap本文を保持。
+- 🟢 [Done] frontend build・依存境界・計測／色モード・配置・3言語辞書、fmt／Clippy、workspace実行1,388件、直列再実行した文書テスト、Blocks 1件、共有Metal 5件と追加GPU合成回帰6件が成功。文書テスト初回の共有成果物競合も記録。
+- 🟠 [Next] GPUは44件成功・既存2件失敗。交差描画PNGは12月7日と完全一致、DryBrush失敗値も同じ。既存ブラシ課題を継続。
+- 🔴 [Later] moxcms 0.9.3はP3最大誤差10（許容9）のため除外。同じ基準を通る候補で再検討。SVG 0.51はフィルター／フォントAPIと独自修正6ファイルの移行後、対応回帰テストで再検討。Skia 0.159はprereleaseのため見送り。親制約外の間接依存は強制更新しない。
+- 🟢 [Done] macOS debug appのビルド・起動、準備完了後の明示ブラシ選択・描画・Undo／Redoを確認。共有Metal出力のSVGグラデーション・日本語文字も目視確認。確認用文書のみ閉じ、既存復旧コピーを保持。Anime.js実ランタイム＋player.jsのNode統合6ケースが成功。
+- ⭕️ [Pending] 署名付き配布・Release・Windows/Linux・全GUI／全言語の表示、SVG GUI読み込み、書き出したAnime.jsのブラウザ表示、起動直後のキー操作／パンの基準比較は未検証。実アプリの遅延比較は引き続き後回し。
+
+## 外部依存のstable更新（2026-12-07）
+
+- 🟢 [Done] wgpu 31.0.1へ記述子・sRGB API・共有Metal初期化を移行。lopdf 0.48のf64実数に対応し、入力上限を丸め前に検査。JSON・SHA・Vite／Reactプラグイン・source-map-jsと互換間接依存を更新。[更新と検証](dependency-update-2026-12-07.md)。
+- 🟢 [Done] npm／pnpm 83組が一致。Cargo 643件・npm 83件のライセンスとwgpu原本noticeを更新。既存のタイル最適化・ベンチ・性能資料を保持。
+- 🟢 [Done] frontend・依存境界・計測／色モード・配置・3言語辞書、fmt／Clippy、workspace 1,384件・文書テスト、Blocks 1件、共有Metal 5件と追加合成回帰6件が成功。
+- 🟠 [Next] GPUは44件成功・既存2件失敗。交差PNGは前回と完全一致、DryBrush失敗値も同じ。既存ブラシ課題を継続。
+- 🔴 [Later] SVG 0.50は独自CSS／文字組み／境界の移行後に再検討。Skiaはprerelease、moxcmsは既存P3基準超過のため見送り。親の制約外の間接依存は強制更新しない。
+- 🟢 [Done] macOS debug appをビルド・起動し、ブラシ描画・Undo／Redoを確認。共有MetalのSVGグラデーション・日本語文字も出力PNGで表示確認。
+- ⭕️ [Pending] SVGのGUI読み込みは画像レイヤーの前提で止まったため未検証。起動直後の自動キー操作でパンになった現象も基準比較が未了。明示ツール選択での描画成功と区別する。署名付き配布・Release・Windows/Linux・全GUI検証、実アプリ遅延比較は引き続き保留。
+
 ## 外部依存のstable更新（2026-11-30）
 
 - 🟢 [Done] Tauri 2.13／build 2.8、Vite 8.4／Rolldown 1.3.4、React型定義、i_overlay・CRC・SHA・ZIPと互換間接依存を更新。前回Viteの見送り原因だったbeta依存を解消。npm／pnpm 83組が一致し、Cargo 639件・npm 83件のライセンスを更新。[検証記録](dependency-update-2026-11-30.md)。
@@ -3024,3 +3052,45 @@ All eight specification phases still have remaining acceptance work. Scene-only 
 - 🟢 [Done] 大きなSVGの上下左右の透明な余白をGPU転送前に除き、文書の切替・終了で寸法や変更有無を調べる際の不要なスナップショットを削減。4レイヤー文書の転送量は33.23→9.44 MiB。Metalで全画素が一致し、Tauri Release版の単独起動復元3回のピークRSS中央値は535.16→505.34 MiB。[計測記録](mask-brush-density-2026-12-01.md)
 - 🟢 [Done] macOSの「開く」を編集ウインドウに紐づく非同期シートに変更。Release版でReturnによる読み込みとEscapeによるキャンセルを確認。ぼかし選択付き文書の単独表示は509.52→513.06 MiB、別文書を閉じてSVGを再転送した連続表示は700.23→652.17 MiB（各条件1回）。[実機比較](mask-brush-density-2026-12-01.md)
 - 🟠 [Next] 文書を閉じた後に残る原寸ラスタ、GPUテクスチャ、転送用メモリの寿命を個別に計測し、連続表示で残るピークRSSの増分を特定する。
+
+### 重なる画材ブラシの選択再判定を省略（2026-12-02）
+
+- 🟢 [Done] Release profileでぼかし選択の繰り返しcoverage参照を確認。同じstrokeのdensityが正の画素では選択内の判定を再利用し、最初の寄与・選択外の除外とstroke後のぼかし濃度適用を維持。追加のcache配列・保持状態は導入しない。
+- 🟢 [Done] 合成512×256文書・32px dab・1/16/128/600dab・3tip×2clipの24条件を交互5組で比較。128/600dabのGraphite／texture＋featherのmask処理中央値は約29〜37%短縮、全条件process命令数は約17%減少、RSS中央値は同値。small追加500点では初回の悪化傾向は再現せず、小条件の改善率は認定しない。[報告](optimization-2026-12-02.md)。
+- 🟢 [Done] 24maskのBefore／After、実イラストと多言語等の30scene RGBAが既存参照と厳密一致。core 512・thumbnails 11・paint_cache 13・vector IO 15件が成功。Clippy・fmt・architecture・TypeScript・三言語17辞書検査も成功。手動計測6件と明示GPU試験は成功件数に含めない。
+- 🟠 [Next] 同じ実機4レイヤー文書・128px brushでGraphite／ドライブラシの選択付き操作とtailを計測し、残る顔料処理の費用を分解。
+- 🔴 [Later] 文書終了後の原寸ラスタ・GPUテクスチャ・転送用メモリの寿命調査を継続。
+- ⭕️ [Pending] 今回の変更後のTauri GUI入力遅延、実文書による比較、Windows/Linux、GPU・idle wakeup・実消費電力。合成benchmarkの改善率を実機速度へ換算しない。
+
+### 濃度0のマスク画素の指数計算と合成を省略（2026-12-09）
+
+- 🟢 [Done] Release profileでmask適用内のexpf負荷を確認。densityが厳密に0の画素は指数計算・opacity・gray合成を省略し、座標変換・tile membership・run再構築と正の微小濃度を維持。
+- 🟢 [Done] 既存512×256・32px dabの24条件を交互5組で比較。smallのmedianは約45〜51%、medium約27〜41%、large約12〜30%、stress約3〜15%短縮。全条件processの命令数は約19%削減、RSS中央値は同値。アプリ入力遅延の改善率には換算しない。[報告](optimization-2026-12-09.md)。
+- 🟢 [Done] 24maskのBefore／Afterと12/2 hash、30sceneのRGBAが厳密一致。gray maskの0濃度・5blend×反転2条件の回帰を追加し、core 513・thumbnails 11・paint_cache 13・vector IO 15件が成功。Clippy・fmt・architecture・TypeScript・三言語17辞書検査も成功。手動計測6件と明示GPU試験は成功件数に含めない。
+- 🟠 [Next] 実機の4レイヤー・128px mask操作で、部分描画と濃度が全面にある描画の応答・tailを比較。
+- 🔴 [Later] 文書終了後の原寸ラスタ・GPUテクスチャ・転送bufferの寿命調査を継続。
+- ⭕️ [Pending] 今回の変更後のTauri GUI入力遅延、実制作文書、Windows/Linux、GPU upload・idle wakeup・実消費電力。
+
+### 依存更新後の定期性能・描画精度確認（2026-12-16）
+
+- 🟢 [Done] 現在の未コミット作業を含むReleaseでmask 24条件、実イラストと三言語等のscene 6条件のmedian／p95／p99／maximumを計測。24maskと30scene RGBAが12/9のhashと一致。scene warmは150/150 cache hit・再解析0。[報告](optimization-2026-12-16.md)。
+- 🟢 [Done] core 513・thumbnails 11・paint_cache 13・vector IO 15件、Clippy・architecture・TypeScript・三言語17辞書検査が成功。手動計測6件と明示GPU試験は成功件数に含めない。既存42ファイルのtracked差分とuntracked作業をhashで保持確認。
+- 🟢 [Done] 新規の局所変更を採用する根拠が不足しているため現状維持。新しいproduction変更や改善率の主張は追加していない。
+- 🟠 [Next] 実文書・128px brushでのmask操作とtail、残る顔料／濃度計算の費用分解。
+- 🔴 [Later] 文書終了後の原寸ラスタ・GPUテクスチャ・転送bufferの寿命調査を継続。
+- ⭕️ [Pending] 現在版の包括的GUI受入れ、実機入力遅延、Windows/Linux、GPU upload・idle wakeup・実消費電力。
+
+### 定期性能・描画精度確認（2026-12-23）
+
+- 🟢 [Done] macOS 27.3と現在の依存でRelease mask 24条件・scene 6条件のmedian／p95／p99／maximumを計測。24maskと30scene RGBAは12/16のhashと一致し、scene warm150/150 hit・再解析0。[報告](optimization-2026-12-23.md)。
+- 🟢 [Done] core 513・thumbnails 11・paint_cache 13・vector IO 15件、Clippy・architecture・TypeScript・三言語17辞書検査が成功。手動計測6件と明示GPU試験は成功件数に含めない。既存42ファイルのtracked差分とuntracked作業をhashで保持確認。
+- 🟢 [Done] 追加の局所変更を採用する根拠が得られず現状維持。OS・実行日の異なる非同時比較を改善率／回帰率に換算していない。
+- 🟠 [Next] 実制作文書・128px brushの操作とtail、残る顔料／濃度計算の費用分解。
+- 🔴 [Later] 原寸ラスタ・GPUテクスチャ・転送bufferの寿命調査。
+- ⭕️ [Pending] macOS 27.3での包括的GPU／GUI受入れ、実機入力遅延、Windows/Linux、GPU upload・idle wakeup・実消費電力。
+
+### マスク性能計測のブラシ径指定
+
+- 🟢 [Done] `bench_mask_selection` の第2引数でブラシ直径を指定可能にした。既定32pxを維持し、128px条件を同じ24条件で計測できる。非数・非有限・範囲外の値は拒否する。
+- 🟠 [Next] `cargo run --release --offline -p lumapaint-core --example bench_mask_selection -- 10 128` で顔料ブラシ条件を計測し、密度生成と全体処理の費用を比較する。
+- ⭕️ [Pending] 実制作文書でのGUI入力遅延・tail比較。合成試験の結果を実機改善率には換算しない。

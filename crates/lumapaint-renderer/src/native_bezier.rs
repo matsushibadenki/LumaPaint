@@ -3217,6 +3217,7 @@ mod tests {
         layer.source = lumapaint_core::document::vector_svg(128, 128, &layer.vector_objects);
         let render = |cache: &Cache, layer: &SvgLayer| {
             let texture = device.create_texture(&wgpu::TextureDescriptor {
+                texture_binding_view_dimension: None,
                 label: None,
                 size: wgpu::Extent3d {
                     width: 128,
@@ -3494,6 +3495,7 @@ mod tests {
                             && zoom == 2.
                         {
                             let upload = device.create_texture(&wgpu::TextureDescriptor {
+                                texture_binding_view_dimension: None,
                                 label: Some("Reference SVG upload benchmark"),
                                 size: wgpu::Extent3d {
                                     width: 128,

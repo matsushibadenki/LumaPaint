@@ -64,7 +64,7 @@ impl GlyphPipeline {
             format,
             include_str!("glyph_draw.wgsl"),
             "Retained glyph atlas",
-            if format.is_srgb() {
+            if format.has_srgb_suffix() {
                 "fs_main"
             } else {
                 "fs_encoded"
@@ -278,6 +278,7 @@ mod tests {
         let pipeline = GlyphPipeline::new(&device, wgpu::TextureFormat::Rgba8Unorm);
         let mut atlas = GlyphAtlas::new(&device, 2048).unwrap();
         let target = device.create_texture(&wgpu::TextureDescriptor {
+            texture_binding_view_dimension: None,
             label: None,
             size: wgpu::Extent3d {
                 width: 256,

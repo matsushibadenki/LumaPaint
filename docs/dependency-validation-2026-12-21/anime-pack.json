@@ -1,0 +1,1121 @@
+[
+  {
+    "id": "animejs@5.1.0",
+    "name": "animejs",
+    "version": "5.1.0",
+    "size": 613435,
+    "unpackedSize": 2469572,
+    "shasum": "40f36aa64edbe880af86a9eca52316e37a7a02be",
+    "integrity": "sha512-T/4rpAwK5rkdZ5qtmMThPm5nW1pkFvPRWN2iU3Inqp4LfJSwGdLCx+keG13hAxbiar9I6EdcIBe7lP5DdzrOsg==",
+    "filename": "animejs-5.1.0.tgz",
+    "files": [
+      {
+        "path": "LICENSE.md",
+        "size": 1075,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 5925,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundles/anime.esm.js",
+        "size": 478390,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundles/anime.esm.min.js",
+        "size": 131138,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundles/anime.umd.js",
+        "size": 501950,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundles/anime.umd.min.js",
+        "size": 131263,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/index.cjs",
+        "size": 221,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/index.d.ts",
+        "size": 49,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/index.js",
+        "size": 158,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/registry.cjs",
+        "size": 5102,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/registry.d.ts",
+        "size": 2918,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/registry.js",
+        "size": 5042,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/adapter.cjs",
+        "size": 692,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/adapter.d.ts",
+        "size": 163,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/adapter.js",
+        "size": 663,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/helpers.cjs",
+        "size": 9067,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/helpers.d.ts",
+        "size": 3014,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/helpers.js",
+        "size": 8673,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/index.cjs",
+        "size": 429,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/index.d.ts",
+        "size": 61,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/index.js",
+        "size": 287,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/instance.cjs",
+        "size": 18401,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/instance.d.ts",
+        "size": 3859,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/instance.js",
+        "size": 18343,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/object3d.cjs",
+        "size": 9688,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/object3d.d.ts",
+        "size": 155,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/object3d.js",
+        "size": 9608,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/resolvers.cjs",
+        "size": 4446,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/resolvers.d.ts",
+        "size": 11,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/resolvers.js",
+        "size": 4424,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/uniform.cjs",
+        "size": 2111,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/uniform.d.ts",
+        "size": 11,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/adapters/three/uniform.js",
+        "size": 2064,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animatable/animatable.cjs",
+        "size": 4969,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animatable/animatable.d.ts",
+        "size": 982,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animatable/animatable.js",
+        "size": 4830,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animatable/index.cjs",
+        "size": 275,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animatable/index.d.ts",
+        "size": 33,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animatable/index.js",
+        "size": 175,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animation/additive.cjs",
+        "size": 5269,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animation/additive.d.ts",
+        "size": 494,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animation/additive.js",
+        "size": 5153,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animation/animation.cjs",
+        "size": 38263,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animation/animation.d.ts",
+        "size": 2025,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animation/animation.js",
+        "size": 37342,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animation/composition.cjs",
+        "size": 9596,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animation/composition.d.ts",
+        "size": 763,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animation/composition.js",
+        "size": 9384,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animation/index.cjs",
+        "size": 358,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animation/index.d.ts",
+        "size": 32,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/animation/index.js",
+        "size": 198,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/clock.cjs",
+        "size": 3442,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/clock.d.ts",
+        "size": 1200,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/clock.js",
+        "size": 3358,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/colors.cjs",
+        "size": 6328,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/colors.d.ts",
+        "size": 139,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/colors.js",
+        "size": 6217,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/consts.cjs",
+        "size": 5473,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/consts.d.ts",
+        "size": 2549,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/consts.js",
+        "size": 4566,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/globals.cjs",
+        "size": 3084,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/globals.d.ts",
+        "size": 1711,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/globals.js",
+        "size": 2910,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/helpers.cjs",
+        "size": 12326,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/helpers.d.ts",
+        "size": 2810,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/helpers.js",
+        "size": 11395,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/render.cjs",
+        "size": 24600,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/render.d.ts",
+        "size": 476,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/render.js",
+        "size": 24262,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/styles.cjs",
+        "size": 5834,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/styles.d.ts",
+        "size": 424,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/styles.js",
+        "size": 5739,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/targets.cjs",
+        "size": 4947,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/targets.d.ts",
+        "size": 2986,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/targets.js",
+        "size": 4817,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/transforms.cjs",
+        "size": 5543,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/transforms.d.ts",
+        "size": 303,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/transforms.js",
+        "size": 5469,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/units.cjs",
+        "size": 2242,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/units.d.ts",
+        "size": 244,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/units.js",
+        "size": 2185,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/values.cjs",
+        "size": 11044,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/values.d.ts",
+        "size": 1809,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/core/values.js",
+        "size": 10713,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/draggable/draggable.cjs",
+        "size": 46367,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/draggable/draggable.d.ts",
+        "size": 8071,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/draggable/draggable.js",
+        "size": 44760,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/draggable/index.cjs",
+        "size": 266,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/draggable/index.d.ts",
+        "size": 32,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/draggable/index.js",
+        "size": 171,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/cubic-bezier/index.cjs",
+        "size": 1857,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/cubic-bezier/index.d.ts",
+        "size": 161,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/cubic-bezier/index.js",
+        "size": 1812,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/eases/index.cjs",
+        "size": 244,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/eases/index.d.ts",
+        "size": 54,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/eases/index.js",
+        "size": 162,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/eases/parser.cjs",
+        "size": 7254,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/eases/parser.d.ts",
+        "size": 4115,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/eases/parser.js",
+        "size": 7056,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/index.cjs",
+        "size": 732,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/index.d.ts",
+        "size": 217,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/index.js",
+        "size": 425,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/irregular/index.cjs",
+        "size": 1629,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/irregular/index.d.ts",
+        "size": 527,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/irregular/index.js",
+        "size": 1590,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/linear/factory.cjs",
+        "size": 1612,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/linear/factory.d.ts",
+        "size": 137,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/linear/factory.js",
+        "size": 1549,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/linear/index.cjs",
+        "size": 832,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/linear/index.d.ts",
+        "size": 130,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/linear/index.js",
+        "size": 802,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/none.cjs",
+        "size": 268,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/none.d.ts",
+        "size": 193,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/none.js",
+        "size": 249,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/spring/index.cjs",
+        "size": 11241,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/spring/index.d.ts",
+        "size": 2295,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/spring/index.js",
+        "size": 10510,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/steps/index.cjs",
+        "size": 908,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/steps/index.d.ts",
+        "size": 450,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/easings/steps/index.js",
+        "size": 873,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/engine/engine.cjs",
+        "size": 6583,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/engine/engine.d.ts",
+        "size": 903,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/engine/engine.js",
+        "size": 6439,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/engine/index.cjs",
+        "size": 195,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/engine/index.d.ts",
+        "size": 29,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/engine/index.js",
+        "size": 145,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/events/index.cjs",
+        "size": 299,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/events/index.d.ts",
+        "size": 29,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/events/index.js",
+        "size": 181,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/events/scroll.cjs",
+        "size": 33580,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/events/scroll.d.ts",
+        "size": 6793,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/events/scroll.js",
+        "size": 32958,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/index.cjs",
+        "size": 4544,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/index.d.ts",
+        "size": 752,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/index.js",
+        "size": 2388,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/layout/index.cjs",
+        "size": 247,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/layout/index.d.ts",
+        "size": 29,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/layout/index.js",
+        "size": 163,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/layout/layout.cjs",
+        "size": 65038,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/layout/layout.d.ts",
+        "size": 7426,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/layout/layout.js",
+        "size": 64684,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/scope/index.cjs",
+        "size": 230,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/scope/index.d.ts",
+        "size": 28,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/scope/index.js",
+        "size": 155,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/scope/scope.cjs",
+        "size": 7614,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/scope/scope.d.ts",
+        "size": 3537,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/scope/scope.js",
+        "size": 7416,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/drawable.cjs",
+        "size": 4028,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/drawable.d.ts",
+        "size": 231,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/drawable.js",
+        "size": 3976,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/helpers.cjs",
+        "size": 677,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/helpers.d.ts",
+        "size": 127,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/helpers.js",
+        "size": 642,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/index.cjs",
+        "size": 391,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/index.d.ts",
+        "size": 94,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/index.js",
+        "size": 244,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/morphto.cjs",
+        "size": 2326,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/morphto.d.ts",
+        "size": 192,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/morphto.js",
+        "size": 2272,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/motionpath.cjs",
+        "size": 3042,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/motionpath.d.ts",
+        "size": 276,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/svg/motionpath.js",
+        "size": 2981,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/text/index.cjs",
+        "size": 356,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/text/index.d.ts",
+        "size": 59,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/text/index.js",
+        "size": 212,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/text/scramble.cjs",
+        "size": 12696,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/text/scramble.d.ts",
+        "size": 378,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/text/scramble.js",
+        "size": 12594,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/text/split.cjs",
+        "size": 20465,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/text/split.d.ts",
+        "size": 2146,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/text/split.js",
+        "size": 20207,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timeline/composition.cjs",
+        "size": 11801,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timeline/composition.d.ts",
+        "size": 991,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timeline/composition.js",
+        "size": 11448,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timeline/index.cjs",
+        "size": 257,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timeline/index.d.ts",
+        "size": 31,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timeline/index.js",
+        "size": 167,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timeline/position.cjs",
+        "size": 3014,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timeline/position.d.ts",
+        "size": 291,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timeline/position.js",
+        "size": 2920,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timeline/timeline.cjs",
+        "size": 28429,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timeline/timeline.d.ts",
+        "size": 5266,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timeline/timeline.js",
+        "size": 27877,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timer/index.cjs",
+        "size": 230,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timer/index.d.ts",
+        "size": 49,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timer/index.js",
+        "size": 155,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timer/timer.cjs",
+        "size": 20221,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timer/timer.d.ts",
+        "size": 4868,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/timer/timer.js",
+        "size": 19625,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/types/index.d.ts",
+        "size": 23390,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/chainable.cjs",
+        "size": 5955,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/chainable.d.ts",
+        "size": 4785,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/chainable.js",
+        "size": 5728,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/index.cjs",
+        "size": 1546,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/index.d.ts",
+        "size": 311,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/index.js",
+        "size": 724,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/number.cjs",
+        "size": 2938,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/number.d.ts",
+        "size": 683,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/number.js",
+        "size": 2707,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/random.cjs",
+        "size": 6854,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/random.d.ts",
+        "size": 9877,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/random.js",
+        "size": 6763,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/stagger.cjs",
+        "size": 11252,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/stagger.d.ts",
+        "size": 966,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/stagger.js",
+        "size": 10984,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/target.cjs",
+        "size": 4617,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/target.d.ts",
+        "size": 3628,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/target.js",
+        "size": 4571,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/time.cjs",
+        "size": 1875,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/time.d.ts",
+        "size": 373,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/utils/time.js",
+        "size": 1804,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/waapi/composition.cjs",
+        "size": 3255,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/waapi/composition.d.ts",
+        "size": 404,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/waapi/composition.js",
+        "size": 3190,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/waapi/index.cjs",
+        "size": 236,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/waapi/index.d.ts",
+        "size": 28,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/waapi/index.js",
+        "size": 158,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/waapi/waapi.cjs",
+        "size": 18567,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/waapi/waapi.d.ts",
+        "size": 3400,
+        "mode": 420
+      },
+      {
+        "path": "dist/modules/waapi/waapi.js",
+        "size": 18130,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 8998,
+        "mode": 420
+      }
+    ],
+    "entryCount": 221,
+    "bundled": []
+  }
+]
