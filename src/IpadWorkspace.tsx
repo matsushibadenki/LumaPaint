@@ -1,32 +1,31 @@
 import { invoke } from '@tauri-apps/api/core';
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Icon } from './components/Icon';
-import { initialLocale, messages, savePreference, type Locale } from './i18n';
+import { initialLocale, messages, readPreference, savePreference, type Locale } from './i18n';
 import { ipadMessages } from './ipad-i18n';
+import { appendSample, pointerSample, type Sample } from './ipad-pointer';
 import './ipad.css';
 
-type Sample = { x: number; y: number; pressure: number };
 type Area = { x: number; y: number; width: number; height: number; scale: number; dark: boolean };
 type Edit = { kind: 'layout'; area: Area }
-  | { kind: 'begin'; sample: Sample; size: number; color: number[]; eraser: boolean }
+  | { kind: 'begin'; sample: Sample; size: number; color: number[]; eraser: boolean; pressureOpacity: boolean }
   | { kind: 'extend'; samples: Sample[] }
-  | { kind: 'finish' | 'undo' | 'redo' };
+  | { kind: 'finish' | 'cancel' | 'undo' | 'redo' };
 type History = { canUndo: boolean; canRedo: boolean };
-type Gesture = { pointerId: number; samples: Sample[]; scheduled: boolean };
-
-function sample(event: globalThis.PointerEvent, bounds: DOMRect): Sample {
-  return {
-    x: event.clientX - bounds.left,
-    y: event.clientY - bounds.top,
-    pressure: event.pointerType === 'pen' ? event.pressure : 1,
-  };
-}
+type Gesture = {
+  pointerId: number; pen: boolean; tiltEnabled: boolean; last: Sample;
+  samples: Sample[]; scheduled: boolean;
+};
 
 export default function IpadWorkspace() {
   const [locale, setLocale] = useState(initialLocale);
   const [eraser, setEraser] = useState(false);
   const [size, setSize] = useState(16);
   const [color, setColor] = useState('#202020');
+  const [pencilOnly, setPencilOnly] = useState(() => readPreference('ipad-pencil-only') === 'true');
+  const [pressureOpacity, setPressureOpacity] = useState(() => readPreference('ipad-pressure-opacity') !== 'false');
+  const [tiltEnabled, setTiltEnabled] = useState(() => readPreference('ipad-tilt') !== 'false');
+  const [pencilSettingsOpen, setPencilSettingsOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
   const [history, setHistory] = useState<History>({ canUndo: false, canRedo: false });
@@ -90,12 +89,24 @@ export default function IpadWorkspace() {
   }, [locale]);
 
   function begin(event: PointerEvent<HTMLDivElement>) {
-    if (!ready || gesture.current !== null || event.button !== 0) return;
-    gesture.current = { pointerId: event.pointerId, samples: [], scheduled: false };
+    const pen = event.pointerType === 'pen';
+    if (!ready || event.button !== 0 || (pencilOnly && !pen)) return;
+    const active = gesture.current;
+    if (active) {
+      if (!pen || active.pen) return;
+      abort(active);
+    }
     event.currentTarget.setPointerCapture(event.pointerId);
     const bounds = event.currentTarget.getBoundingClientRect();
+    const first = pointerSample(event.nativeEvent, bounds, tiltEnabled);
+    gesture.current = {
+      pointerId: event.pointerId, pen, tiltEnabled, last: first, samples: [], scheduled: false,
+    };
     const rgb = [1, 3, 5].map(offset => parseInt(color.slice(offset, offset + 2), 16));
-    void send({ kind: 'begin', sample: sample(event.nativeEvent, bounds), size, color: rgb, eraser });
+    void send({
+      kind: 'begin', sample: first, size, color: rgb, eraser,
+      pressureOpacity: pen && pressureOpacity,
+    });
   }
 
   function move(event: PointerEvent<HTMLDivElement>) {
@@ -104,8 +115,8 @@ export default function IpadWorkspace() {
     const bounds = event.currentTarget.getBoundingClientRect();
     const events = event.nativeEvent.getCoalescedEvents?.();
     for (const input of events?.length ? events : [event.nativeEvent]) {
-      const index = Math.min(active.samples.length, 63);
-      active.samples[index] = sample(input, bounds);
+      active.last = pointerSample(input, bounds, active.tiltEnabled);
+      appendSample(active.samples, active.last);
     }
     if (active.scheduled) return;
     active.scheduled = true;
@@ -120,9 +131,30 @@ export default function IpadWorkspace() {
     const active = gesture.current;
     if (active?.pointerId !== event.pointerId) return;
     gesture.current = null;
+    const { left, top } = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - left;
+    const y = event.clientY - top;
+    // Pointer release reports zero pressure. Only use its final coordinate.
+    if (x !== active.last.x || y !== active.last.y) appendSample(active.samples, { ...active.last, x, y });
     const samples = active.samples.splice(0);
     if (samples.length) void send({ kind: 'extend', samples });
     void send({ kind: 'finish' });
+  }
+
+  function abort(active: Gesture) {
+    gesture.current = null;
+    active.samples.length = 0;
+    void send({ kind: 'cancel' });
+  }
+
+  function cancel(event: PointerEvent<HTMLDivElement>) {
+    const active = gesture.current;
+    if (active?.pointerId === event.pointerId) abort(active);
+  }
+
+  function updateOption(key: string, value: boolean, set: (value: boolean) => void) {
+    set(value);
+    savePreference(key, String(value));
   }
 
   return <main className="ipad-workspace">
@@ -134,6 +166,9 @@ export default function IpadWorkspace() {
           onClick={() => setEraser(true)}><Icon name="eraser" /></button>
         <input type="color" value={color} aria-label={labels.color}
           onChange={event => setColor(event.currentTarget.value)} />
+        <button type="button" title={labels.pencilSettings} aria-label={labels.pencilSettings}
+          aria-controls="ipad-pencil-options" aria-expanded={pencilSettingsOpen}
+          onClick={() => setPencilSettingsOpen(value => !value)}><Icon name="vectorPencil" /></button>
       </div>
       <label className="ipad-size">
         <span className="ipad-size-name">{labels.size}</span>
@@ -152,6 +187,15 @@ export default function IpadWorkspace() {
         </select>
       </div>
     </header>
+    {pencilSettingsOpen &&
+      <div id="ipad-pencil-options" className="ipad-pencil-controls" role="group" aria-label={labels.pencilSettings}>
+        <label><input type="checkbox" checked={pencilOnly} onChange={event =>
+          updateOption('ipad-pencil-only', event.currentTarget.checked, setPencilOnly)} />{labels.pencilOnly}</label>
+        <label><input type="checkbox" checked={pressureOpacity} onChange={event =>
+          updateOption('ipad-pressure-opacity', event.currentTarget.checked, setPressureOpacity)} />{labels.pressureOpacity}</label>
+        <label><input type="checkbox" checked={tiltEnabled} onChange={event =>
+          updateOption('ipad-tilt', event.currentTarget.checked, setTiltEnabled)} />{labels.tilt}</label>
+      </div>}
     {error && <div className="ipad-error" role="alert">
       <div>
         <strong>{labels.failed}</strong>
@@ -161,7 +205,7 @@ export default function IpadWorkspace() {
     </div>}
     <div ref={canvas} className="ipad-canvas" aria-label={labels.artwork}
       onPointerDown={begin} onPointerMove={move} onPointerUp={finish}
-      onPointerCancel={finish} onLostPointerCapture={finish}>
+      onPointerCancel={cancel} onLostPointerCapture={cancel}>
       {!ready && !error && <span role="status">{labels.loading}</span>}
     </div>
   </main>;

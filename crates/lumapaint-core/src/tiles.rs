@@ -1561,11 +1561,16 @@ pub struct RasterDab {
     pub x: f32,
     pub y: f32,
     pub radius: f32,
+    pub tilt: [f32; 2],
     pub hardness: f32,
     pub weight: f32,
 }
 
 impl RasterDab {
+    pub fn outer_radius(&self, fringe: f32) -> f32 {
+        (self.radius + fringe) * crate::pressure::tip_stretch(self.tilt)
+    }
+
     fn validate(self) -> Result<(), String> {
         self.material.validate()?;
         if !self.texture.is_finite()
@@ -1578,6 +1583,7 @@ impl RasterDab {
             || self.y.abs() >= 100_000.0
             || !self.radius.is_finite()
             || !(0.025..=512.0).contains(&self.radius)
+            || !crate::pressure::valid_tilt(self.tilt)
             || !self.hardness.is_finite()
             || !(0.0..=1.0).contains(&self.hardness)
             || !self.weight.is_finite()
@@ -1623,6 +1629,10 @@ fn radial_profile(
     filter_scale: f32,
 ) -> f32 {
     let aa = ((dx.abs() + dy.abs()) / distance.max(0.001)).max(0.01) * filter_scale;
+    tip_profile(distance, inner, radius, aa)
+}
+
+fn tip_profile(distance: f32, inner: f32, radius: f32, aa: f32) -> f32 {
     let edge = (inner + aa).max(radius + aa);
     let t = ((distance - inner) / (edge - inner)).clamp(0., 1.);
     1. - t * t * (3. - 2. * t)
@@ -1733,19 +1743,16 @@ fn dab_density_on_tiles(
         // still needs an output-pixel filter footprint. Otherwise a dab between
         // pixel centers can disappear entirely from thumbnails/onion references.
         let filter_scale = dab.texture_scale.max(1.0);
-        let fringe = 2.0 * filter_scale;
-        let left = ((dab.x - dab.radius - fringe).floor() as i32).max(0) as u32;
-        let top = ((dab.y - dab.radius - fringe).floor() as i32).max(0) as u32;
-        let right = ((dab.x + dab.radius + fringe).ceil() as i32)
-            .min(width as i32)
-            .max(0) as u32;
-        let bottom = ((dab.y + dab.radius + fringe).ceil() as i32)
-            .min(height as i32)
-            .max(0) as u32;
+        let outer = dab.outer_radius(2.0 * filter_scale);
+        let left = ((dab.x - outer).floor() as i32).max(0) as u32;
+        let top = ((dab.y - outer).floor() as i32).max(0) as u32;
+        let right = ((dab.x + outer).ceil() as i32).min(width as i32).max(0) as u32;
+        let bottom = ((dab.y + outer).ceil() as i32).min(height as i32).max(0) as u32;
         if left >= right || top >= bottom {
             continue;
         }
         let inner = dab.radius * dab.hardness;
+        let tip = crate::pressure::tip_metric(dab.tilt);
         // These values depend on the dab, not the covered pixel. Computing
         // them once matters most for the many overlapping dabs in a stroke.
         let (m, a, p) = dab.material.packed();
@@ -1795,7 +1802,11 @@ fn dab_density_on_tiles(
                 if x0 >= x1 || y0 >= y1 {
                     continue;
                 }
-                if per_dab_clip.is_none() && dab.texture == 0. && !dab.material.enabled {
+                if per_dab_clip.is_none()
+                    && dab.texture == 0.
+                    && !dab.material.enabled
+                    && tip.is_none()
+                {
                     add_plain_dab(coverage, [x0, y0, x1, y1], dab, inner, filter_scale);
                     continue;
                 }
@@ -1819,9 +1830,11 @@ fn dab_density_on_tiles(
                         }
                         let dx = x as f32 + 0.5 - dab.x;
                         let dy = y as f32 + 0.5 - dab.y;
-                        let distance = dx.hypot(dy);
-                        let profile =
-                            radial_profile(distance, dx, dy, dab.radius, inner, filter_scale);
+                        let radial = dx.hypot(dy);
+                        let distance = tip.map_or(radial, |metric| metric.distance(dx, dy));
+                        let aa =
+                            ((dx.abs() + dy.abs()) / radial.max(0.001)).max(0.01) * filter_scale;
+                        let profile = tip_profile(distance, inner, dab.radius, aa);
                         if profile <= 0.0 {
                             continue;
                         }
@@ -3888,6 +3901,7 @@ mod tests {
                             y,
                             radius,
                             hardness,
+                            tilt: [0.; 2],
                             texture_scale: scale,
                             texture: 0.,
                             weight: 0.07,
@@ -3953,6 +3967,7 @@ mod tests {
             hardness: 0.8,
             weight: 0.2,
             texture: 0.,
+            tilt: [0.; 2],
             texture_scale: 1.,
             material: Default::default(),
         };
@@ -4018,6 +4033,7 @@ mod tests {
                     material,
                     texture: if enabled { 0. } else { 1. },
                     texture_scale: 1.,
+                    tilt: [0.; 2],
                     x: 8. + i as f32 * 0.3,
                     y: 10.,
                     radius: 1. + i as f32 * 0.1,
@@ -4065,6 +4081,7 @@ mod tests {
                     material,
                     texture: 0.,
                     texture_scale: 1.,
+                    tilt: [0.; 2],
                     x: 4. + i as f32 * 0.08,
                     y: 15.,
                     radius: 0.7 + (i % 50) as f32 * 0.06,
@@ -4091,6 +4108,7 @@ mod tests {
             material: Default::default(),
             texture: 2.,
             texture_scale: 1.,
+            tilt: [0.; 2],
             x: 10.5,
             y: 10.5,
             radius: 10.,
@@ -4121,6 +4139,7 @@ mod tests {
             material: Default::default(),
             texture: 1.,
             texture_scale: 1.,
+            tilt: [0.; 2],
             x: 256.,
             y: 120.,
             radius: 60.,
@@ -4524,6 +4543,7 @@ mod tests {
             material: Default::default(),
             texture: 0.0,
             texture_scale: 1.0,
+            tilt: [0.; 2],
             x: TILE_SIZE as f32,
             y: TILE_SIZE as f32,
             radius: 80.0,
@@ -4826,6 +4846,7 @@ mod tests {
             material: Default::default(),
             texture: 0.0,
             texture_scale: 1.0,
+            tilt: [0.; 2],
             x: 10.5,
             y: 10.5,
             radius: 8.0,
@@ -5177,6 +5198,7 @@ mod tests {
             material: Default::default(),
             texture: 0.0,
             texture_scale: 1.0,
+            tilt: [0.; 2],
             x: 256.0,
             y: 30.5,
             radius: 8.0,
@@ -5233,6 +5255,7 @@ mod tests {
             material: Default::default(),
             texture: 0.0,
             texture_scale: 1.0,
+            tilt: [0.; 2],
             x: 16.0,
             y: 16.0,
             radius: 12.0,
@@ -5260,6 +5283,7 @@ mod tests {
             material: Default::default(),
             texture: 0.0,
             texture_scale: 1.0,
+            tilt: [0.; 2],
             x: 5.5,
             y: 5.5,
             radius: 3.0,
@@ -5441,6 +5465,7 @@ mod tests {
             material: Default::default(),
             texture: 0.0,
             texture_scale: 1.0,
+            tilt: [0.; 2],
             x: 256.0,
             y: 15.5,
             radius: 8.0,
@@ -5558,6 +5583,7 @@ mod tests {
             material: Default::default(),
             texture: 0.0,
             texture_scale: 1.0,
+            tilt: [0.; 2],
             x: 30.0,
             y: 30.0,
             radius: 6.0,
@@ -5577,6 +5603,7 @@ mod tests {
                     RasterDab {
                         material: Default::default(),
                         texture: 0.0,
+                        tilt: [0.; 2],
                         texture_scale: 1.0,
                         radius: f32::NAN,
                         ..dab
@@ -5594,6 +5621,7 @@ mod tests {
             material: Default::default(),
             texture: 0.0,
             texture_scale: 1.0,
+            tilt: [0.; 2],
             x: 20.5,
             y: 20.5,
             radius: 8.0,

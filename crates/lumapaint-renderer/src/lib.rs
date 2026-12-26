@@ -275,7 +275,7 @@ struct Uniforms {
 #[repr(C)]
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
 struct Segment {
-    ends: [f32; 4],
+    center_tilt: [f32; 4],
     color: [f32; 4],
     radius: f32,
     hardness: f32,
@@ -556,6 +556,7 @@ pub fn sampled_raster_dabs(stroke: &Stroke) -> Result<Vec<RasterDab>, String> {
                 || point.y.abs() >= 100_000.0
         })
         || (!stroke.pressures.is_empty() && stroke.pressures.len() != stroke.points.len())
+        || !stroke.valid_tilts()
         || stroke
             .pressures
             .iter()
@@ -584,9 +585,10 @@ pub fn sampled_raster_dabs(stroke: &Stroke) -> Result<Vec<RasterDab>, String> {
             material: brush.material,
             texture: segment.texture,
             texture_scale: 1.0,
-            x: segment.ends[0],
-            y: segment.ends[1],
+            x: segment.center_tilt[0],
+            y: segment.center_tilt[1],
             radius: segment.radius,
+            tilt: [segment.center_tilt[2], segment.center_tilt[3]],
             hardness: segment.hardness,
             weight: segment.weight,
         })
@@ -718,11 +720,11 @@ pub fn stroke_candidate_tile_coords_at_scale(
         }
         let x = dab.x * factor;
         let y = dab.y * factor;
-        let radius = dab.radius * factor;
-        let left = (x - radius - 2.0).floor().max(0.0) as u32;
-        let top = (y - radius - 2.0).floor().max(0.0) as u32;
-        let right = (x + radius + 2.0).ceil().max(0.0).min(width as f32) as u32;
-        let bottom = (y + radius + 2.0).ceil().max(0.0).min(height as f32) as u32;
+        let outer = dab.outer_radius(2.0) * factor;
+        let left = (x - outer).floor().max(0.0) as u32;
+        let top = (y - outer).floor().max(0.0) as u32;
+        let right = (x + outer).ceil().max(0.0).min(width as f32) as u32;
+        let bottom = (y + outer).ceil().max(0.0).min(height as f32) as u32;
         if left >= right || top >= bottom {
             continue;
         }
@@ -1205,7 +1207,9 @@ fn validate_tile_uploads(width: u32, height: u32, uploads: &[TileUpload]) -> Res
     Ok(())
 }
 
-fn stroke_dab_spacing(brush: lumapaint_core::document::Brush, points: &[(Point, f32)]) -> f32 {
+type BrushPoint = (Point, f32, [f32; 2]);
+
+fn stroke_dab_spacing(brush: lumapaint_core::document::Brush, points: &[BrushPoint]) -> f32 {
     let t = brush.material.grain_transform;
     let inverse_scale = (t[0] * t[3] - t[1] * t[2]).abs().sqrt();
     let spacing = ((brush.size * 0.5 * inverse_scale * 0.08)
@@ -1217,7 +1221,7 @@ fn stroke_dab_spacing(brush: lumapaint_core::document::Brush, points: &[(Point, 
     if inverse_scale >= 8. {
         let minimum_pressure = points
             .iter()
-            .map(|(_, pressure)| brush.pressure.size.evaluate(*pressure))
+            .map(|(_, pressure, _)| brush.pressure.size.evaluate(*pressure))
             .fold(1., f32::min);
         let taper = if brush.simulation == lumapaint_core::document::BrushSimulation::Ink {
             0.12
@@ -1231,7 +1235,7 @@ fn stroke_dab_spacing(brush: lumapaint_core::document::Brush, points: &[(Point, 
 }
 
 fn dabs_along_path(
-    points: &[(Point, f32)],
+    points: &[BrushPoint],
     brush: lumapaint_core::document::Brush,
     opacity: f32,
 ) -> Vec<Segment> {
@@ -1239,7 +1243,7 @@ fn dabs_along_path(
 }
 
 fn dabs_along_path_at_spacing(
-    points: &[(Point, f32)],
+    points: &[BrushPoint],
     brush: lumapaint_core::document::Brush,
     opacity: f32,
     spacing: f32,
@@ -1259,7 +1263,7 @@ fn dabs_along_path_at_spacing(
     };
     let color = linear_color(brush.color);
     let mut result = Vec::new();
-    let mut emit = |p: Point, pressure: f32, length: f32, distance: f32| {
+    let mut emit = |p: Point, pressure: f32, tilt: [f32; 2], length: f32, distance: f32| {
         let size = brush.pressure.size.evaluate(pressure);
         // Keep a zero-output dab in the sampler (weight zero) so arc-length
         // accounting and end-cell correction never attach to an earlier dab.
@@ -1305,7 +1309,7 @@ fn dabs_along_path_at_spacing(
                 0.,
                 0.,
             ],
-            ends: [p.x, p.y, p.x, p.y],
+            center_tilt: [p.x, p.y, tilt[0], tilt[1]],
             color,
             radius,
             hardness: brush.hardness,
@@ -1317,8 +1321,8 @@ fn dabs_along_path_at_spacing(
     let mut traversed = 0.0;
     let mut next = spacing * 0.5;
     for pair in points.windows(2) {
-        let (a, pressure_a) = pair[0];
-        let (b, pressure_b) = pair[1];
+        let (a, pressure_a, tilt_a) = pair[0];
+        let (b, pressure_b, tilt_b) = pair[1];
         let length = (b.x - a.x).hypot(b.y - a.y);
         if length <= f32::EPSILON {
             continue;
@@ -1331,6 +1335,7 @@ fn dabs_along_path_at_spacing(
                     y: a.y + (b.y - a.y) * t,
                 },
                 pressure_a + (pressure_b - pressure_a) * t,
+                lumapaint_core::pressure::interpolate_tilt(tilt_a, tilt_b, t),
                 spacing,
                 next,
             );
@@ -1338,16 +1343,16 @@ fn dabs_along_path_at_spacing(
         }
         traversed += length;
     }
-    if let Some((last, pressure)) = points.last() {
+    if let Some((last, pressure, tilt)) = points.last() {
         if traversed < spacing * 0.5 {
             // A click still produces a round mark.
-            emit(*last, *pressure, base_radius, traversed);
+            emit(*last, *pressure, *tilt, base_radius, traversed);
         } else {
             // Correct the last quadrature cell instead of adding a full end dab.
             let covered = next - spacing * 0.5;
             let remainder = traversed - covered;
             if remainder > 0.0 {
-                emit(*last, *pressure, remainder, traversed);
+                emit(*last, *pressure, *tilt, remainder, traversed);
             } else if let Some(last_dab) = result.last_mut() {
                 // Preserve the envelope multiplier when correcting the final cell.
                 // Retain legacy end-cell coverage while respecting zero-output
@@ -1383,9 +1388,9 @@ fn dabs_along_path_at_spacing(
     result
 }
 
-fn smoothed_brush_points(stroke: &Stroke) -> Vec<(Point, f32)> {
+fn smoothed_brush_points(stroke: &Stroke) -> Vec<BrushPoint> {
     if stroke.brush.smoothing == 0. || stroke.points.len() < 2 {
-        return smooth_points(&stroke.points, &stroke.pressures);
+        return smooth_points(&stroke.points, &stroke.pressures, &stroke.tilts);
     }
     let mut points = Vec::with_capacity(stroke.points.len());
     let mut last = stroke.points[0];
@@ -1399,20 +1404,21 @@ fn smoothed_brush_points(stroke: &Stroke) -> Vec<(Point, f32)> {
         };
         points.push(last);
     }
-    smooth_points(&points, &stroke.pressures)
+    smooth_points(&points, &stroke.pressures, &stroke.tilts)
 }
 
-fn smooth_points(points: &[Point], pressures: &[f32]) -> Vec<(Point, f32)> {
+fn smooth_points(points: &[Point], pressures: &[f32], tilts: &[[f32; 2]]) -> Vec<BrushPoint> {
     let pressure_at = |index: usize| pressures.get(index).copied().unwrap_or(1.0);
+    let tilt_at = |index: usize| tilts.get(index).copied().unwrap_or_default();
     if points.len() <= 2 {
         return points
             .iter()
             .enumerate()
-            .map(|(index, point)| (*point, pressure_at(index)))
+            .map(|(index, point)| (*point, pressure_at(index), tilt_at(index)))
             .collect();
     }
 
-    let mut result = vec![(points[0], pressure_at(0))];
+    let mut result = vec![(points[0], pressure_at(0), tilt_at(0))];
     for index in 0..points.len() - 1 {
         let p0 = points[index.saturating_sub(1)];
         let p1 = points[index];
@@ -1438,6 +1444,7 @@ fn smooth_points(points: &[Point], pressures: &[f32]) -> Vec<(Point, f32)> {
                             + (-p0.y + 3.0 * p1.y - 3.0 * p2.y + p3.y) * t3),
                 },
                 pressure_at(index) + (pressure_at(index + 1) - pressure_at(index)) * t,
+                lumapaint_core::pressure::interpolate_tilt(tilt_at(index), tilt_at(index + 1), t),
             ));
         }
     }
@@ -5945,6 +5952,7 @@ mod tests {
     fn envelope_sampling_is_distance_based_and_shared_with_gpu() {
         use lumapaint_core::document::{Brush, BrushEnvelope};
         let mut stroke = Stroke {
+            tilts: Vec::new(),
             brush: Brush {
                 envelope: BrushEnvelope {
                     enabled: true,
@@ -5971,7 +5979,7 @@ mod tests {
         }
         assert!(gpu
             .iter()
-            .filter(|d| d.ends[0] >= 100.0)
+            .filter(|d| d.center_tilt[0] >= 100.0)
             .all(|d| d.weight == 0.0));
         assert!(gpu.iter().any(|d| d.weight > 0.0 && d.texture > 0.0));
         let dense: Vec<_> = (0..=20)
@@ -5982,6 +5990,7 @@ mod tests {
                         y: 20.0,
                     },
                     1.0,
+                    [0.; 2],
                 )
             })
             .collect();
@@ -6001,6 +6010,7 @@ mod tests {
     fn simulation_taper_texture_and_eraser_share_the_tile_sampler() {
         use lumapaint_core::document::{Brush, BrushSimulation};
         let mut stroke = Stroke {
+            tilts: Vec::new(),
             eraser: false,
             clear: false,
             selection: None,
@@ -6047,6 +6057,7 @@ mod tests {
     fn ink_dabs_rotate_with_their_path() {
         use lumapaint_core::document::{Brush, BrushSimulation};
         let mut stroke = Stroke {
+            tilts: Vec::new(),
             eraser: false,
             clear: false,
             selection: None,
@@ -6170,6 +6181,7 @@ mod tests {
                 Point { x: 120.0, y: 80.0 },
             ],
             pressures: vec![0.2, 0.8, 0.4],
+            tilts: Vec::new(),
             selection: None,
         };
         let gpu = segments(&stroke, 1.0);
@@ -6177,7 +6189,10 @@ mod tests {
         assert_eq!(gpu.len(), tiled.len());
         assert!(tiled.len() > stroke.points.len());
         for (segment, dab) in gpu.iter().zip(&tiled) {
-            assert_eq!([dab.x, dab.y], [segment.ends[0], segment.ends[1]]);
+            assert_eq!(
+                [dab.x, dab.y],
+                [segment.center_tilt[0], segment.center_tilt[1]]
+            );
             assert_eq!(dab.radius, segment.radius);
             assert_eq!(dab.hardness, segment.hardness);
             assert_eq!(dab.weight, segment.weight);
@@ -6737,7 +6752,7 @@ mod tests {
             Point { x: 10.0, y: 0.0 },
             Point { x: 20.0, y: 10.0 },
         ];
-        let smoothed = smooth_points(&points, &[0.25, 0.5, 1.0]);
+        let smoothed = smooth_points(&points, &[0.25, 0.5, 1.0], &[]);
         assert!(smoothed.len() > points.len());
         assert_eq!((smoothed[0].0.x, smoothed[0].0.y), (0.0, 10.0));
         assert_eq!(smoothed[0].1, 0.25);
@@ -6755,6 +6770,7 @@ mod tests {
             tiles::{TileCoord, TiledRasterDocument},
         };
         let mut stroke = Stroke {
+            tilts: Vec::new(),
             brush: lumapaint_core::document::Brush {
                 size: 32.,
                 ..Default::default()
@@ -6825,6 +6841,7 @@ mod tests {
             },
             points: vec![Point { x: 10.0, y: 10.0 }, Point { x: 110.0, y: 10.0 }],
             pressures: vec![0.25, 1.0],
+            tilts: Vec::new(),
             selection: None,
         };
         let dabs = segments(&stroke, 1.0);
@@ -6976,6 +6993,7 @@ mod clipboard_pixel_tests {
             brush: Brush::default(),
             points: vec![Point { x: 0., y: 0. }],
             pressures: vec![1.],
+            tilts: Vec::new(),
             selection: Some(selection),
         };
         paint_stroke_into_tiles(&mut document, "paint", &stroke).unwrap();

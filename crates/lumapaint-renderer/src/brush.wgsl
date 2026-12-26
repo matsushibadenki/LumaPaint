@@ -3,7 +3,7 @@ struct Uniforms { viewport: vec4<f32>, appearance: vec4<f32>, document: vec4<f32
 struct VertexOut {
     @builtin(position) position: vec4<f32>,
     @location(0) point: vec2<f32>,
-    @location(1) @interpolate(flat) ends: vec4<f32>,
+    @location(1) @interpolate(flat) center_tilt: vec4<f32>,
     @location(2) @interpolate(flat) color: vec4<f32>,
     @location(3) @interpolate(flat) radius: f32,
     @location(4) @interpolate(flat) hardness: f32,
@@ -17,27 +17,38 @@ struct VertexOut {
     @location(12) @interpolate(flat) grain_transform: vec4<f32>,
     @location(13) @interpolate(flat) grain_offset: vec4<f32>,
 }
-@vertex fn vs_main(@builtin(vertex_index) vertex: u32, @location(0) ends: vec4<f32>, @location(1) color: vec4<f32>, @location(2) radius: f32, @location(3) hardness: f32, @location(4) weight: f32, @location(5) texture: f32, @location(6) material:vec4<f32>, @location(7) medium_aux:vec4<f32>, @location(8) paper:vec4<f32>, @location(9) paper_transform:vec4<f32>, @location(10) paper_offset:vec4<f32>, @location(11) grain_transform:vec4<f32>, @location(12) grain_offset:vec4<f32>) -> VertexOut {
+fn tip_stretch(tilt: vec2<f32>) -> f32 { return 1.0 + 0.75 * min(length(tilt), 1.0); }
+
+@vertex fn vs_main(@builtin(vertex_index) vertex: u32, @location(0) center_tilt: vec4<f32>, @location(1) color: vec4<f32>, @location(2) radius: f32, @location(3) hardness: f32, @location(4) weight: f32, @location(5) texture: f32, @location(6) material:vec4<f32>, @location(7) medium_aux:vec4<f32>, @location(8) paper:vec4<f32>, @location(9) paper_transform:vec4<f32>, @location(10) paper_offset:vec4<f32>, @location(11) grain_transform:vec4<f32>, @location(12) grain_offset:vec4<f32>) -> VertexOut {
     let corners = array<vec2<f32>, 6>(vec2(0.0,0.0),vec2(1.0,0.0),vec2(0.0,1.0),vec2(0.0,1.0),vec2(1.0,0.0),vec2(1.0,1.0));
     let size = u.viewport.xy / u.viewport.z;
     let scale = max(0.01, min((size.x-48.0)/u.document.x, (size.y-48.0)/u.document.y)) * u.viewport.w;
-    let extra = radius + 2.0;
-    let point = mix(min(ends.xy,ends.zw)-vec2(extra), max(ends.xy,ends.zw)+vec2(extra), corners[vertex]);
+    let extra = (radius + 2.0) * tip_stretch(center_tilt.zw);
+    let point = mix(center_tilt.xy-vec2(extra), center_tilt.xy+vec2(extra), corners[vertex]);
     let screen = (point-u.document.xy*0.5)*scale + size*0.5 + u.appearance.yz;
     var out: VertexOut;
     out.position = vec4(screen.x/size.x*2.0-1.0, 1.0-screen.y/size.y*2.0, 0.0, 1.0);
-    out.point=point; out.ends=ends; out.color=color; out.radius=radius; out.hardness=hardness; out.weight=weight;
+    out.point=point; out.center_tilt=center_tilt; out.color=color; out.radius=radius; out.hardness=hardness; out.weight=weight;
     out.texture=texture;out.material=material;out.medium_aux=medium_aux;out.paper=paper;out.paper_transform=paper_transform;out.paper_offset=paper_offset;out.grain_transform=grain_transform;out.grain_offset=grain_offset;
     return out;
 }
 @fragment fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
-    let delta=in.ends.zw-in.ends.xy;
-    let t=clamp(dot(in.point-in.ends.xy,delta)/max(dot(delta,delta),0.0001),0.0,1.0);
-    let radial=in.point-(in.ends.xy+t*delta);
-    let distance=length(radial);
+    let radial = in.point - in.center_tilt.xy;
+    let radial_distance = length(radial);
+    let tilt = in.center_tilt.zw;
+    let magnitude = length(tilt);
+    var distance = radial_distance;
+    if magnitude > 0.0 {
+        // Same elliptical profile as lumapaint_core::pressure::tip_distance.
+        let stretch = tip_stretch(tilt);
+        let distance_sq = dot(radial, radial);
+        let double_angle = vec2(radial.x * radial.x - radial.y * radial.y, 2.0 * radial.x * radial.y);
+        let major_sq = 0.5 * (distance_sq + dot(double_angle, tilt) / magnitude);
+        distance = sqrt(max(0.0, distance_sq - major_sq * (1.0 - 1.0 / (stretch * stretch))));
+    }
     // Match the raster brush profile in document pixels. Screen derivatives
     // inflate the brush when zoomed out and shrink it on Retina/zoomed-in views.
-    let aa=max((abs(radial.x)+abs(radial.y))/max(distance,0.001),0.01);
+    let aa=max((abs(radial.x)+abs(radial.y))/max(radial_distance,0.001),0.01);
     let inner=in.radius*clamp(in.hardness,0.0,1.0);
     let profile=1.0-smoothstep(inner,max(inner+aa,in.radius+aa),distance);
     let density=mix(4.0,16.0,in.hardness);

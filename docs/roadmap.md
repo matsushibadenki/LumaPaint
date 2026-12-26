@@ -3,8 +3,9 @@
 ## iPad対応
 
 - 🟢 [Done] TauriのiOSエントリーポイントとiPad用の描画画面を追加。Rustとwgpu/Metalで描画し、ブラシ・消しゴム・サイズ・色・Undo／Redoとローカル自動保存に対応。表示は英語・日本語・简体中文。[ビルド手順](ipad.md)
+- 🟢 [Done] Apple Pencilの筆圧を線幅と濃さに反映し、傾きと向きに合わせて筆先の形が変化。Pencil専用モードと入力設定の保存に対応。[操作方法](ipad.md#apple-pencil)
 - 🟠 [Next] ファイルアプリからの開く・書き出す操作と複数文書を追加。続いてレイヤー編集をiPadから利用できるようにする。
-- ⭕️ [Pending] Apple Pencil実機で筆圧・パームリジェクション・入力遅延を検証する。
+- ⭕️ [Pending] Apple Pencil実機で筆圧・傾き・パームリジェクション・入力遅延を検証する。
 
 ## 外部依存のstable更新（2026-11-30）
 

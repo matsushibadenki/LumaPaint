@@ -65,6 +65,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 hardness: 1.,
                 weight: 1. / 64.,
                 texture: 0.,
+                tilt: [0.; 2],
                 texture_scale: 1.,
                 material: Default::default(),
             })

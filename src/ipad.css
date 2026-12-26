@@ -22,7 +22,7 @@
   min-width: 44px;
   min-height: 44px;
 }
-.ipad-tools button[aria-pressed='true'] {
+.ipad-tools button:is([aria-pressed='true'], [aria-expanded='true']) {
   background: var(--color-selected);
   border-color: var(--color-focus);
 }
@@ -32,6 +32,18 @@
 .ipad-size-name, .ipad-size output { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ipad-error { justify-content: space-between; padding-block: 4px; }
 .ipad-error-detail { font-size: .85rem; overflow-wrap: anywhere; }
+.ipad-pencil-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  padding: 0 8px;
+}
+.ipad-pencil-controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
 .ipad-canvas {
   flex: 1;
   min-height: 0;

@@ -1411,6 +1411,7 @@ fn figure_eight(brush: Brush, count: usize) -> Stroke {
         brush,
         points,
         pressures: vec![],
+        tilts: Vec::new(),
         selection: None,
     }
 }
@@ -1444,6 +1445,42 @@ fn brush_pixel_difference(v1: &[u8], tiled: &[u8]) -> (f64, u8, u64, u64) {
 
 #[test]
 #[ignore = "Requires an available GPU; run explicitly on the desktop host"]
+fn gpu_pencil_tilt_rotates_the_tip_and_matches_tiled_raster() {
+    let gpu = Gpu::new();
+    let mut stroke = Stroke {
+        eraser: false,
+        clear: false,
+        brush: Brush {
+            size: 40.0,
+            ..Default::default()
+        },
+        points: vec![Point { x: 250.5, y: 250.5 }],
+        pressures: vec![0.8],
+        tilts: vec![[1., 0.]],
+        selection: None,
+    };
+    let horizontal = gpu.render(std::slice::from_ref(&stroke));
+    let tiled = gpu.render_tiled_strokes(std::slice::from_ref(&stroke));
+    let (mean, max, _, _) = brush_pixel_difference(&horizontal, &tiled);
+    assert!(mean <= 2. && max <= 16, "tile difference: {mean} / {max}");
+    let sample = |pixels: &[u8], x: usize, y: usize| pixels[((y + 64) * W as usize + x + 32) * 4];
+    assert!(sample(&horizontal, 274, 250) < 200);
+    assert!(sample(&horizontal, 250, 274) > 240);
+    assert!(
+        stroke_candidate_tile_coords_at_scale(&stroke, (960, 640), 2)
+            .unwrap()
+            .iter()
+            .any(|tile| tile.x == 2)
+    );
+
+    stroke.tilts[0] = [-1., 0.];
+    let vertical = gpu.render(&[stroke]);
+    assert!(sample(&vertical, 250, 274) < 200);
+    assert!(sample(&vertical, 274, 250) > 240);
+}
+
+#[test]
+#[ignore = "Requires an available GPU; run explicitly on the desktop host"]
 fn gpu_v1_and_tile_brush_pixel_difference_diagnostic() {
     let gpu = Gpu::new();
     let line = Stroke {
@@ -1460,6 +1497,7 @@ fn gpu_v1_and_tile_brush_pixel_difference_diagnostic() {
         },
         points: vec![Point { x: 90.0, y: 120.0 }, Point { x: 500.0, y: 120.0 }],
         pressures: vec![],
+        tilts: Vec::new(),
         selection: None,
     };
     let arc = Stroke {
@@ -1480,6 +1518,7 @@ fn gpu_v1_and_tile_brush_pixel_difference_diagnostic() {
             Point { x: 400.0, y: 340.0 },
         ],
         pressures: vec![],
+        tilts: Vec::new(),
         selection: None,
     };
     let crossing = Stroke {
@@ -1496,6 +1535,7 @@ fn gpu_v1_and_tile_brush_pixel_difference_diagnostic() {
         },
         points: vec![Point { x: 140.0, y: 470.0 }, Point { x: 450.0, y: 560.0 }],
         pressures: vec![],
+        tilts: Vec::new(),
         selection: None,
     };
     let crossing_back = Stroke {
@@ -1540,6 +1580,7 @@ fn gpu_v1_and_tile_brush_zoom_retina_diagnostic() {
         },
         points: vec![Point { x: 380.0, y: 320.0 }, Point { x: 580.0, y: 320.0 }],
         pressures: vec![],
+        tilts: Vec::new(),
         selection: None,
     };
     let soft = Stroke {
@@ -1560,6 +1601,7 @@ fn gpu_v1_and_tile_brush_zoom_retina_diagnostic() {
             Point { x: 580.0, y: 360.0 },
         ],
         pressures: vec![],
+        tilts: Vec::new(),
         selection: None,
     };
     for (viewport, scale, zoom) in [
@@ -2086,6 +2128,7 @@ fn gpu_composite_selection_clips_holes_and_moves_as_one_region() {
                 },
                 points: vec![Point { x: 80.0, y: 300.0 }, Point { x: 880.0, y: 300.0 }],
                 pressures: vec![],
+                tilts: Vec::new(),
                 selection: None,
             };
             let baseline = gpu.render(std::slice::from_ref(&stroke));
@@ -2131,6 +2174,7 @@ fn gpu_selection_outline_has_no_union_seam_or_fully_subtracted_border() {
         },
         points: vec![Point { x: 10.0, y: 10.0 }],
         pressures: vec![],
+        tilts: Vec::new(),
         selection: None,
     };
     let mut selection = Selection::new(SelectionShape::Rectangle, [100.5, 100.5, 100.0, 200.0]);
@@ -2296,6 +2340,7 @@ fn gpu_brush_sampling_density_does_not_change_width() {
             brush,
             points: vec![Point { x: 80.0, y: 320.0 }, Point { x: 880.0, y: 320.0 }],
             pressures: vec![],
+            tilts: Vec::new(),
             selection: None,
         };
         let dense = Stroke {
@@ -2309,6 +2354,7 @@ fn gpu_brush_sampling_density_does_not_change_width() {
                 })
                 .collect(),
             pressures: vec![],
+            tilts: Vec::new(),
             selection: None,
         };
         let a = gpu.render(&[sparse]);
@@ -2363,6 +2409,7 @@ fn gpu_brush_crossings_follow_normal_alpha_including_repeated_passes() {
             })
             .collect(),
         pressures: vec![],
+        tilts: Vec::new(),
         selection: None,
     };
     let a = line(false);
@@ -3099,6 +3146,7 @@ fn gpu_pixel_tile_upload_preserves_untouched_pixels_opacity_and_edge_clears() {
 fn gpu_reduced_thin_diagonal_has_continuous_coverage() {
     let gpu = Gpu::new_with_viewport(1., 0.4);
     let stroke = Stroke {
+        tilts: Vec::new(),
         brush: Brush {
             size: 1.,
             hardness: 1.,
@@ -3147,6 +3195,7 @@ fn gpu_background_and_pixel_layer_brush_width_match_across_zoom() {
                         },
                         points: vec![Point { x: 200., y: 320. }, Point { x: 760., y: 320. }],
                         pressures: vec![pressure; 2],
+                        tilts: Vec::new(),
                         selection: None,
                     };
                     let direct = gpu.render(std::slice::from_ref(&stroke));
@@ -3720,6 +3769,7 @@ fn gpu_path_selection_matches_cpu_for_concave_polygon_brush_and_subtraction() {
         },
         points: vec![Point { x: 80., y: 300. }, Point { x: 880., y: 300. }],
         pressures: vec![],
+        tilts: Vec::new(),
         selection: None,
     };
     let baseline = gpu.render(std::slice::from_ref(&stroke));
@@ -4413,6 +4463,7 @@ fn gpu_selection_raster_soft_alpha_matches_native_brush() {
         },
         points: vec![Point { x: 100., y: 300. }, Point { x: 880., y: 300. }],
         pressures: vec![],
+        tilts: Vec::new(),
         selection: Some(selection),
     };
     let pixels = gpu.render(std::slice::from_ref(&stroke));
@@ -4445,6 +4496,7 @@ fn gpu_selection_quick_mask_overlays_protected_area() {
         brush: Brush::default(),
         points: vec![Point { x: 10., y: 10. }],
         pressures: vec![],
+        tilts: Vec::new(),
         selection: None,
     };
     let pixels = gpu.render_with_outline_mode(&[stroke], Some(&selection), true);
@@ -4483,6 +4535,7 @@ fn gpu_selection_gray_brush_matches_cpu() {
         },
         points: vec![Point { x: 100., y: 300. }, Point { x: 880., y: 300. }],
         pressures: vec![],
+        tilts: Vec::new(),
         selection: doc.selection().cloned(),
     };
     let pixels = gpu.render(std::slice::from_ref(&stroke));
@@ -4533,6 +4586,7 @@ fn gpu_grain_rotation_preserves_pixels() {
             brush,
             points: vec![Point { x: 100., y: 250. }, Point { x: 850., y: 250. }],
             pressures: vec![],
+            tilts: Vec::new(),
             selection: None,
         };
         let mut rotated = original.clone();
@@ -4591,6 +4645,7 @@ fn gpu_transformed_grain_matches_tiled_cpu() {
             },
             points: vec![Point { x: 100., y: 250. }, Point { x: 220., y: 250. }],
             pressures: vec![],
+            tilts: Vec::new(),
             selection: None,
         };
         let pixels = gpu.render(std::slice::from_ref(&stroke));
@@ -4645,6 +4700,7 @@ fn gpu_extreme_grain_with_varying_pressure_matches_cpu() {
                 Point { x: 220., y: 250. },
             ],
             pressures: vec![0.05, 0.3, 1., 0.15],
+            tilts: Vec::new(),
             selection: None,
         };
         let actual = gpu.render(std::slice::from_ref(&stroke));
@@ -4702,8 +4758,8 @@ fn extreme_reduction_dab_spacing_quality_and_time() {
                 ..Default::default()
             };
             let points = [
-                (Point { x: 10., y: 32. }, 1.),
-                (Point { x: 45., y: 32. }, 1.),
+                (Point { x: 10., y: 32. }, 1., [0.; 2]),
+                (Point { x: 45., y: 32. }, 1., [0.; 2]),
             ];
             let render = |spacing: f32| {
                 let start = Instant::now();
@@ -4715,8 +4771,9 @@ fn extreme_reduction_dab_spacing_quality_and_time() {
                         material: brush.material,
                         texture: segment.texture,
                         texture_scale: 1.,
-                        x: segment.ends[0],
-                        y: segment.ends[1],
+                        tilt: [0.; 2],
+                        x: segment.center_tilt[0],
+                        y: segment.center_tilt[1],
                         radius: segment.radius,
                         hardness: segment.hardness,
                         weight: segment.weight,
@@ -4809,6 +4866,7 @@ fn gpu_natural_media_deposition_matches_cpu_for_all_six_materials() {
             },
         ],
         pressures: vec![],
+        tilts: Vec::new(),
         selection: None,
     })
     .collect();
@@ -4909,6 +4967,7 @@ fn gpu_extreme_materials_and_papers_match_cpu() {
                     },
                 ],
                 pressures: vec![],
+                tilts: Vec::new(),
                 selection: None,
             });
         }
@@ -4964,8 +5023,8 @@ fn extreme_media_and_paper_spacing_quality_and_time() {
         Medium::Oil,
     ];
     let points = [
-        (Point { x: 10., y: 32. }, 1.),
-        (Point { x: 45., y: 32. }, 1.),
+        (Point { x: 10., y: 32. }, 1., [0.; 2]),
+        (Point { x: 45., y: 32. }, 1., [0.; 2]),
     ];
     let mut old_total = Duration::ZERO;
     let mut new_total = Duration::ZERO;
@@ -4997,8 +5056,9 @@ fn extreme_media_and_paper_spacing_quality_and_time() {
                         material: brush.material,
                         texture: s.texture,
                         texture_scale: 1.,
-                        x: s.ends[0],
-                        y: s.ends[1],
+                        tilt: [0.; 2],
+                        x: s.center_tilt[0],
+                        y: s.center_tilt[1],
                         radius: s.radius,
                         hardness: s.hardness,
                         weight: s.weight,
@@ -5083,6 +5143,7 @@ fn gpu_selection_transformed_mask_matches_cpu_at_fractional_edges() {
             },
             points: vec![Point { x: 100., y: 300. }, Point { x: 880., y: 300. }],
             pressures: vec![],
+            tilts: Vec::new(),
             selection: Some(selection),
         };
         let gpu_pixels = gpu.render(std::slice::from_ref(&stroke));
@@ -5147,6 +5208,7 @@ fn gpu_selection_cropped_refinement_and_inverse_match_cpu() {
             },
             points: vec![Point { x: 100., y: 300. }, Point { x: 880., y: 300. }],
             pressures: vec![],
+            tilts: Vec::new(),
             selection: Some(result),
         };
         let gpu_pixels = gpu.render(std::slice::from_ref(&stroke));
@@ -5212,6 +5274,7 @@ fn gpu_selection_saved_combination_matches_cpu_for_gray_and_geometry() {
                 },
                 points: vec![Point { x: 100., y: 300. }, Point { x: 880., y: 300. }],
                 pressures: vec![],
+                tilts: Vec::new(),
                 selection: Some(selection),
             };
             let actual = gpu.render(std::slice::from_ref(&stroke));
@@ -5268,6 +5331,7 @@ fn gpu_selection_large_compressed_mask_keeps_exact_indices_and_interpolation() {
             },
             points: vec![Point { x: 390., y: 261. }, Point { x: 415., y: 261. }],
             pressures: vec![],
+            tilts: Vec::new(),
             selection: Some(selection),
         };
         let actual = gpu.render(std::slice::from_ref(&stroke));
@@ -5297,6 +5361,7 @@ fn gpu_custom_pressure_response_matches_cpu() {
     use lumapaint_core::pressure::{Response, Settings};
     let gpu = Gpu::new();
     let stroke = Stroke {
+        tilts: Vec::new(),
         brush: Brush {
             size: 40.,
             hardness: 0.6,

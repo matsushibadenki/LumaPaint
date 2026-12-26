@@ -220,6 +220,7 @@ impl MaskGesture {
                 brush,
                 points: self.points.clone(),
                 pressures: Vec::new(),
+                tilts: Vec::new(),
                 selection: self.clip.clone(),
                 eraser: self.tool == CanvasTool::Eraser,
                 clear: false,

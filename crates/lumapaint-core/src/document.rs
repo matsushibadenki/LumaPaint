@@ -401,8 +401,19 @@ pub struct Stroke {
     pub points: Vec<Point>,
     #[serde(default)]
     pub pressures: Vec<f32>,
+    /// Elliptical tip stretch as [cos(2 * azimuth), sin(2 * azimuth)] scaled by tilt.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tilts: Vec<[f32; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub selection: Option<Selection>,
+}
+
+impl Stroke {
+    pub fn valid_tilts(&self) -> bool {
+        self.tilts.is_empty()
+            || (self.tilts.len() == self.points.len()
+                && self.tilts.iter().copied().all(crate::pressure::valid_tilt))
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -1524,6 +1535,9 @@ impl Document {
             {
                 return Err("Invalid stroke pressure data".into());
             }
+            if !stroke.valid_tilts() {
+                return Err("Invalid stroke tilt data".into());
+            }
             count += stroke.points.len();
             if count > MAX_POINTS {
                 return Err("Too many stroke points".into());
@@ -1814,9 +1828,25 @@ impl Document {
     pub fn begin_with_pressure(
         &mut self,
         point: Point,
-        mut brush: Brush,
+        brush: Brush,
         pressure: f32,
     ) -> Result<bool, String> {
+        self.begin_with_tip(point, brush, pressure, None, false)
+    }
+    pub fn begin_with_tip(
+        &mut self,
+        point: Point,
+        mut brush: Brush,
+        pressure: f32,
+        tilt: Option<[f32; 2]>,
+        eraser: bool,
+    ) -> Result<bool, String> {
+        if eraser {
+            if self.layer_alpha_locked {
+                return Err("透明ピクセル保護を解除してください。\nDisable alpha lock to erase.\n请关闭透明像素锁定。".into());
+            }
+            brush.no_color = false;
+        }
         brush.material.paper = self.paper;
         brush.validate()?;
         if brush.no_color {
@@ -1829,7 +1859,10 @@ impl Document {
         {
             return Err("ブラシは基礎ペイントレイヤーを選択してください。\nSelect the base paint layer for brush strokes.\n请为画笔选择基础绘画图层。".into());
         }
-        if !point.valid() || !pressure.is_finite() || !(0.0..=1.0).contains(&pressure) {
+        if !point.valid()
+            || !(0.0..=1.0).contains(&pressure)
+            || tilt.is_some_and(|tilt| !crate::pressure::valid_tilt(tilt))
+        {
             return Err("Invalid pointer position".into());
         }
         self.finish();
@@ -1844,11 +1877,12 @@ impl Document {
             return Err("Session stroke limit reached. Undo a stroke to continue.".into());
         }
         self.active = Some(Stroke {
-            eraser: false,
+            eraser,
             clear: false,
             brush,
             points: vec![point],
             pressures: vec![pressure],
+            tilts: tilt.filter(|tilt| *tilt != [0.; 2]).into_iter().collect(),
             selection: self.selection.clone(),
         });
         Ok(true)
@@ -1859,30 +1893,25 @@ impl Document {
         brush: Brush,
         pressure: f32,
     ) -> Result<bool, String> {
-        if self.layer_alpha_locked {
-            return Err("透明ピクセル保護を解除してください。\nDisable alpha lock to erase.\n请关闭透明像素锁定。".into());
-        }
-        let started = self.begin_with_pressure(
-            point,
-            Brush {
-                no_color: false,
-                ..brush
-            },
-            pressure,
-        )?;
-        if started {
-            if let Some(stroke) = &mut self.active {
-                stroke.eraser = true;
-            }
-        }
-        Ok(started)
+        self.begin_with_tip(point, brush, pressure, None, true)
     }
 
     pub fn extend(&mut self, point: Point) -> Result<(), String> {
         self.extend_with_pressure(point, 1.0)
     }
     pub fn extend_with_pressure(&mut self, point: Point, pressure: f32) -> Result<(), String> {
-        if !point.valid() || !pressure.is_finite() || !(0.0..=1.0).contains(&pressure) {
+        self.extend_with_tip(point, pressure, None)
+    }
+    pub fn extend_with_tip(
+        &mut self,
+        point: Point,
+        pressure: f32,
+        tilt: Option<[f32; 2]>,
+    ) -> Result<(), String> {
+        if !point.valid()
+            || !(0.0..=1.0).contains(&pressure)
+            || tilt.is_some_and(|tilt| !crate::pressure::valid_tilt(tilt))
+        {
             return Err("Invalid pointer position".into());
         }
         if self.layer_alpha_locked && !self.point_has_paint_alpha(point) {
@@ -1894,13 +1923,33 @@ impl Document {
             }
             if let Some(last) = stroke.points.last() {
                 if (point.x - last.x).hypot(point.y - last.y) < 0.35 {
+                    // A stationary Pencil can change force and angle before moving.
+                    if let Some(tilt) = tilt {
+                        if stroke.tilts.is_empty() && tilt != [0.; 2] {
+                            stroke.tilts.resize(stroke.points.len(), [0.; 2]);
+                        }
+                        let last = stroke.points.len() - 1;
+                        stroke.pressures[last] = pressure;
+                        if let Some(saved) = stroke.tilts.get_mut(last) {
+                            *saved = tilt;
+                        }
+                    }
                     return Ok(());
                 }
+            }
+            if tilt.is_some_and(|tilt| tilt != [0.; 2]) && stroke.tilts.is_empty() {
+                stroke.tilts.resize(stroke.points.len(), [0.; 2]);
+            }
+            if !stroke.tilts.is_empty() {
+                stroke.tilts.push(tilt.unwrap_or_default());
             }
             stroke.points.push(point);
             stroke.pressures.push(pressure);
         }
         Ok(())
+    }
+    pub fn cancel_stroke(&mut self) {
+        self.active = None;
     }
     pub fn finish(&mut self) {
         if let Some(stroke) = self.active.take() {
@@ -2240,6 +2289,7 @@ impl Document {
             brush: Brush::default(),
             points: vec![Point { x: 0., y: 0. }],
             pressures: vec![1.],
+            tilts: Vec::new(),
             selection: Some(selection),
         });
         self.finish();
@@ -8095,14 +8145,16 @@ impl Document {
                 return false;
             }
             let pressure = |index: usize| stroke.pressures.get(index).copied().unwrap_or(1.0);
+            let tilt = |index: usize| stroke.tilts.get(index).copied().unwrap_or_default();
             if stroke.points.len() == 1 {
                 let radius =
                     stroke.brush.size * stroke.brush.pressure.size.evaluate(pressure(0)) * 0.5;
                 if radius <= 0. || stroke.brush.pressure.opacity.evaluate(pressure(0)) == 0. {
                     return false;
                 }
-                return (point.x - stroke.points[0].x).hypot(point.y - stroke.points[0].y)
-                    <= radius;
+                let dx = point.x - stroke.points[0].x;
+                let dy = point.y - stroke.points[0].y;
+                return crate::pressure::tip_distance(dx, dy, tilt(0)) <= radius;
             }
             stroke.points.windows(2).enumerate().any(|(index, pair)| {
                 let a = pair[0];
@@ -8130,7 +8182,9 @@ impl Document {
                 if radius <= 0. {
                     return false;
                 }
-                (point.x - nearest.x).hypot(point.y - nearest.y) <= radius
+                let tilt = crate::pressure::interpolate_tilt(tilt(index), tilt(index + 1), t);
+                crate::pressure::tip_distance(point.x - nearest.x, point.y - nearest.y, tilt)
+                    <= radius
             })
         })
     }

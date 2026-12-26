@@ -50,17 +50,11 @@ impl ActiveTiles {
             if dab.weight == 0.0 {
                 continue;
             }
-            let fringe = 2.0 * dab.texture_scale;
-            let left = (dab.x - dab.radius - fringe).floor().max(0.) as u32;
-            let top = (dab.y - dab.radius - fringe).floor().max(0.) as u32;
-            let right = (dab.x + dab.radius + fringe)
-                .ceil()
-                .max(0.)
-                .min(size.0 as f32) as u32;
-            let bottom = (dab.y + dab.radius + fringe)
-                .ceil()
-                .max(0.)
-                .min(size.1 as f32) as u32;
+            let outer = dab.outer_radius(2.0 * dab.texture_scale.max(1.0));
+            let left = (dab.x - outer).floor().max(0.) as u32;
+            let top = (dab.y - outer).floor().max(0.) as u32;
+            let right = (dab.x + outer).ceil().max(0.).min(size.0 as f32) as u32;
+            let bottom = (dab.y + outer).ceil().max(0.).min(size.1 as f32) as u32;
             if left >= right || top >= bottom {
                 continue;
             }
@@ -864,6 +858,12 @@ impl PaintCache {
                             .pressures
                             .len()
                             .saturating_mul(std::mem::size_of::<f32>()),
+                    )
+                    .saturating_add(
+                        stroke
+                            .tilts
+                            .len()
+                            .saturating_mul(std::mem::size_of::<[f32; 2]>()),
                     );
                 (stroke.selection.is_none() && bytes <= 8 * 1024 * 1024)
                     .then(|| (stroke.clone(), dabs))
@@ -1057,6 +1057,7 @@ mod tests {
                 },
                 points: vec![Point { x: 1380., y }, Point { x: 1980., y }],
                 pressures: Vec::new(),
+                tilts: Vec::new(),
                 selection: None,
                 eraser: false,
                 clear: false,

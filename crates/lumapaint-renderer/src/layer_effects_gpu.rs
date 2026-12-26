@@ -908,6 +908,7 @@ mod mask_tests {
                                 hardness: 0.5,
                                 weight: 0.2,
                                 texture: 0.,
+                                tilt: [0.; 2],
                                 texture_scale: 1.,
                             }],
                             lumapaint_core::document::Brush {

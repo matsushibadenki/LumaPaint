@@ -208,6 +208,7 @@ impl Pad {
         tiles.add_layer("scratch".into(), "Scratch".into())?;
         for samples in self.strokes.iter().filter(|_| !brush.no_color) {
             let stroke = Stroke {
+                tilts: Vec::new(),
                 brush,
                 points: samples.iter().map(|s| Point { x: s.x, y: s.y }).collect(),
                 pressures: samples.iter().map(|s| s.pressure).collect(),

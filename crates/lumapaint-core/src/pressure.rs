@@ -1,6 +1,48 @@
 //! Normalized tablet pressure and portable brush response, shared by every renderer.
 use serde::{Deserialize, Serialize};
 
+pub fn valid_tilt([x, y]: [f32; 2]) -> bool {
+    x * x + y * y <= 1.000_001
+}
+
+pub fn interpolate_tilt(a: [f32; 2], b: [f32; 2], t: f32) -> [f32; 2] {
+    [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+}
+
+pub fn tip_stretch(tilt: [f32; 2]) -> f32 {
+    1. + 0.75 * tilt[0].hypot(tilt[1]).min(1.)
+}
+
+/// Map an elliptical tip to its circular profile without an angle discontinuity.
+pub fn tip_distance(dx: f32, dy: f32, tilt: [f32; 2]) -> f32 {
+    tip_metric(tilt).map_or_else(|| dx.hypot(dy), |metric| metric.distance(dx, dy))
+}
+
+#[derive(Clone, Copy)]
+pub(crate) struct TipMetric([f32; 3]);
+
+impl TipMetric {
+    pub(crate) fn distance(self, dx: f32, dy: f32) -> f32 {
+        let [xx, xy, yy] = self.0;
+        (xx * dx * dx + xy * dx * dy + yy * dy * dy).max(0.).sqrt()
+    }
+}
+
+pub(crate) fn tip_metric(tilt: [f32; 2]) -> Option<TipMetric> {
+    let magnitude = tilt[0].hypot(tilt[1]);
+    if magnitude <= f32::EPSILON {
+        return None;
+    }
+    let stretch = 1. + 0.75 * magnitude.min(1.);
+    let strength = 0.5 * (1. - 1. / (stretch * stretch));
+    let [x, y] = tilt.map(|axis| axis / magnitude);
+    Some(TipMetric([
+        1. - strength * (1. + x),
+        -2. * strength * y,
+        1. - strength * (1. - x),
+    ]))
+}
+
 pub fn normalize(value: f32) -> f32 {
     if value.is_finite() {
         value.clamp(0., 1.)
@@ -120,6 +162,36 @@ impl Settings {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pencil_tilt_and_stationary_pressure_survive_history_and_reload() {
+        use crate::document::{Brush, Document, Point};
+        let mut doc = Document::default();
+        let point = Point { x: 20., y: 30. };
+        doc.begin_with_tip(point, Brush::default(), 0.1, Some([0.; 2]), false)
+            .unwrap();
+        doc.extend_with_tip(point, 0.3, Some([0.4, 0.2])).unwrap();
+        doc.extend_with_tip(Point { x: 26., y: 34. }, 0.8, Some([-0.7, 0.]))
+            .unwrap();
+        doc.finish();
+        let stroke = doc.visible_strokes().next().unwrap().clone();
+        assert_eq!(stroke.pressures, [0.3, 0.8]);
+        assert_eq!(stroke.tilts, [[0.4, 0.2], [-0.7, 0.]]);
+        doc.begin(point, Brush::default()).unwrap();
+        doc.cancel_stroke();
+        doc.finish();
+        assert_eq!(doc.visible_strokes().count(), 1);
+        doc.undo();
+        assert_eq!(doc.visible_strokes().count(), 0);
+        doc.redo();
+        assert_eq!(doc.visible_strokes().next().unwrap(), &stroke);
+        let loaded = Document::decode(&doc.encode().unwrap()).unwrap();
+        assert_eq!(loaded.visible_strokes().next().unwrap(), &stroke);
+        let mut invalid = stroke;
+        invalid.tilts[0] = [1., 1.];
+        assert!(!invalid.valid_tilts());
+    }
+
     #[test]
     fn normalization_and_legacy_default_are_stable() {
         for p in [-1., 0., 0.01, 0.25, 0.5, 1., 2.] {

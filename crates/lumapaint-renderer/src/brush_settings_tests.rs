@@ -43,6 +43,7 @@ fn precise_brush_mask_is_reserved_for_large_texture_footprints() {
         brush: Brush::default(),
         points: vec![Point { x: 1., y: 1. }],
         pressures: vec![],
+        tilts: Vec::new(),
         selection: None,
     };
     assert!(!needs_precise_brush(&stroke));
@@ -76,10 +77,10 @@ fn extreme_reduction_spacing_respects_pressure_and_ink_taper() {
     };
     brush.material.grain_transform = [64., 0., 0., 64., 0., 0.];
     let point = Point { x: 10., y: 10. };
-    assert_eq!(stroke_dab_spacing(brush, &[(point, 1.)]), 0.5);
-    assert!(stroke_dab_spacing(brush, &[(point, 0.05)]) <= 0.1);
+    assert_eq!(stroke_dab_spacing(brush, &[(point, 1., [0.; 2])]), 0.5);
+    assert!(stroke_dab_spacing(brush, &[(point, 0.05, [0.; 2])]) <= 0.1);
     brush.simulation = lumapaint_core::document::BrushSimulation::Ink;
-    assert!(stroke_dab_spacing(brush, &[(point, 1.)]) <= 0.25);
+    assert!(stroke_dab_spacing(brush, &[(point, 1., [0.; 2])]) <= 0.25);
 }
 #[test]
 fn flow_percentage_controls_click_coverage_and_zero_flow_never_emits_negative_dabs() {
@@ -220,7 +221,7 @@ fn smoothing_reduces_alternating_jitter_and_flow_zero_is_empty() {
     let filtered = smoothed_brush_points(stroke);
     let max = filtered
         .iter()
-        .map(|(p, _)| (p.y - 32.).abs())
+        .map(|(p, _, _)| (p.y - 32.).abs())
         .fold(0., f32::max);
     assert!(max < 6., "jitter after smoothing: {max}");
 }

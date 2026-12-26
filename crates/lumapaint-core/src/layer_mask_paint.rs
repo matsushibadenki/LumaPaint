@@ -435,6 +435,7 @@ mod tests {
                 hardness: 1.,
                 weight: 4.,
                 texture: 0.,
+                tilt: [0.; 2],
                 texture_scale: 1.,
             }],
             crate::document::Brush {
@@ -461,6 +462,7 @@ mod tests {
             hardness: 1.,
             weight: 4.,
             texture: 0.,
+            tilt: [0.; 2],
             texture_scale: 1.,
         };
         let brush = Brush {
@@ -533,6 +535,7 @@ mod tests {
             hardness: 1.,
             weight: 4.,
             texture: 0.,
+            tilt: [0.; 2],
             texture_scale: 1.,
             material: Default::default(),
         };

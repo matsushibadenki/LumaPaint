@@ -54,6 +54,7 @@ struct Sample {
     x: f32,
     y: f32,
     pressure: f32,
+    tilt: Option<[f32; 2]>,
 }
 
 #[derive(Deserialize)]
@@ -67,11 +68,14 @@ enum Edit {
         size: f32,
         color: [u8; 3],
         eraser: bool,
+        #[serde(rename = "pressureOpacity")]
+        pressure_opacity: bool,
     },
     Extend {
         samples: Vec<Sample>,
     },
     Finish,
+    Cancel,
     Undo,
     Redo,
 }
@@ -157,19 +161,20 @@ impl Canvas {
                 size,
                 color,
                 eraser,
+                pressure_opacity,
             } => {
+                if !sample.valid() {
+                    return Err("Invalid stroke sample".into());
+                }
                 let point = self.viewport.document_point(sample.x, sample.y);
-                let brush = Brush {
+                let mut brush = Brush {
                     size,
                     color,
                     ..Brush::default()
                 };
-                if eraser {
-                    self.document.begin_eraser(point, brush, sample.pressure)?;
-                } else {
-                    self.document
-                        .begin_with_pressure(point, brush, sample.pressure)?;
-                }
+                brush.pressure.opacity.enabled = pressure_opacity;
+                self.document
+                    .begin_with_tip(point, brush, sample.pressure, sample.tilt, eraser)?;
             }
             Edit::Extend { samples } => {
                 if samples.len() > 64 || samples.iter().any(|sample| !sample.valid()) {
@@ -177,10 +182,12 @@ impl Canvas {
                 }
                 for sample in samples {
                     let point = self.viewport.document_point(sample.x, sample.y);
-                    self.document.extend_with_pressure(point, sample.pressure)?;
+                    self.document
+                        .extend_with_tip(point, sample.pressure, sample.tilt)?;
                 }
             }
             Edit::Finish => self.document.finish(),
+            Edit::Cancel => self.document.cancel_stroke(),
             Edit::Undo => self.document.undo(),
             Edit::Redo => self.document.redo(),
         }
@@ -190,7 +197,10 @@ impl Canvas {
 
 impl Sample {
     fn valid(&self) -> bool {
-        self.x.is_finite() && self.y.is_finite() && (0.0..=1.0).contains(&self.pressure)
+        self.x.is_finite()
+            && self.y.is_finite()
+            && (0.0..=1.0).contains(&self.pressure)
+            && self.tilt.is_none_or(lumapaint_core::pressure::valid_tilt)
     }
 }
 
