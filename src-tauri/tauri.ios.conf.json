@@ -1,0 +1,11 @@
+{
+  "app": {
+    "windows": [
+      { "label": "main", "title": "LumaPaint", "url": "index.html?platform=ios" }
+    ]
+  },
+  "bundle": {
+    "createUpdaterArtifacts": false,
+    "iOS": { "minimumSystemVersion": "16.0" }
+  }
+}

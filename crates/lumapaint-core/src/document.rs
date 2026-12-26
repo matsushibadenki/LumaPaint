@@ -1913,6 +1913,10 @@ impl Document {
             self.revision += 1;
         }
     }
+    pub fn history_availability(&self) -> (bool, bool) {
+        (!self.undo_order.is_empty(), !self.redo_order.is_empty())
+    }
+
     pub fn restore_history(&mut self, redo: bool) -> Result<(), String> {
         let kind = if redo {
             self.redo_order.last()

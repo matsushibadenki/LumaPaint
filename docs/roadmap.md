@@ -1,5 +1,11 @@
 # Roadmap
 
+## iPad対応
+
+- 🟢 [Done] TauriのiOSエントリーポイントとiPad用の描画画面を追加。Rustとwgpu/Metalで描画し、ブラシ・消しゴム・サイズ・色・Undo／Redoとローカル自動保存に対応。表示は英語・日本語・简体中文。[ビルド手順](ipad.md)
+- 🟠 [Next] ファイルアプリからの開く・書き出す操作と複数文書を追加。続いてレイヤー編集をiPadから利用できるようにする。
+- ⭕️ [Pending] Apple Pencil実機で筆圧・パームリジェクション・入力遅延を検証する。
+
 ## 外部依存のstable更新（2026-11-30）
 
 - 🟢 [Done] Tauri 2.13／build 2.8、Vite 8.4／Rolldown 1.3.4、React型定義、i_overlay・CRC・SHA・ZIPと互換間接依存を更新。前回Viteの見送り原因だったbeta依存を解消。npm／pnpm 83組が一致し、Cargo 639件・npm 83件のライセンスを更新。[検証記録](dependency-update-2026-11-30.md)。

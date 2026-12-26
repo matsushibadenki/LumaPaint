@@ -1,0 +1,44 @@
+.ipad-workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+.ipad-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-block: 4px 8px;
+}
+.ipad-tool-group, .ipad-size, .ipad-error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ipad-tools button, .ipad-tools select, .ipad-tools input[type='color'] {
+  min-width: 44px;
+  min-height: 44px;
+}
+.ipad-tools button[aria-pressed='true'] {
+  background: var(--color-selected);
+  border-color: var(--color-focus);
+}
+.ipad-tools input[type='color'] { width: 44px; padding: 4px; }
+.ipad-size { flex: 1; gap: 8px; max-width: 360px; min-width: min(240px, 100%); }
+.ipad-size input { min-height: 44px; }
+.ipad-size-name, .ipad-size output { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ipad-error { justify-content: space-between; padding-block: 4px; }
+.ipad-error-detail { font-size: .85rem; overflow-wrap: anywhere; }
+.ipad-canvas {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--color-panel);
+}

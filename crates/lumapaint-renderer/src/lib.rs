@@ -3845,6 +3845,15 @@ impl Renderer {
         let (device, queue) = adapter
             .request_device(&wgpu::DeviceDescriptor {
                 label: Some("LumaPaint preview device"),
+                #[cfg(target_os = "ios")]
+                required_limits: wgpu::Limits {
+                    // The Metal simulator supports 15 varyings; wgpu defaults to 16.
+                    max_inter_stage_shader_variables: adapter
+                        .limits()
+                        .max_inter_stage_shader_variables
+                        .min(wgpu::Limits::default().max_inter_stage_shader_variables),
+                    ..Default::default()
+                },
                 required_features: brush_features
                     | if performance::enabled() {
                         adapter.features() & wgpu::Features::TIMESTAMP_QUERY
